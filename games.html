@@ -49,14 +49,17 @@ button:focus-visible{outline:3px solid var(--pond);outline-offset:2px}
 .best{color:var(--soft);font-size:14px}
 @media(prefers-reduced-motion:reduce){.tile.no{animation:none}}
 @media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px}
+.topnav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;min-height:36px}
+.topnav a:hover,.topnav a:focus-visible{background:rgba(255,255,255,.28);outline:none}
 </style></head><body>
-<header><a href="./">← 레터 목록</a><h1>단어 게임</h1><label for="set" class="sr">단어 세트 </label><select id="set"></select></header>
+<header><nav class="topnav" aria-label="레터 이동"><a href="./?v=12051407">영어 레터 목록</a><a href="https://claude.ai/artifact/2FBBuJWs8nreAo7FCznf93">수학 레터</a><a href="https://claude.ai/artifact/WeJbjhGHZEr9DrXwc4T6mg">수학·영어 고르기</a></nav><h1>단어 게임</h1><label for="set" class="sr">단어 세트 </label><select id="set"></select></header>
 <main>
 <div class="tabs"><button type="button" id="tMatch" aria-pressed="true">짝 맞추기</button><button type="button" id="tQuiz" aria-pressed="false">30초 퀴즈</button></div>
 <section id="match"></section>
 <section id="quiz" hidden></section>
 </main>
-<script src="words.js?v=12051404"></script>
+<script src="words.js?v=12051407"></script>
 <script>
 {
 const es=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

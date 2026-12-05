@@ -29,17 +29,20 @@ h2{font:400 24px Jua,sans-serif;margin:22px 0 8px}
 .stk small{display:block;font-size:11px;line-height:1.1;text-align:center}
 .list .stx{font-size:22px;margin-right:4px}
 .empty{color:var(--soft)}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px}
+.topnav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;min-height:36px}
+.topnav a:hover,.topnav a:focus-visible{background:rgba(255,255,255,.28);outline:none}
 </style></head><body>
-<header><h1>매일 영어 레터</h1><p>하루 한 장! 오늘의 레터를 읽고, 말하고, 녹음해요.</p><div class="prog"><div class="bar"><i id="fill"></i></div><span id="cnt"></span></div><p class="streak" id="streak"></p></header>
+<header><nav class="topnav" aria-label="레터 이동"><a href="https://claude.ai/artifact/2FBBuJWs8nreAo7FCznf93">수학 레터</a><a href="https://claude.ai/artifact/WeJbjhGHZEr9DrXwc4T6mg">수학·영어 고르기</a></nav><h1>매일 영어 레터</h1><p>하루 한 장! 오늘의 레터를 읽고, 말하고, 녹음해요.</p><div class="prog"><div class="bar"><i id="fill"></i></div><span id="cnt"></span></div><p class="streak" id="streak"></p></header>
 <main>
 <h2>오늘의 레터</h2><div id="today"></div>
 <div class="wk"><button type="button" id="weekly">이번 주 기록 보내기</button><p id="wmsg" aria-live="polite"></p><p class="hint">일요일 저녁에 한 번 눌러서 엄마·아빠 카톡으로 보내 주세요.</p></div>
-<a class="games" href="games.html?v=12051404"><b>단어 게임</b><span>짝 맞추기 · 30초 퀴즈로 이번 주 단어 연습하기</span></a>
+<a class="games" href="games.html?v=12051407"><b>단어 게임</b><span>짝 맞추기 · 30초 퀴즈로 이번 주 단어 연습하기</span></a>
 <h2>스티커 도감</h2><div class="book" id="book"></div>
 <h2>지난 레터</h2><ul class="list" id="past"></ul>
 <h2>다음 레터</h2><ul class="list" id="next"></ul>
 </main>
-<script src="schedule.js?v=12051404"></script>
+<script src="schedule.js?v=12051407"></script>
 <script>
 {
 const t=LT.today(),es=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

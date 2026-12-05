@@ -145,11 +145,14 @@ body{padding-bottom:24px}
 .noscroll{overflow:hidden}
 @keyframes pop{0%{transform:scale(.2) rotate(-20deg);opacity:0}70%{transform:scale(1.15) rotate(6deg);opacity:1}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.cel-st{animation:none}}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px}
+.topnav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;min-height:36px}
+.topnav a:hover,.topnav a:focus-visible{background:rgba(255,255,255,.28);outline:none}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <nav class="days" id="days"></nav>
+<nav class="topnav" aria-label="레터 이동"><a href="./?v=12051407">영어 레터 목록</a><a href="https://claude.ai/artifact/2FBBuJWs8nreAo7FCznf93">수학 레터</a><a href="https://claude.ai/artifact/WeJbjhGHZEr9DrXwc4T6mg">수학·영어 고르기</a></nav>  <nav class="days" id="days"></nav>
   <p class="kick" id="kick"></p>
   <h1 id="title"></h1>
   <p id="intro"></p>
@@ -298,8 +301,8 @@ document.getElementById("allc").addEventListener("click",()=>{st={};sv();box.que
 draw();
 }
 </script>
-<script src="schedule.js?v=12051404"></script>
-<script src="done.js?v=12051404"></script>
-<script src="player.js?v=12051404"></script>
+<script src="schedule.js?v=12051407"></script>
+<script src="done.js?v=12051407"></script>
+<script src="player.js?v=12051407"></script>
 </body>
 </html>
