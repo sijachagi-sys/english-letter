@@ -75,10 +75,10 @@ const cur=L=>{let w=L[0];for(const x of L)if(dayN(x.start)>=0)w=x;return w};
 const m=cur(MATH);
 document.getElementById("title").innerHTML=`오늘은 <span>${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일</span>`;
 const mi=dayN(m.start);
-document.getElementById("math").href=m.url+(mi>=0&&mi<7?`#day${mi+1}`:"");
+document.getElementById("math").href=m.url+"?v="+(window.ASSET_V||Date.now())+(mi>=0&&mi<7?`#day${mi+1}`:"");
 document.getElementById("mathSub").textContent=`이번 주 단원: ${m.topic}`;
 const lt=L.find(x=>x.date===ymd);
-document.getElementById("eng").href=lt?lt.href:"index.html";
+document.getElementById("eng").href="index.html?v="+(window.ASSET_V||Date.now());
 if(lt){document.getElementById("engSub").textContent=lt.topic+" · "+lt.title}
 else{document.getElementById("engSub").textContent="다음 단어 리스트를 기다리고 있어요";const g=document.getElementById("engGo");g.textContent="Vocabulary 추가 필요";g.classList.add("wait")}
 }
