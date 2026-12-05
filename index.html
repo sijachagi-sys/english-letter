@@ -1,17 +1,41 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>영어 레터</title>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<title>매일 영어 레터</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@800&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a14);--ink:light-dark(#14281d,#e8f1ea);--line:light-dark(#cfe0cf,#2b4434)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",sans-serif}
-header{background:#1f5a3a;color:#fff;padding:40px max(5vw,16px)}h1{font:400 clamp(32px,6vw,48px)/1.1 Jua,sans-serif;margin:0 0 8px}header p{margin:0;color:#d9ecdf}
-main{max-width:720px;margin:0 auto;padding:24px max(5vw,16px)}
-a.wk{display:block;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;color:inherit;text-decoration:none}
-a.wk b{font:400 22px Jua,sans-serif;display:block}a.wk:hover{border-color:#1f5a3a}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a14);--ink:light-dark(#14281d,#e8f1ea);--soft:light-dark(#4a6152,#a9bfb0);--line:light-dark(#cfe0cf,#2b4434);--leaf:light-dark(#e6f2e3,#1a2e22);--forest:#1f5a3a;--sun:#ffc83d}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",sans-serif}
+header{background:var(--forest);color:#fff;padding:36px max(5vw,16px) 28px}h1{font:400 clamp(32px,6vw,46px)/1.1 Jua,sans-serif;margin:0 0 6px}header p{margin:0;color:#d9ecdf}
+.prog{margin-top:16px;display:flex;align-items:center;gap:12px}.bar{flex:1;max-width:320px;height:10px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
+main{max-width:720px;margin:0 auto;padding:20px max(5vw,16px) 40px}
+h2{font:400 24px Jua,sans-serif;margin:22px 0 8px}
+.today{display:block;background:var(--sun);color:#2a1e00;border-radius:18px;padding:18px 20px;text-decoration:none}
+.today small{font-weight:700}.today b{display:block;font:800 clamp(22px,4vw,28px)/1.2 Nunito,sans-serif;margin:4px 0}.today span{font-weight:700}
+.list{list-style:none;margin:0;padding:0}
+.list a{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:12px 4px;color:inherit;text-decoration:none;min-height:56px}
+.list .d{font-weight:700;white-space:nowrap;font-size:15px}.list .t{font:800 17px/1.3 Nunito,sans-serif}.list .t small{display:block;font:400 13px "Noto Sans KR",sans-serif;color:var(--soft)}
+.st{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.st.done{background:#2fae55;color:#fff}.st.miss{background:#ffe0dc;color:#9a2a20}.st.todo{background:var(--leaf);color:var(--soft)}.st.now{background:var(--sun);color:#2a1e00}
+.list a.future{opacity:.55}
+.empty{color:var(--soft)}
 </style></head><body>
-<header><h1>매일 영어 레터</h1><p>자연과 과학 이야기를 읽고, 말하고, 녹음해 보는 하루 한 장 영어 레터예요.</p></header>
+<header><h1>매일 영어 레터</h1><p>하루 한 장! 오늘의 레터를 읽고, 말하고, 녹음해요.</p><div class="prog"><div class="bar"><i id="fill"></i></div><span id="cnt"></span></div></header>
 <main>
-<a class="wk" href="vocab-dec7.html#day1"><b>학원 단어 · 12월 7일 시험 대비</b>일요일 벌목꾼 이야기 · 월요일 우주 이야기 · 단어 카드 20</a>
-<a class="wk" href="week1.html#day1"><b>1주차 · 동물과 서식지</b>1일차 서식지 · 2일차 포식자와 먹잇감 · 3일차 적응</a>
-</main></body></html>
+<h2>오늘의 레터</h2><div id="today"></div>
+<h2>지난 레터</h2><ul class="list" id="past"></ul>
+<h2>다음 레터</h2><ul class="list" id="next"></ul>
+</main>
+<script src="schedule.js"></script>
+<script>
+{
+const t=LT.today(),es=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const row=(l,cls)=>{const d=LT.isDone(l.href);const st=d?'<span class="st done">완료</span>':l.date<t?'<span class="st miss">아직 안 했어요</span>':l.date===t?'<span class="st now">오늘</span>':'<span class="st todo">예정</span>';return `<li><a class="${cls}" href="${es(l.href)}"><span class="d">${LT.label(l.date)}</span><span class="t">${es(l.title)}<small>${es(l.topic)}</small></span>${st}</a></li>`};
+const today=LETTERS.find(l=>l.date===t);
+document.getElementById("today").innerHTML=today?`<a class="today" href="${es(today.href)}"><small>${LT.label(today.date)} · ${es(today.topic)}</small><b>${es(today.title)}</b><span>${LT.isDone(today.href)?"완료했어요! 잘했어요":"지금 시작하기"}</span></a>`:'<p class="empty">오늘은 쉬는 날이에요. 지난 레터 중 안 한 게 있으면 해 봐요!</p>';
+const past=LETTERS.filter(l=>l.date<t).reverse(),next=LETTERS.filter(l=>l.date>t);
+document.getElementById("past").innerHTML=past.map(l=>row(l,"")).join("")||'<li class="empty">아직 없어요.</li>';
+document.getElementById("next").innerHTML=next.map(l=>row(l,"future")).join("")||'<li class="empty">곧 새 레터가 올라와요.</li>';
+const upto=LETTERS.filter(l=>l.date<=t),dn=upto.filter(l=>LT.isDone(l.href)).length;
+document.getElementById("cnt").textContent=`${dn} / ${upto.length} 완료`;document.getElementById("fill").style.width=(upto.length?dn/upto.length*100:0)+"%";
+}
+</script></body></html>

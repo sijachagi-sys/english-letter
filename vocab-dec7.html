@@ -118,6 +118,11 @@ body{padding-bottom:24px}
 .card .row button.ng[aria-pressed=true]{background:#c8372d;border-color:#c8372d}
 .card.hide{display:none}
 .score{font-weight:700;margin:12px 0 0}
+.datechip{display:inline-block;background:#fff;color:#1f5a3a;font-weight:700;border-radius:999px;padding:4px 12px;margin:0 0 8px;font-size:15px}
+.donebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.donebtn{font:700 17px "Noto Sans KR",sans-serif;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--forest);color:#fff;cursor:pointer}
+.donebtn.on{background:#2fae55}
+.homebtn{color:var(--pond);font-weight:700;padding:12px 4px}
 </style>
 </head>
 <body>
@@ -171,6 +176,7 @@ body{padding-bottom:24px}
   <div class="btns"><button class="btn alt" id="again" type="button">"다시"만 다시 보기</button><button class="btn alt" id="allc" type="button">처음부터</button></div>
 </div></section>
 
+<section class="band part"><div class="wrap"><div class="donebox" id="doneBox"></div></div></section>
 <section class="band part"><div class="wrap">
   <details class="tip"><summary>부모님께</summary><p id="tip"></p></details>
   <p class="hint">녹음은 아이 휴대폰 안에서만 만들어지고, 보내기를 눌러 카톡으로 보낼 때까지 어디에도 저장되지 않아요.</p>
@@ -269,5 +275,7 @@ document.getElementById("allc").addEventListener("click",()=>{st={};sv();box.que
 draw();
 }
 </script>
+<script src="schedule.js"></script>
+<script src="done.js"></script>
 </body>
 </html>
