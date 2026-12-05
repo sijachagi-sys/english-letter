@@ -7,8 +7,10 @@ const SP=window.SP={sents:[],i:0,state:"idle",tok:0,
   speak(){const t=++this.tok;if(this.i>=this.sents.length){this.stop();return}
     try{const u=new SpeechSynthesisUtterance(this.sents[this.i]);u.lang="en-US";u.rate=.85;
       u.onend=()=>{if(t!==this.tok||this.state!=="playing")return;this.i++;this.speak()};
-      u.onerror=()=>{if(t!==this.tok)return;this.halt()};
-      speechSynthesis.speak(u)}catch(e){this.stop()}
+      u.onerror=ev=>{if(t!==this.tok)return;if(ev&&(ev.error==="interrupted"||ev.error==="canceled"))return;this.halt()};
+      this.u=u; // keep a reference: Chrome can drop onend for garbage-collected utterances
+      setTimeout(()=>{if(t===this.tok){try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){this.stop()}}},60); // Chrome ignores speak() right after cancel()
+    }catch(e){this.stop()}
     ui()},
   play(){try{speechSynthesis.cancel()}catch(e){}this.state="playing";this.speak()},
   halt(){if(this.state!=="playing")return;this.tok++;this.state="paused";try{speechSynthesis.cancel()}catch(e){}ui()},
