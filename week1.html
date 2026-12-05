@@ -112,6 +112,7 @@ body{padding-bottom:24px}
 .donebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .donebtn{font:700 17px "Noto Sans KR",sans-serif;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--forest);color:#fff;cursor:pointer}
 .donebtn.on{background:#2fae55}
+.readprog{font-size:14px;color:var(--soft);align-self:center}
 .homebtn{color:var(--pond);font-weight:700;padding:12px 4px}
 .gamebtn{display:inline-block;margin-top:10px;color:var(--pond);font-weight:700}
 .gotst{font-size:40px;line-height:1}
@@ -214,7 +215,7 @@ const SC={
  owl:`<rect width="860" height="300" fill="#1d3b5c"/><circle cx="160" cy="70" r="34" fill="#fff4c4"/><circle cx="148" cy="62" r="34" fill="#1d3b5c"/><g fill="#fff" opacity=".7"><circle cx="300" cy="40" r="2"/><circle cx="520" cy="60" r="2"/><circle cx="760" cy="30" r="2"/><circle cx="640" cy="110" r="1.5"/></g><path d="M0 250 Q430 220 860 250 V300 H0Z" fill="#2f5a3a"/><path d="M380 140 L860 120" stroke="#5a3a22" stroke-width="16" stroke-linecap="round"/><g transform="translate(560 90)"><ellipse cx="0" cy="0" rx="40" ry="52" fill="#a8763e"/><ellipse cx="0" cy="12" rx="26" ry="36" fill="#e8c993"/><circle cx="-15" cy="-22" r="14" fill="#fff"/><circle cx="15" cy="-22" r="14" fill="#fff"/><circle cx="-15" cy="-22" r="7" fill="#14281d"/><circle cx="15" cy="-22" r="7" fill="#14281d"/><path d="M-5 -8 L0 2 L5 -8Z" fill="#ffb020"/><path d="M-30 -48 L-20 -34 L-36 -36Z M30 -48 L20 -34 L36 -36Z" fill="#a8763e"/></g><g transform="translate(250 252)"><ellipse cx="0" cy="0" rx="16" ry="10" fill="#9a8f84"/><circle cx="14" cy="-6" r="7" fill="#9a8f84"/><circle cx="18" cy="-12" r="4" fill="#c8b8a8"/><path d="M-16 0 q-18 -4 -24 8" stroke="#9a8f84" stroke-width="2" fill="none"/></g>`,
  duck:`<rect width="860" height="300" fill="url(#sk)"/><circle cx="120" cy="60" r="34" fill="#ffd84d"/><path d="M0 170 Q220 140 430 165 T860 160 V200 H0Z" fill="#7cc46f"/><path d="M0 190 H860 V300 H0Z" fill="#3f9ad0"/><path d="M80 230 q30 -6 60 0 M640 260 q40 -8 80 0" stroke="#c6ecff" stroke-width="3" fill="none"/><g transform="translate(430 188)"><ellipse cx="0" cy="0" rx="58" ry="28" fill="#fff6dc"/><path d="M-50 -6 q-20 -14 -24 6z" fill="#fff6dc"/><circle cx="46" cy="-34" r="20" fill="#2f8a43"/><path d="M62 -32 l26 4 -26 8z" fill="#ff9a1f"/><circle cx="52" cy="-38" r="3.5" fill="#14281d"/><path d="M36 -16 q8 10 0 18" stroke="#fff" stroke-width="5" fill="none"/></g><g transform="translate(420 250)" fill="#ff9a1f" opacity=".9"><path d="M0 0 l-22 18 h44z"/><path d="M-22 18 l11 -6 11 6 11 -6 11 6" stroke="#e07a00" stroke-width="2" fill="none"/></g>`};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;window.SP&&SP.halt();speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
 const canSay="speechSynthesis" in window;
 function show(){
   let n=parseInt((location.hash.match(/day(\d)/)||[])[1]||"1",10)-1;if(!(n>=0&&n<D.length))n=0;const d=D[n];
@@ -225,7 +226,7 @@ function show(){
   document.getElementById("story").innerHTML=esc(d.s).replace(/\[(.+?)\]/g,(m,w)=>`<button type="button" class="hl" data-w="${esc(w.toLowerCase())}">${w}</button>`);
   const pop=document.getElementById("pop");pop.textContent="";
   document.getElementById("story").onclick=e=>{const b=e.target.closest(".hl");if(!b)return;const w=W[b.dataset.w];pop.textContent=`${w[0]}: ${w[1]}`;if(canSay)say(w[0])};
-  document.getElementById("readAll").onclick=()=>say(d.s.replace(/[\[\]]/g,""));
+  window.STORY_TEXT=(d.s.replace(/[\[\]]/g,""));window.SP&&SP.load(window.STORY_TEXT);
   document.getElementById("readAll").hidden=!canSay;
   document.getElementById("words").innerHTML=d.w.map((w,i)=>`<div class="item word"><p class="en">${esc(w[0])} ${canSay?`<button type="button" class="say" data-t="${esc(w[0])}">듣기</button>`:""}</p><p class="ko"><b>${esc(w[1])}</b></p><p class="def">${esc(w[2])}</p><p class="exs">${esc(w[3])}</p></div>`).join("");
   document.getElementById("words").onclick=e=>{const b=e.target.closest(".say");if(b)say(b.dataset.t)};
@@ -285,5 +286,6 @@ document.querySelectorAll(".recbox").forEach(setup);
 </script>
 <script src="schedule.js"></script>
 <script src="done.js"></script>
+<script src="player.js"></script>
 </body>
 </html>

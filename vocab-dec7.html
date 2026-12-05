@@ -124,6 +124,7 @@ body{padding-bottom:24px}
 .donebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .donebtn{font:700 17px "Noto Sans KR",sans-serif;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--forest);color:#fff;cursor:pointer}
 .donebtn.on{background:#2fae55}
+.readprog{font-size:14px;color:var(--soft);align-self:center}
 .homebtn{color:var(--pond);font-weight:700;padding:12px 4px}
 .gamebtn{display:inline-block;margin-top:10px;color:var(--pond);font-weight:700}
 .gotst{font-size:40px;line-height:1}
@@ -212,7 +213,7 @@ const SC={
  forest:`<rect width="860" height="300" fill="url(#sk)"/><path d="M0 200 Q215 170 430 195 T860 185 V300 H0Z" fill="#5aa85a"/><path d="M0 250 H860 V300 H0Z" fill="#3f7d3f"/>${[60,150,250,620,720,800].map((x,i)=>`<g transform="translate(${x} ${210+(i%2)*14})"><rect x="-7" y="-10" width="14" height="50" fill="#6b4425"/><path d="M0 -120 L44 -10 H-44Z" fill="${i%2?'#2f7a3c':'#256b33'}"/><path d="M0 -150 L34 -60 H-34Z" fill="${i%2?'#3c9150':'#2f7a3c'}"/></g>`).join("")}<g transform="translate(470 210)"><rect x="-80" y="0" width="160" height="22" rx="11" fill="#8a5a33"/><circle cx="-80" cy="11" r="11" fill="#c89a62"/><circle cx="-80" cy="11" r="6" fill="#a77a48"/></g><g transform="translate(380 172)"><rect x="-14" y="-6" width="28" height="44" rx="8" fill="#ff7a1a"/><circle cx="0" cy="-20" r="13" fill="#f3c9a0"/><path d="M-16 -24 Q0 -46 16 -24Z" fill="#ffd23f"/><rect x="12" y="6" width="40" height="12" rx="3" fill="#d43b2a"/><path d="M52 8 h26 v8 h-26z" fill="#9aa3a8"/><rect x="-12" y="38" width="9" height="22" fill="#2b4a7a"/><rect x="3" y="38" width="9" height="22" fill="#2b4a7a"/></g>`,
  space:`<rect width="860" height="300" fill="#141a3a"/>${Array.from({length:40},(_,i)=>`<circle cx="${(i*197)%860}" cy="${(i*89)%300}" r="${i%3?1.2:2}" fill="#fff" opacity=".8"/>`).join("")}<circle cx="120" cy="330" r="150" fill="#2f78c8"/><path d="M40 230 q40 -20 70 10 q30 30 80 0 l20 60 h-200z" fill="#4bb05e"/><circle cx="720" cy="70" r="30" fill="#e6e2d6"/><circle cx="710" cy="62" r="6" fill="#cfc9b8"/><g transform="translate(470 150) rotate(-12)"><rect x="-26" y="-8" width="52" height="60" rx="18" fill="#f4f4f4"/><circle cx="0" cy="-26" r="26" fill="#f4f4f4"/><circle cx="0" cy="-26" r="18" fill="#2a3b6b"/><path d="M-8 -34 q8 -6 16 0" stroke="#8fb8ff" stroke-width="3" fill="none"/><rect x="-44" y="0" width="18" height="40" rx="9" fill="#e8e8e8"/><rect x="26" y="-30" width="18" height="40" rx="9" fill="#e8e8e8" transform="rotate(-40 35 -10)"/><rect x="-20" y="50" width="16" height="34" rx="8" fill="#e8e8e8"/><rect x="6" y="50" width="16" height="34" rx="8" fill="#e8e8e8"/><rect x="-14" y="6" width="28" height="18" rx="4" fill="#ff7a1a"/></g><g transform="translate(600 210) rotate(20)"><rect x="-22" y="-26" width="44" height="52" rx="10" fill="#ffc83d"/><rect x="-14" y="-14" width="28" height="18" rx="5" fill="#e0a520"/></g>`};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;window.SP&&SP.halt();speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
 const canSay="speechSynthesis" in window;
 function show(){
   let n=parseInt((location.hash.match(/day(\d)/)||[])[1]||"1",10)-1;if(!(n>=0&&n<D.length))n=0;const d=D[n];
@@ -223,7 +224,7 @@ function show(){
   document.getElementById("story").innerHTML=esc(d.s).replace(/\[(.+?)\]/g,(m,w)=>{const [shown,key]=w.split("|");return `<button type="button" class="hl" data-w="${esc((key||shown).toLowerCase())}">${shown}</button>`});
   const pop=document.getElementById("pop");pop.textContent="";
   document.getElementById("story").onclick=e=>{const b=e.target.closest(".hl");if(!b)return;const w=W[b.dataset.w];pop.textContent=`${w[0]}: ${w[1]}`;if(canSay)say(w[0])};
-  document.getElementById("readAll").onclick=()=>say(d.s.replace(/\|[^\]]*/g,"").replace(/[\[\]]/g,""));
+  window.STORY_TEXT=(d.s.replace(/\|[^\]]*/g,"").replace(/[\[\]]/g,""));window.SP&&SP.load(window.STORY_TEXT);
   document.getElementById("readAll").hidden=!canSay;
   document.getElementById("words").innerHTML=d.w.map((w,i)=>`<div class="item word"><p class="en">${esc(w[0])} ${canSay?`<button type="button" class="say" data-t="${esc(w[0])}">듣기</button>`:""}</p><p class="ko"><b>${esc(w[1])}</b></p><p class="def">${esc(w[2])}</p><p class="exs">${esc(w[3])}</p></div>`).join("");
   document.getElementById("words").onclick=e=>{const b=e.target.closest(".say");if(b)say(b.dataset.t)};
@@ -289,7 +290,7 @@ const box=document.getElementById("cards"),sc=document.getElementById("score");
 const es=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 box.innerHTML=ALL.map((w,i)=>`<div class="card" data-i="${i}"><button type="button" class="face" data-ko="${es(w[1])}" data-en="${es(w[0])}">${es(w[1])}</button><div class="row"><button type="button" class="ok" aria-pressed="false">알아요</button><button type="button" class="ng" aria-pressed="false">다시</button></div></div>`).join("");
 const draw=()=>{box.querySelectorAll(".card").forEach(c=>{const v=st[c.dataset.i];c.querySelector(".ok").setAttribute("aria-pressed",String(v===1));c.querySelector(".ng").setAttribute("aria-pressed",String(v===0))});const k=Object.values(st).filter(v=>v===1).length,n=Object.values(st).filter(v=>v===0).length;sc.textContent=`알아요 ${k}개 · 다시 ${n}개 · 남은 카드 ${ALL.length-k-n}개`};
-box.addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;const f=e.target.closest(".face");if(f){const o=f.classList.toggle("open");f.textContent=o?f.dataset.en:f.dataset.ko;if(o){try{const u=new SpeechSynthesisUtterance(f.dataset.en);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(x){}}return}
+box.addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;const f=e.target.closest(".face");if(f){const o=f.classList.toggle("open");f.textContent=o?f.dataset.en:f.dataset.ko;if(o){try{const u=new SpeechSynthesisUtterance(f.dataset.en);u.lang="en-US";u.rate=.85;window.SP&&SP.halt();speechSynthesis.cancel();speechSynthesis.speak(u)}catch(x){}}return}
  if(e.target.closest(".ok"))st[c.dataset.i]=1;else if(e.target.closest(".ng"))st[c.dataset.i]=0;else return;sv();draw()});
 document.getElementById("again").addEventListener("click",()=>{box.querySelectorAll(".card").forEach(c=>c.classList.toggle("hide",st[c.dataset.i]!==0))});
 document.getElementById("allc").addEventListener("click",()=>{st={};sv();box.querySelectorAll(".card").forEach(c=>{c.classList.remove("hide");const f=c.querySelector(".face");f.classList.remove("open");f.textContent=f.dataset.ko});draw()});
@@ -298,5 +299,6 @@ draw();
 </script>
 <script src="schedule.js"></script>
 <script src="done.js"></script>
+<script src="player.js"></script>
 </body>
 </html>
