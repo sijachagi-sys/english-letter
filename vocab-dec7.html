@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학원 단어 레터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@600;800&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm: a daily nature letter a 10-year-old opens from KakaoTalk on a phone
+   IDEA a page from a nature explorer's field notebook, one creature per day
+   PICTURE an illustrated scene of the day's animal across the top
+   COLOUR forest green ground, leaf green panels, sun yellow for the mission, pond blue links
+   TYPE Jua for Korean titles, Nunito for English text, Noto Sans KR body
+   LAYOUT day tabs, title, scene, then story, words, phrase, questions, mission in one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#14281d,#e8f1ea);--soft:light-dark(#4a6152,#a9bfb0);--forest:#1f5a3a;--leaf:light-dark(#e6f2e3,#1a2e22);--line:light-dark(#cfe0cf,#2b4434);--sun:#ffc83d;--pond:#2f8fc6;--card:light-dark(#ffffff,#13231a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+header{background:var(--forest);color:#fff}
+header h1{font:400 clamp(32px,6vw,48px)/1.1 Jua,sans-serif;margin:0 0 8px;letter-spacing:-.01em}
+header p{margin:0;max-width:62ch;color:#d9ecdf}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:15px;color:#ffe9a8}
+.scene{background:var(--forest);padding:0 max(5vw,16px) 0}
+.scene svg{display:block;width:100%;max-width:860px;height:clamp(240px,42vw,400px);margin:0 auto;border-radius:18px 18px 0 0}
+.how{background:var(--leaf)}
+.how ol{margin:8px 0 0;padding-left:1.3em}
+.how li{margin:4px 0}
+h2{font:400 clamp(26px,4vw,34px)/1.15 Jua,sans-serif;margin:0 0 6px;color:var(--forest)}
+:root[data-theme=dark] h2{color:#9fd8b0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#9fd8b0}}
+.part{border-top:1px solid var(--line)}
+.lead{color:var(--soft);margin:0 0 18px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.en{font:800 clamp(19px,2.6vw,22px)/1.45 Nunito,sans-serif;margin:0}
+.ko{color:var(--soft);font-size:14px;margin:2px 0 0}
+.passage{font:600 clamp(19px,2.6vw,22px)/1.7 Nunito,sans-serif;background:light-dark(#fff8e1,#2a2410);border-radius:12px;padding:14px 16px;margin:8px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--sun);color:#3a2a00;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.rate button{font:inherit;font-size:14px;line-height:1.25;min-height:48px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 4px;cursor:pointer}
+.rate button b{display:block;font-size:17px}
+.rate button:hover{border-color:var(--forest)}
+.rate button:focus-visible{outline:3px solid var(--pond);outline-offset:2px}
+.rate button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.hint{font-size:14px;color:var(--soft);margin:8px 0 0}
+details{margin-top:8px;font-size:14px}
+summary{cursor:pointer;color:var(--pond);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.result{background:var(--leaf)}
+.levels{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin:14px 0}
+.lv{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px}
+.lv.on{border-color:var(--forest);box-shadow:0 0 0 2px var(--forest)}
+.lv h3{font:400 20px/1.2 Jua,sans-serif;margin:0 0 4px}
+.lv p{margin:0;font-size:14px;color:var(--soft)}
+textarea{width:100%;font:16px/1.5 "Noto Sans KR",sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink);min-height:96px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{font:700 16px "Noto Sans KR",sans-serif;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--forest);color:#fff;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--pond);outline-offset:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--forest);color:#fff;padding:10px max(5vw,16px);z-index:5}
+.bar .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.meter{flex:1 1 160px;height:10px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+.bar span{white-space:nowrap;font-size:15px}
+#copied{color:var(--forest);font-weight:700;margin-left:6px}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+@media(max-width:600px){.rate{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.days a{color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;min-height:40px}
+.days a[aria-current]{background:var(--sun);border-color:var(--sun);color:#3a2a00}
+.kick{margin:0 0 6px;color:#ffe9a8;font-weight:700}
+header h1{font:800 clamp(32px,6vw,48px)/1.1 Nunito,sans-serif}
+.scene svg{height:clamp(200px,34vw,300px)}
+body{padding-bottom:24px}
+.hl{font:inherit;background:none;border:0;padding:0;color:inherit;text-decoration:underline 3px var(--sun);text-underline-offset:4px;cursor:pointer;font-weight:800}
+.hl-demo{text-decoration:underline 3px var(--sun);text-underline-offset:4px}
+.pop{min-height:1.6em;font-weight:700;color:var(--forest);margin:4px 0}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.word{margin:0}
+.def{margin:6px 0 0;font:600 16px/1.5 Nunito,sans-serif}
+.exs{margin:6px 0 0;font:600 15px/1.5 Nunito,sans-serif;color:var(--soft);font-style:italic}
+.say{font:700 13px "Noto Sans KR",sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 10px;vertical-align:middle;cursor:pointer;min-height:32px}
+.ex{margin:8px 0 0;padding-left:1.2em;font:600 16px/1.6 Nunito,sans-serif}
+.mission{background:var(--sun);color:#2a1e00}
+.mission h2{color:#2a1e00!important}
+.mission .ko{color:#4a3a10}
+.mission summary{color:#1f5a3a}
+.ex1{margin-top:8px}
+.send{margin:16px 0 0;font-weight:700}
+.rec{background:var(--leaf);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.tip summary{font-size:16px}
+.rec p{margin:0}
+.recbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.rb{font:700 16px "Noto Sans KR",sans-serif;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--forest);color:#fff;cursor:pointer}
+.rb.stop{background:#c8372d}
+.rb.alt{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.rb:disabled{opacity:.45;cursor:default}
+.rb:focus-visible{outline:3px solid var(--pond);outline-offset:2px}
+.rt{font:800 18px Nunito,sans-serif;min-width:3.5em;white-space:nowrap}
+.recbox audio{width:100%;max-width:420px}
+.rmsg{flex-basis:100%;font-size:14px;margin:0;color:var(--soft)}
+.mission .rmsg{color:#4a3a10}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;margin-right:8px;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.card{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--card)}
+.card .face{font:inherit;width:100%;min-height:64px;border:0;background:var(--leaf);color:var(--ink);border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;padding:8px}
+.card .face.open{font:800 20px Nunito,sans-serif;background:var(--forest);color:#fff}
+.card .row{display:flex;gap:6px;margin-top:8px}
+.card .row button{flex:1;font:700 14px "Noto Sans KR",sans-serif;min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.card .row button[aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}
+.card .row button.ng[aria-pressed=true]{background:#c8372d;border-color:#c8372d}
+.card.hide{display:none}
+.score{font-weight:700;margin:12px 0 0}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <nav class="days" id="days"></nav>
+  <p class="kick" id="kick"></p>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+</div></header>
+<div class="scene" id="scene"></div>
+
+<main>
+<section class="band"><div class="wrap">
+  <h2>오늘의 이야기</h2>
+  <p class="lead">소리 내어 읽어 보세요. <span class="hl-demo">밑줄 단어</span>를 누르면 뜻이 나와요.</p>
+  <div class="rec"><p><b>읽기 녹음 미션:</b> 녹음 버튼을 누르고 이야기를 처음부터 끝까지 소리 내어 읽어요. 다시 들어 보고, <b>보내기</b>를 눌러 엄마·아빠 카톡으로 보내 주세요. 천천히, 또박또박 읽으면 돼요.</p><div class="recbox" data-kind="reading"></div></div>
+  <div class="passage" id="story"></div>
+  <p class="pop" id="pop" aria-live="polite"></p>
+  <div class="btns"><button class="btn alt" id="readAll" type="button">이야기 전체 듣기</button></div>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2>오늘의 단어</h2>
+  <div class="words" id="words"></div>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2>오늘의 표현</h2>
+  <div class="item"><p class="en" id="expr"></p><p class="ko" id="exprKo"></p><ul class="ex" id="exprEx"></ul></div>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2>읽고 생각하기</h2>
+  <div id="qs"></div>
+</div></section>
+
+<section class="band mission"><div class="wrap">
+  <h2>오늘의 말하기 미션</h2>
+  <p class="en" id="mission"></p>
+  <p class="ko" id="missionKo"></p>
+  <details><summary>막히면 예시를 봐요</summary><p class="en ex1" id="missionEx"></p></details>
+  <div class="recbox" data-kind="mission"></div>
+  <p class="send">녹음하고 보내기를 눌러 엄마·아빠 카톡으로 보내 주세요. 틀려도 괜찮아요, 말해 본 것 자체가 최고예요!</p>
+</div></section>
+
+<section class="band part" id="quizsec"><div class="wrap">
+  <h2>시험 대비 단어 카드 20</h2>
+  <p class="lead">우리말을 보고 영어 단어를 말해 본 뒤, 카드를 눌러 확인해요. 맞으면 "알아요", 헷갈리면 "다시"를 눌러요.</p>
+  <div class="cards" id="cards"></div>
+  <p class="score" id="score" aria-live="polite"></p>
+  <div class="btns"><button class="btn alt" id="again" type="button">"다시"만 다시 보기</button><button class="btn alt" id="allc" type="button">처음부터</button></div>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <details class="tip"><summary>부모님께</summary><p id="tip"></p></details>
+  <p class="hint">녹음은 아이 휴대폰 안에서만 만들어지고, 보내기를 눌러 카톡으로 보낼 때까지 어디에도 저장되지 않아요.</p>
+  <p class="hint">학원 단어장(12월 7일 시험)의 20단어로 새로 쓴 이야기예요. 뜻풀이는 단어장 내용을 따랐어요.</p>
+</div></section>
+</main>
+
+<script>
+{
+const D=[{"k": "학원 단어 · 일요일 (12월 6일)", "t": "The Logger in the Wilderness", "i": "월요일 단어 시험 대비! 숲속 벌목꾼 이야기에 단어 11개가 숨어 있어요.", "scene": "forest", "s": "Sam works in [logging]. Every day he drives deep into the [wilderness], a wild place with no towns or cities. His most important [tool] is a [chainsaw]. He uses it to [cut down] tall trees for wood. Logging is [dangerous] work, so Sam always wears a helmet. One day, a heavy branch fell, and Sam had an [accident]. He [hurt] his leg and could not walk. His friend called an [ambulance], but the road was far away. It took two hours for the ambulance to [reach] them. Later, the doctor asked, \"What was the [reason] for the accident?\" Sam smiled and said, \"I forgot to look up!\"", "w": [["logging", "벌목", "cutting down trees for wood", "Logging gives us wood for houses and paper."], ["wilderness", "황무지, 야생 지역", "a wild place with no cities or towns", "Bears and wolves live in the wilderness."], ["tool", "도구", "something you hold in your hand and use for tasks", "A hammer is a useful tool."], ["chainsaw", "전기톱", "a powerful machine used to cut down trees", "The chainsaw is very loud."], ["cut down", "(나무를) 베어 넘기다", "to remove the body of a tree from its base", "They cut down the old tree."], ["dangerous", "위험한", "involving danger, harm, or death", "It is dangerous to swim in a storm."], ["accident", "사고", "something unplanned that hurts or damages a person or thing", "He had a bike accident yesterday."], ["hurt", "다치다, 아프다", "to suffer or feel pain", "I hurt my finger with the scissors."], ["ambulance", "구급차", "an emergency vehicle", "The ambulance took her to the hospital."], ["reach", "도달하다, 닿다", "to arrive at a certain place", "We will reach the top of the mountain soon."], ["reason", "이유", "why something happens or exists", "What is the reason you are late?"]], "e": ["It is dangerous to ~.", "~하는 것은 위험해.", ["It is dangerous to cut down trees without a helmet.", "It is dangerous to play near the road."]], "q": [["Why did Sam need an ambulance?", "Because he hurt his leg in an accident and could not walk."], ["Why did it take so long for the ambulance to reach them?", "Because they were deep in the wilderness, far from the road."]], "m": ["What do you think is the most dangerous job? What is the reason?", "가장 위험한 직업은 뭐라고 생각해? 이유도 말해 봐요. 오늘 단어를 2개 이상 써 보기!", "I think a firefighter has the most dangerous job. The reason is that they can get hurt in a fire."], "tip": "단어 시험은 철자도 나올 수 있어요. 맨 아래 단어 카드로 우리말을 보고 영어 단어를 말하고, 종이에 한 번씩 써 보게 해 주세요. wilderness, ambulance, dangerous는 철자가 헷갈리기 쉬워요."}, {"k": "학원 단어 · 월요일 (12월 7일, 시험 날)", "t": "Life Without Gravity", "i": "시험 날 아침 마지막 복습! 우주 이야기에 남은 단어 9개가 나와요.", "scene": "space", "s": "Mina is [passionate] about space. She [believes|believe] that one day she will become an astronaut. In space, there is almost no [gravity], the force that pulls things toward the Earth. Everything floats, so astronauts follow one important [rule]: tie everything down! On Earth, a big backpack can [weigh] five kilograms, and it is hard to [carry]. In space, it feels like it weighs nothing! An astronaut can easily push a box that is [double] her own weight. But floating is not always fun. Without gravity, bones get weak, so astronauts eat a healthy [diet] and exercise every day. Mina thinks nothing is [impossible] if you keep trying.", "w": [["passionate", "열정적인", "really loving or caring about something a lot", "He is passionate about soccer."], ["believe", "믿다", "to hold an opinion", "I believe you can do it!"], ["gravity", "중력", "the force that pulls things toward the Earth", "Gravity makes an apple fall from a tree."], ["rule", "규칙", "how things must be done; what is allowed", "The first rule is: no running in the hall."], ["weigh", "무게가 ~이다", "to have a particular weight", "My cat weighs four kilograms."], ["carry", "나르다, 들고 가다", "to hold something and take it somewhere", "Can you carry this bag for me?"], ["double", "두 배의", "twice as much or as many", "An adult elephant is double the size of a car."], ["diet", "식단, 식이요법", "the food a person usually eats, or a plan to eat certain foods to stay healthy", "A healthy diet has lots of vegetables."], ["impossible", "불가능한", "not able to happen or be done", "It is impossible to see the wind."]], "e": ["I believe that ~.", "나는 ~라고 믿어.", ["I believe that I can become a scientist.", "I believe that nothing is impossible."]], "q": [["Why do things float in space?", "Because there is almost no gravity in space."], ["Why do astronauts eat a healthy diet and exercise?", "Because their bones get weak without gravity."]], "m": ["What are you passionate about? What do you believe you can do one day?", "너는 무엇에 열정적이야? 언젠가 꼭 할 수 있다고 믿는 건 뭐야? passionate, believe를 써서 말해 봐요.", "I am passionate about animals. I believe that I can work with dolphins one day."], "tip": "시험 날 아침이라 짧게 해요. 이야기를 한 번 소리 내어 읽고, 맨 아래 단어 카드 20개를 빠르게 넘겨 보면 충분해요. 시험 끝나고 결과 알려 주시면 틀린 단어를 다음 주 레터에 다시 넣을게요."}];
+const SC={
+ forest:`<rect width="860" height="300" fill="url(#sk)"/><path d="M0 200 Q215 170 430 195 T860 185 V300 H0Z" fill="#5aa85a"/><path d="M0 250 H860 V300 H0Z" fill="#3f7d3f"/>${[60,150,250,620,720,800].map((x,i)=>`<g transform="translate(${x} ${210+(i%2)*14})"><rect x="-7" y="-10" width="14" height="50" fill="#6b4425"/><path d="M0 -120 L44 -10 H-44Z" fill="${i%2?'#2f7a3c':'#256b33'}"/><path d="M0 -150 L34 -60 H-34Z" fill="${i%2?'#3c9150':'#2f7a3c'}"/></g>`).join("")}<g transform="translate(470 210)"><rect x="-80" y="0" width="160" height="22" rx="11" fill="#8a5a33"/><circle cx="-80" cy="11" r="11" fill="#c89a62"/><circle cx="-80" cy="11" r="6" fill="#a77a48"/></g><g transform="translate(380 172)"><rect x="-14" y="-6" width="28" height="44" rx="8" fill="#ff7a1a"/><circle cx="0" cy="-20" r="13" fill="#f3c9a0"/><path d="M-16 -24 Q0 -46 16 -24Z" fill="#ffd23f"/><rect x="12" y="6" width="40" height="12" rx="3" fill="#d43b2a"/><path d="M52 8 h26 v8 h-26z" fill="#9aa3a8"/><rect x="-12" y="38" width="9" height="22" fill="#2b4a7a"/><rect x="3" y="38" width="9" height="22" fill="#2b4a7a"/></g>`,
+ space:`<rect width="860" height="300" fill="#141a3a"/>${Array.from({length:40},(_,i)=>`<circle cx="${(i*197)%860}" cy="${(i*89)%300}" r="${i%3?1.2:2}" fill="#fff" opacity=".8"/>`).join("")}<circle cx="120" cy="330" r="150" fill="#2f78c8"/><path d="M40 230 q40 -20 70 10 q30 30 80 0 l20 60 h-200z" fill="#4bb05e"/><circle cx="720" cy="70" r="30" fill="#e6e2d6"/><circle cx="710" cy="62" r="6" fill="#cfc9b8"/><g transform="translate(470 150) rotate(-12)"><rect x="-26" y="-8" width="52" height="60" rx="18" fill="#f4f4f4"/><circle cx="0" cy="-26" r="26" fill="#f4f4f4"/><circle cx="0" cy="-26" r="18" fill="#2a3b6b"/><path d="M-8 -34 q8 -6 16 0" stroke="#8fb8ff" stroke-width="3" fill="none"/><rect x="-44" y="0" width="18" height="40" rx="9" fill="#e8e8e8"/><rect x="26" y="-30" width="18" height="40" rx="9" fill="#e8e8e8" transform="rotate(-40 35 -10)"/><rect x="-20" y="50" width="16" height="34" rx="8" fill="#e8e8e8"/><rect x="6" y="50" width="16" height="34" rx="8" fill="#e8e8e8"/><rect x="-14" y="6" width="28" height="18" rx="4" fill="#ff7a1a"/></g><g transform="translate(600 210) rotate(20)"><rect x="-22" y="-26" width="44" height="52" rx="10" fill="#ffc83d"/><rect x="-14" y="-14" width="28" height="18" rx="5" fill="#e0a520"/></g>`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const canSay="speechSynthesis" in window;
+function show(){
+  let n=parseInt((location.hash.match(/day(\d)/)||[])[1]||"1",10)-1;if(!(n>=0&&n<D.length))n=0;const d=D[n];
+  document.getElementById("days").innerHTML=D.map((x,i)=>`<a href="#day${i+1}" ${i===n?'aria-current="page"':""}>${["일요일","월요일"][i]}</a>`).join("");
+  document.getElementById("kick").textContent=d.k;document.getElementById("title").textContent=d.t;document.getElementById("intro").textContent=d.i;
+  document.getElementById("scene").innerHTML=`<svg viewBox="0 0 860 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${esc(d.t)} 그림"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3f4"/><stop offset="1" stop-color="#e2f5ff"/></linearGradient></defs>${SC[d.scene]}</svg>`;
+  const W=Object.fromEntries(d.w.map(w=>[w[0].toLowerCase(),w]));
+  document.getElementById("story").innerHTML=esc(d.s).replace(/\[(.+?)\]/g,(m,w)=>{const [shown,key]=w.split("|");return `<button type="button" class="hl" data-w="${esc((key||shown).toLowerCase())}">${shown}</button>`});
+  const pop=document.getElementById("pop");pop.textContent="";
+  document.getElementById("story").onclick=e=>{const b=e.target.closest(".hl");if(!b)return;const w=W[b.dataset.w];pop.textContent=`${w[0]}: ${w[1]}`;if(canSay)say(w[0])};
+  document.getElementById("readAll").onclick=()=>say(d.s.replace(/\|[^\]]*/g,"").replace(/[\[\]]/g,""));
+  document.getElementById("readAll").hidden=!canSay;
+  document.getElementById("words").innerHTML=d.w.map((w,i)=>`<div class="item word"><p class="en">${esc(w[0])} ${canSay?`<button type="button" class="say" data-t="${esc(w[0])}">듣기</button>`:""}</p><p class="ko"><b>${esc(w[1])}</b></p><p class="def">${esc(w[2])}</p><p class="exs">${esc(w[3])}</p></div>`).join("");
+  document.getElementById("words").onclick=e=>{const b=e.target.closest(".say");if(b)say(b.dataset.t)};
+  document.getElementById("expr").textContent=d.e[0];document.getElementById("exprKo").textContent=d.e[1];
+  document.getElementById("exprEx").innerHTML=d.e[2].map(x=>`<li>${esc(x)}</li>`).join("");
+  document.getElementById("qs").innerHTML=d.q.map(q=>`<div class="item"><p class="en">${esc(q[0])}</p><details><summary>생각해 보고 답 확인하기</summary><p class="def">${esc(q[1])}</p></details></div>`).join("");
+  document.getElementById("mission").textContent=d.m[0];document.getElementById("missionKo").textContent=d.m[1];document.getElementById("missionEx").textContent=d.m[2];
+  document.getElementById("tip").textContent=d.tip;
+  document.title=`학원 단어 레터 ${n+1}`;
+}
+addEventListener("hashchange",()=>{show();scrollTo(0,0)});
+show();
+}
+
+{
+const DAYN=()=>parseInt((location.hash.match(/day(\d)/)||[])[1]||"1",10);
+const pickType=()=>{if(!window.MediaRecorder)return null;for(const t of["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg"])if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))return t;return ""};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+function setup(box){
+  const kind=box.dataset.kind;
+  box.innerHTML=`<button type="button" class="rb rec-go">녹음 시작</button><span class="rt" aria-live="off">0:00</span><button type="button" class="rb alt rec-send" disabled>보내기</button><audio controls hidden></audio><p class="rmsg" aria-live="polite"></p>`;
+  const go=box.querySelector(".rec-go"),send=box.querySelector(".rec-send"),au=box.querySelector("audio"),t=box.querySelector(".rt"),msg=box.querySelector(".rmsg");
+  let mr=null,chunks=[],timer=null,sec=0,file=null,stream=null;
+  const type=pickType();
+  if(type===null||!navigator.mediaDevices){go.disabled=true;msg.textContent="이 브라우저에서는 녹음이 안 돼요. 카톡 음성 메시지로 보내 주세요.";return}
+  const reset=()=>{clearInterval(timer);go.innerHTML="다시 녹음";go.classList.remove("stop")};
+  go.addEventListener("click",async()=>{
+    if(mr&&mr.state==="recording"){mr.stop();return}
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){msg.textContent="마이크 사용을 허용해 주세요. 주소창 옆 설정에서 바꿀 수 있어요.";return}
+    chunks=[];file=null;send.disabled=true;au.hidden=true;msg.textContent="";
+    mr=type?new MediaRecorder(stream,{mimeType:type}):new MediaRecorder(stream);
+    mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    mr.onstop=()=>{stream.getTracks().forEach(x=>x.stop());reset();
+      const mt=(mr.mimeType||type||"audio/webm").split(";")[0];const ext=mt.includes("mp4")?"m4a":mt.includes("ogg")?"ogg":"webm";
+      const blob=new Blob(chunks,{type:mt});
+      const d=new Date();const stamp=`${d.getMonth()+1}월${d.getDate()}일`;
+      file=new File([blob],`영어레터_학원단어${DAYN()}_${kind==="reading"?"읽기":"미션"}_${stamp}.${ext}`,{type:mt});
+      au.src=URL.createObjectURL(blob);au.hidden=false;send.disabled=false;
+      msg.textContent=`${fmt(sec)} 녹음했어요. 들어 보고 괜찮으면 보내기를 눌러요.`};
+    mr.start(1000);sec=0;t.textContent="0:00";
+    go.innerHTML='<span class="dot"></span>녹음 끝내기';go.classList.add("stop");
+    timer=setInterval(()=>{sec++;t.textContent=fmt(sec);if(sec>=300)mr.stop()},1000);
+  });
+  send.addEventListener("click",async()=>{
+    if(!file)return;
+    const data={files:[file],title:file.name};
+    if(navigator.canShare&&navigator.canShare(data)){
+      try{await navigator.share(data);msg.textContent="보냈어요! 정말 잘했어요."}catch(e){if(e.name!=="AbortError")msg.textContent="보내기가 안 됐어요. 한 번 더 눌러 보세요."}
+    }else{
+      const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+      msg.textContent="파일로 저장했어요. 카톡에서 파일로 보내 주세요."}
+  });
+  addEventListener("hashchange",()=>{if(mr&&mr.state==="recording")mr.stop();file=null;send.disabled=true;au.hidden=true;au.removeAttribute("src");t.textContent="0:00";msg.textContent="";go.innerHTML="녹음 시작"});
+}
+document.querySelectorAll(".recbox").forEach(setup);
+}
+
+{
+const ALL=D.flatMap(d=>d.w);
+const K="acad-cards-1";let st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const box=document.getElementById("cards"),sc=document.getElementById("score");
+const es=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+box.innerHTML=ALL.map((w,i)=>`<div class="card" data-i="${i}"><button type="button" class="face" data-ko="${es(w[1])}" data-en="${es(w[0])}">${es(w[1])}</button><div class="row"><button type="button" class="ok" aria-pressed="false">알아요</button><button type="button" class="ng" aria-pressed="false">다시</button></div></div>`).join("");
+const draw=()=>{box.querySelectorAll(".card").forEach(c=>{const v=st[c.dataset.i];c.querySelector(".ok").setAttribute("aria-pressed",String(v===1));c.querySelector(".ng").setAttribute("aria-pressed",String(v===0))});const k=Object.values(st).filter(v=>v===1).length,n=Object.values(st).filter(v=>v===0).length;sc.textContent=`알아요 ${k}개 · 다시 ${n}개 · 남은 카드 ${ALL.length-k-n}개`};
+box.addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;const f=e.target.closest(".face");if(f){const o=f.classList.toggle("open");f.textContent=o?f.dataset.en:f.dataset.ko;if(o){try{const u=new SpeechSynthesisUtterance(f.dataset.en);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(x){}}return}
+ if(e.target.closest(".ok"))st[c.dataset.i]=1;else if(e.target.closest(".ng"))st[c.dataset.i]=0;else return;sv();draw()});
+document.getElementById("again").addEventListener("click",()=>{box.querySelectorAll(".card").forEach(c=>c.classList.toggle("hide",st[c.dataset.i]!==0))});
+document.getElementById("allc").addEventListener("click",()=>{st={};sv();box.querySelectorAll(".card").forEach(c=>{c.classList.remove("hide");const f=c.querySelector(".face");f.classList.remove("open");f.textContent=f.dataset.ko});draw()});
+draw();
+}
+</script>
+</body>
+</html>
