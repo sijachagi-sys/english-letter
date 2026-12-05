@@ -253,10 +253,10 @@ function setup(box){
     if(!file)return;
     const data={files:[file],title:file.name};
     if(navigator.canShare&&navigator.canShare(data)){
-      try{await navigator.share(data);msg.textContent="보냈어요! 정말 잘했어요."}catch(e){if(e.name!=="AbortError")msg.textContent="보내기가 안 됐어요. 한 번 더 눌러 보세요."}
+      try{await navigator.share(data);msg.textContent="보냈어요! 정말 잘했어요.";try{localStorage.setItem("rec:"+(location.pathname.split("/").pop()||"index.html")+(location.hash||"#day1")+":"+kind,String(Date.now()))}catch(x){}}catch(e){if(e.name!=="AbortError")msg.textContent="보내기가 안 됐어요. 한 번 더 눌러 보세요."}
     }else{
       const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
-      msg.textContent="파일로 저장했어요. 카톡에서 파일로 보내 주세요."}
+      msg.textContent="파일로 저장했어요. 카톡에서 파일로 보내 주세요.";try{localStorage.setItem("rec:"+(location.pathname.split("/").pop()||"index.html")+(location.hash||"#day1")+":"+kind,String(Date.now()))}catch(x){}}
   });
   addEventListener("hashchange",()=>{if(mr&&mr.state==="recording")mr.stop();file=null;send.disabled=true;au.hidden=true;au.removeAttribute("src");t.textContent="0:00";msg.textContent="";go.innerHTML="녹음 시작"});
 }
@@ -266,7 +266,7 @@ document.querySelectorAll(".recbox").forEach(setup);
 {
 const ALL=window.LETTER_DATA.flatMap(d=>d.w);
 const K="acad-cards-1";let st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
-const sv=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(st));localStorage.setItem("cards:"+K,JSON.stringify({known:ALL.filter((w,i)=>st[i]===1).map(w=>w[0]),again:ALL.filter((w,i)=>st[i]===0).map(w=>w[0]),total:ALL.length,at:Date.now()}))}catch(e){}};
 const box=document.getElementById("cards"),sc=document.getElementById("score");
 const es=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 box.innerHTML=ALL.map((w,i)=>`<div class="card" data-i="${i}"><button type="button" class="face" data-ko="${es(w[1])}" data-en="${es(w[0])}">${es(w[1])}</button><div class="row"><button type="button" class="ok" aria-pressed="false">알아요</button><button type="button" class="ng" aria-pressed="false">다시</button></div></div>`).join("");

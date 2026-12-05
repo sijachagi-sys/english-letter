@@ -254,10 +254,10 @@ function setup(box){
     if(!file)return;
     const data={files:[file],title:file.name};
     if(navigator.canShare&&navigator.canShare(data)){
-      try{await navigator.share(data);msg.textContent="보냈어요! 정말 잘했어요."}catch(e){if(e.name!=="AbortError")msg.textContent="보내기가 안 됐어요. 한 번 더 눌러 보세요."}
+      try{await navigator.share(data);msg.textContent="보냈어요! 정말 잘했어요.";try{localStorage.setItem("rec:"+(location.pathname.split("/").pop()||"index.html")+(location.hash||"#day1")+":"+kind,String(Date.now()))}catch(x){}}catch(e){if(e.name!=="AbortError")msg.textContent="보내기가 안 됐어요. 한 번 더 눌러 보세요."}
     }else{
       const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
-      msg.textContent="파일로 저장했어요. 카톡에서 파일로 보내 주세요."}
+      msg.textContent="파일로 저장했어요. 카톡에서 파일로 보내 주세요.";try{localStorage.setItem("rec:"+(location.pathname.split("/").pop()||"index.html")+(location.hash||"#day1")+":"+kind,String(Date.now()))}catch(x){}}
   });
   addEventListener("hashchange",()=>{if(mr&&mr.state==="recording")mr.stop();file=null;send.disabled=true;au.hidden=true;au.removeAttribute("src");t.textContent="0:00";msg.textContent="";go.innerHTML="녹음 시작"});
 }

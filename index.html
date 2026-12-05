@@ -17,11 +17,13 @@ h2{font:400 24px Jua,sans-serif;margin:22px 0 8px}
 .st{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
 .st.done{background:#2fae55;color:#fff}.st.miss{background:#ffe0dc;color:#9a2a20}.st.todo{background:var(--leaf);color:var(--soft)}.st.now{background:var(--sun);color:#2a1e00}
 .list a.future{opacity:.55}
+.wk{margin:18px 0 0}.wk button{font:700 17px "Noto Sans KR",sans-serif;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--forest);color:#fff;cursor:pointer}.wk p{margin:6px 0 0}.hint{font-size:14px;color:var(--soft)}
 .empty{color:var(--soft)}
 </style></head><body>
 <header><h1>매일 영어 레터</h1><p>하루 한 장! 오늘의 레터를 읽고, 말하고, 녹음해요.</p><div class="prog"><div class="bar"><i id="fill"></i></div><span id="cnt"></span></div></header>
 <main>
 <h2>오늘의 레터</h2><div id="today"></div>
+<div class="wk"><button type="button" id="weekly">이번 주 기록 보내기</button><p id="wmsg" aria-live="polite"></p><p class="hint">일요일 저녁에 한 번 눌러서 엄마·아빠 카톡으로 보내 주세요.</p></div>
 <h2>지난 레터</h2><ul class="list" id="past"></ul>
 <h2>다음 레터</h2><ul class="list" id="next"></ul>
 </main>
@@ -37,5 +39,25 @@ document.getElementById("past").innerHTML=past.map(l=>row(l,"")).join("")||'<li 
 document.getElementById("next").innerHTML=next.map(l=>row(l,"future")).join("")||'<li class="empty">곧 새 레터가 올라와요.</li>';
 const upto=LETTERS.filter(l=>l.date<=t),dn=upto.filter(l=>LT.isDone(l.href)).length;
 document.getElementById("cnt").textContent=`${dn} / ${upto.length} 완료`;document.getElementById("fill").style.width=(upto.length?dn/upto.length*100:0)+"%";
+}
+
+{
+const btn=document.getElementById("weekly"),wm=document.getElementById("wmsg");
+const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const keys=()=>{const a=[];try{for(let i=0;i<localStorage.length;i++)a.push(localStorage.key(i))}catch(e){}return a};
+function report(){
+  const t=LT.today();const d=new Date();d.setDate(d.getDate()-6);
+  const from=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  const wk=LETTERS.filter(l=>l.date>=from&&l.date<=t);
+  const lines=[`[영어 레터 주간 기록] ${LT.label(from)} ~ ${LT.label(t)}`,`완료 ${wk.filter(l=>LT.isDone(l.href)).length} / ${wk.length}`];
+  wk.forEach(l=>{const r=ls("rec:"+l.href+":reading"),m=ls("rec:"+l.href+":mission");lines.push(`${LT.isDone(l.href)?"O":"X"} ${LT.label(l.date)} ${l.title} · 읽기녹음 ${r?"O":"-"} · 미션녹음 ${m?"O":"-"}`)});
+  keys().filter(k=>k&&k.startsWith("cards:")).forEach(k=>{try{const c=JSON.parse(ls(k));lines.push(`단어 카드: 알아요 ${c.known.length} · 다시 ${c.again.length} / ${c.total}`);if(c.again.length)lines.push(`다시 단어: ${c.again.join(", ")}`)}catch(e){}});
+  return lines.join("\n");
+}
+btn.addEventListener("click",async()=>{
+  const text=report();
+  if(navigator.share){try{await navigator.share({text});wm.textContent="보냈어요!";return}catch(e){if(e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(text);wm.textContent="복사했어요. 카톡에 붙여 넣어 보내 주세요."}catch(e){wm.textContent=text}
+});
 }
 </script></body></html>
