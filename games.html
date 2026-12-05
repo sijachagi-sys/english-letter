@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단어 게임</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@700;800&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful, for a 10-year-old the night before a word test
+   IDEA an arcade cabinet in a nature notebook: two quick games on one screen
+   PICTURE the game board itself: tiles to match, or a big quiz word with a timer ring
+   COLOUR forest green ground band, sun yellow highlights, pond blue for matched tiles, coral for misses
+   TYPE Jua titles, Nunito for English words, Noto Sans KR body
+   LAYOUT title + set picker, game tabs, board fills the screen; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a14);--ink:light-dark(#14281d,#e8f1ea);--soft:light-dark(#4a6152,#a9bfb0);--line:light-dark(#cfe0cf,#2b4434);--leaf:light-dark(#e6f2e3,#1a2e22);--card:light-dark(#fff,#13231a);--forest:#1f5a3a;--sun:#ffc83d;--pond:#2f8fc6;--bad:#d9483b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",sans-serif;overflow-x:clip}
+header{background:var(--forest);color:#fff;padding:24px max(5vw,16px) 20px}
+header a{color:#ffe9a8;font-weight:700;text-decoration:none}
+h1{font:400 clamp(30px,6vw,44px)/1.1 Jua,sans-serif;margin:8px 0 10px}
+select{font:16px "Noto Sans KR",sans-serif;min-height:44px;border-radius:10px;border:0;padding:0 10px;max-width:100%}
+main{max-width:760px;margin:0 auto;padding:18px max(5vw,16px) 40px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;font:400 20px Jua,sans-serif;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#2a1e00}
+button:focus-visible{outline:3px solid var(--pond);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.top b{font:800 20px Nunito,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{font:inherit;min-height:72px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:6px;font-size:16px;font-weight:700;line-height:1.25}
+.tile.en{font:800 18px/1.2 Nunito,sans-serif}
+.tile.sel{border-color:var(--sun);background:light-dark(#fff6d6,#2a2410)}
+.tile.ok{background:var(--pond);border-color:var(--pond);color:#fff;visibility:hidden}
+.tile.ok.show{visibility:visible;opacity:.35}
+.tile.no{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.big{text-align:center;padding:18px 10px;background:var(--leaf);border-radius:20px;margin-bottom:12px}
+.big p{margin:0;color:var(--soft);font-weight:700}
+.big strong{display:block;font:400 clamp(30px,7vw,42px)/1.2 Jua,sans-serif;margin:6px 0}
+.timer{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 12px}
+.timer i{display:block;height:100%;background:var(--sun);width:100%}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{font:800 19px/1.2 Nunito,sans-serif;min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opt.ok{background:#2fae55;border-color:#2fae55;color:#fff}.opt.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.go{font:400 22px Jua,sans-serif;min-height:56px;padding:0 28px;border-radius:999px;border:0;background:var(--forest);color:#fff;cursor:pointer}
+.res{text-align:center;padding:10px 0}
+.res strong{display:block;font:400 34px Jua,sans-serif;color:var(--forest)}
+:root[data-theme=dark] .res strong{color:#9fd8b0}
+.res ul{text-align:left;display:inline-block;margin:8px 0 14px}
+.best{color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){.tile.no{animation:none}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<header><a href="./">← 레터 목록</a><h1>단어 게임</h1><label for="set" class="sr">단어 세트 </label><select id="set"></select></header>
+<main>
+<div class="tabs"><button type="button" id="tMatch" aria-pressed="true">짝 맞추기</button><button type="button" id="tQuiz" aria-pressed="false">30초 퀴즈</button></div>
+<section id="match"></section>
+<section id="quiz" hidden></section>
+</main>
+<script src="words.js"></script>
+<script>
+{
+const es=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const S=window.WORDSETS||[],sel=document.getElementById("set");
+sel.innerHTML=S.map((s,i)=>`<option value="${i}">${es(s.name)} (${s.words.length}개)</option>`).join("");
+const W=()=>S[+sel.value||0].words;
+// ---- match game: 6 pairs per round ----
+const M=document.getElementById("match");let pick=null,left=0,miss=0,t0=0;
+function newMatch(){
+  const pairs=shuf(W()).slice(0,6);left=pairs.length;miss=0;pick=null;t0=Date.now();
+  const tiles=shuf(pairs.flatMap((p,i)=>[{t:p[0],k:i,en:1},{t:p[1],k:i,en:0}]));
+  M.innerHTML=`<div class="top"><span>영어 단어와 우리말 뜻을 짝 지어요</span><b id="mLeft">${left}쌍 남음</b></div><div class="grid">${tiles.map(x=>`<button type="button" class="tile${x.en?" en":""}" data-k="${x.k}" data-en="${x.en}" data-t="${es(x.t)}">${es(x.t)}</button>`).join("")}</div>`;
+}
+M.addEventListener("click",e=>{
+  const b=e.target.closest(".tile");if(b){if(b.classList.contains("ok"))return;
+    if(b.dataset.en==="1")say(b.dataset.t);
+    if(!pick){pick=b;b.classList.add("sel");return}
+    if(pick===b){b.classList.remove("sel");pick=null;return}
+    if(pick.dataset.k===b.dataset.k&&pick.dataset.en!==b.dataset.en){[pick,b].forEach(x=>{x.classList.remove("sel");x.classList.add("ok")});left--;pick=null;document.getElementById("mLeft").textContent=`${left}쌍 남음`;
+      if(!left){const sec=Math.round((Date.now()-t0)/1000);const k="best:match:"+sel.value;const best=+get(k)||0;const nb=!best||sec<best;if(nb)put(k,sec);
+        setTimeout(()=>{M.innerHTML=`<div class="res"><strong>다 맞혔어요!</strong><p>${sec}초 · 틀린 횟수 ${miss}번${nb?" · 새 기록!":""}</p><p class="best">최고 기록 ${nb?sec:best}초</p><button type="button" class="go" id="mAgain">한 판 더</button></div>`},350)}}
+    else{miss++;const a=pick,c=b;[a,c].forEach(x=>{x.classList.remove("sel");x.classList.add("no")});setTimeout(()=>[a,c].forEach(x=>x.classList.remove("no")),400);pick=null}
+    return}
+  if(e.target.id==="mAgain")newMatch();
+});
+// ---- 30-second quiz ----
+const Q=document.getElementById("quiz");let qt=null,score=0,wrong=[],cur=null,end=0,raf=0;
+function quizStart(){
+  const k="best:quiz:"+sel.value;
+  Q.innerHTML=`<div class="res"><p>우리말 뜻을 보고 맞는 영어 단어를 골라요.<br>30초 안에 몇 개 맞힐 수 있을까?</p><p class="best">최고 기록 ${+get(k)||0}개</p><button type="button" class="go" id="qGo">시작!</button></div>`;
+}
+function nextQ(){
+  const ws=W();cur=ws[Math.floor(Math.random()*ws.length)];
+  const opts=shuf([cur,...shuf(ws.filter(w=>w!==cur)).slice(0,3)]);
+  document.getElementById("qWord").textContent=cur[1];
+  document.getElementById("qOpts").innerHTML=opts.map(o=>`<button type="button" class="opt" data-e="${es(o[0])}">${es(o[0])}</button>`).join("");
+}
+function tick(){const r=Math.max(0,end-Date.now());document.getElementById("qBar").style.width=(r/300)+"%";document.getElementById("qSec").textContent=Math.ceil(r/1000)+"초";if(r<=0)return quizEnd();raf=requestAnimationFrame(tick)}
+function quizEnd(){
+  cancelAnimationFrame(raf);const k="best:quiz:"+sel.value;const best=+get(k)||0;const nb=score>best;if(nb)put(k,score);
+  const ws=[...new Map(wrong.map(w=>[w[0],w])).values()];
+  Q.innerHTML=`<div class="res"><strong>${score}개 맞혔어요!</strong>${nb?"<p>새 기록이에요!</p>":`<p class="best">최고 기록 ${best}개</p>`}${ws.length?`<p>다시 볼 단어</p><ul>${ws.map(w=>`<li><b>${es(w[0])}</b> ${es(w[1])}</li>`).join("")}</ul>`:"<p>틀린 단어가 하나도 없어요!</p>"}<br><button type="button" class="go" id="qGo">다시 도전</button></div>`;
+}
+Q.addEventListener("click",e=>{
+  if(e.target.id==="qGo"){score=0;wrong=[];end=Date.now()+30000;
+    Q.innerHTML=`<div class="top"><b id="qScore">0개</b><span id="qSec">30초</span></div><div class="timer"><i id="qBar"></i></div><div class="big"><p>이 뜻의 영어 단어는?</p><strong id="qWord"></strong></div><div class="opts" id="qOpts"></div>`;
+    nextQ();tick();return}
+  const b=e.target.closest(".opt");if(!b||Date.now()>end||b.disabled)return;
+  const ok=b.dataset.e===cur[0];document.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+  if(ok){score++;b.classList.add("ok")}else{wrong.push(cur);b.classList.add("no");document.querySelectorAll(".opt").forEach(x=>{if(x.dataset.e===cur[0])x.classList.add("ok")})}
+  say(cur[0]);document.getElementById("qScore").textContent=score+"개";
+  setTimeout(()=>{if(Date.now()<end)nextQ()},ok?350:900);
+});
+const tabs={tMatch:M,tQuiz:Q};
+for(const id in tabs)document.getElementById(id).addEventListener("click",()=>{cancelAnimationFrame(raf);for(const j in tabs){document.getElementById(j).setAttribute("aria-pressed",String(j===id));tabs[j].hidden=j!==id}if(id==="tQuiz")quizStart();else newMatch()});
+sel.addEventListener("change",()=>{cancelAnimationFrame(raf);M.hidden?quizStart():newMatch()});
+newMatch();
+}
+</script>
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
+</body></html>

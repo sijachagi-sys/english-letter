@@ -18,12 +18,23 @@ h2{font:400 24px Jua,sans-serif;margin:22px 0 8px}
 .st.done{background:#2fae55;color:#fff}.st.miss{background:#ffe0dc;color:#9a2a20}.st.todo{background:var(--leaf);color:var(--soft)}.st.now{background:var(--sun);color:#2a1e00}
 .list a.future{opacity:.55}
 .wk{margin:18px 0 0}.wk button{font:700 17px "Noto Sans KR",sans-serif;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--forest);color:#fff;cursor:pointer}.wk p{margin:6px 0 0}.hint{font-size:14px;color:var(--soft)}
+.streak{margin:10px 0 0;font:400 22px Jua,sans-serif;color:#ffe9a8}
+.games{display:block;margin:18px 0 0;border-radius:18px;padding:16px 20px;background:var(--leaf);color:inherit;text-decoration:none;border:2px solid var(--line)}
+.games b{display:block;font:400 22px Jua,sans-serif;color:var(--forest)}
+.book{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.stk{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;font-size:34px;background:var(--leaf);border:2px dashed var(--line)}
+.stk.got{background:light-dark(#fff6d6,#2a2410);border:2px solid var(--sun)}
+.stk.no{filter:grayscale(1);opacity:.25;font-size:26px}
+.stk small{display:block;font-size:11px;line-height:1.1;text-align:center}
+.list .stx{font-size:22px;margin-right:4px}
 .empty{color:var(--soft)}
 </style></head><body>
-<header><h1>매일 영어 레터</h1><p>하루 한 장! 오늘의 레터를 읽고, 말하고, 녹음해요.</p><div class="prog"><div class="bar"><i id="fill"></i></div><span id="cnt"></span></div></header>
+<header><h1>매일 영어 레터</h1><p>하루 한 장! 오늘의 레터를 읽고, 말하고, 녹음해요.</p><div class="prog"><div class="bar"><i id="fill"></i></div><span id="cnt"></span></div><p class="streak" id="streak"></p></header>
 <main>
 <h2>오늘의 레터</h2><div id="today"></div>
 <div class="wk"><button type="button" id="weekly">이번 주 기록 보내기</button><p id="wmsg" aria-live="polite"></p><p class="hint">일요일 저녁에 한 번 눌러서 엄마·아빠 카톡으로 보내 주세요.</p></div>
+<a class="games" href="games.html"><b>단어 게임</b><span>짝 맞추기 · 30초 퀴즈로 이번 주 단어 연습하기</span></a>
+<h2>스티커 도감</h2><div class="book" id="book"></div>
 <h2>지난 레터</h2><ul class="list" id="past"></ul>
 <h2>다음 레터</h2><ul class="list" id="next"></ul>
 </main>
@@ -59,5 +70,12 @@ btn.addEventListener("click",async()=>{
   if(navigator.share){try{await navigator.share({text});wm.textContent="보냈어요!";return}catch(e){if(e.name==="AbortError")return}}
   try{await navigator.clipboard.writeText(text);wm.textContent="복사했어요. 카톡에 붙여 넣어 보내 주세요."}catch(e){wm.textContent=text}
 });
+}
+
+{
+const es=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t=LT.today(),s=LT.streak();
+document.getElementById("streak").textContent=s>=2?`🔥 ${s}일 연속 공부 중!`:s===1?"🔥 1일째! 내일도 이어 가요":"오늘 레터를 끝내고 스티커를 모아요!";
+document.getElementById("book").innerHTML=LETTERS.map(l=>{const [em,nm]=LT.sticker(l.href);const d=LT.isDone(l.href);return d?`<div class="stk got" title="${es(nm)}"><span>${em}<small>${es(nm)}</small></span></div>`:l.date<=t?`<div class="stk no" title="아직 안 했어요">${em}</div>`:`<div class="stk" title="${es(LT.label(l.date))}"></div>`}).join("");
 }
 </script></body></html>

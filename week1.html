@@ -113,6 +113,24 @@ body{padding-bottom:24px}
 .donebtn{font:700 17px "Noto Sans KR",sans-serif;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--forest);color:#fff;cursor:pointer}
 .donebtn.on{background:#2fae55}
 .homebtn{color:var(--pond);font-weight:700;padding:12px 4px}
+.gamebtn{display:inline-block;margin-top:10px;color:var(--pond);font-weight:700}
+.gotst{font-size:40px;line-height:1}
+.undo{font:inherit;font-size:14px;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px}
+.cel{position:fixed;inset:0;background:rgba(10,30,20,.72);z-index:20;display:grid;place-items:center;padding:16px}
+.cel[hidden]{display:none}
+.cel-in{background:var(--bg);color:var(--ink);border-radius:24px;padding:28px 22px;max-width:420px;width:100%;text-align:center;max-height:92vh;overflow:auto}
+.cel-k{margin:0;font:400 24px Jua,sans-serif;color:var(--forest)}
+.cel-st{font-size:min(30vw,120px);line-height:1.15;margin:8px 0 0;animation:pop .6s ease-out}
+.cel-n{margin:0;font-weight:700}
+.cel-s{margin:6px 0 14px;font:400 22px Jua,sans-serif;color:#c25a00}
+.cel-w{background:var(--leaf);border-radius:14px;padding:10px 12px;margin:0 0 16px;text-align:left}
+.cel-w p{margin:0 0 4px;font-weight:700;font-size:14px;color:var(--soft)}
+.cel-w span{display:block;font-size:16px}.cel-w b{font-family:Nunito,sans-serif}
+.cel-m{min-height:1.4em;margin:8px 0 0;font-size:14px;font-weight:700;color:var(--forest)}
+.cel-x{font:inherit;background:none;border:0;color:var(--soft);text-decoration:underline;min-height:44px;cursor:pointer;margin-top:4px}
+.noscroll{overflow:hidden}
+@keyframes pop{0%{transform:scale(.2) rotate(-20deg);opacity:0}70%{transform:scale(1.15) rotate(6deg);opacity:1}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.cel-st{animation:none}}
 </style>
 </head>
 <body>
@@ -190,6 +208,7 @@ const D=[
   q:[["Why does a duck have webbed feet?","So it can swim easily. The skin between its toes works like a paddle."],["What keeps a whale warm?","A thick layer of fat called blubber."]],
   m:["Invent a new animal! Where does it live, and what special body part does it have?","새로운 동물을 만들어 봐요! 어디에 살고, 어떤 특별한 몸을 가졌을까요? 오늘의 표현을 써 봐요.","My animal lives in a volcano. It has fireproof skin, so it can swim in lava. I think it eats hot rocks!"],
   tip:"상상하는 미션이라 아이가 가장 신나게 말할 수 있는 날이에요. 그림으로 먼저 그려 보고 설명하게 해도 좋아요. 녹음이 30초를 넘으면 크게 칭찬해 주세요."}];
+window.LETTER_DATA=D;
 const SC={
  bear:`<rect width="860" height="300" fill="url(#sk)"/><circle cx="700" cy="70" r="36" fill="#fff6c8"/><path d="M0 210 Q200 180 420 205 T860 195 V300 H0Z" fill="#e9f6fb"/><path d="M0 240 H860 V300 H0Z" fill="#2f78a8"/><path d="M300 240 L340 205 H560 L600 240Z" fill="#f4fbff"/><path d="M300 240 L340 205 H380 L350 240Z" fill="#cfe6f1"/><g transform="translate(450 200)"><ellipse cx="0" cy="0" rx="62" ry="30" fill="#fbfbf6"/><ellipse cx="0" cy="10" rx="56" ry="18" fill="#e4e8e0"/><circle cx="58" cy="-14" r="22" fill="#fbfbf6"/><circle cx="50" cy="-34" r="7" fill="#fbfbf6"/><circle cx="76" cy="-10" r="4" fill="#14281d"/><circle cx="62" cy="-20" r="3" fill="#14281d"/><rect x="-46" y="14" width="16" height="22" rx="7" fill="#fbfbf6"/><rect x="26" y="14" width="16" height="22" rx="7" fill="#fbfbf6"/></g>`,
  owl:`<rect width="860" height="300" fill="#1d3b5c"/><circle cx="160" cy="70" r="34" fill="#fff4c4"/><circle cx="148" cy="62" r="34" fill="#1d3b5c"/><g fill="#fff" opacity=".7"><circle cx="300" cy="40" r="2"/><circle cx="520" cy="60" r="2"/><circle cx="760" cy="30" r="2"/><circle cx="640" cy="110" r="1.5"/></g><path d="M0 250 Q430 220 860 250 V300 H0Z" fill="#2f5a3a"/><path d="M380 140 L860 120" stroke="#5a3a22" stroke-width="16" stroke-linecap="round"/><g transform="translate(560 90)"><ellipse cx="0" cy="0" rx="40" ry="52" fill="#a8763e"/><ellipse cx="0" cy="12" rx="26" ry="36" fill="#e8c993"/><circle cx="-15" cy="-22" r="14" fill="#fff"/><circle cx="15" cy="-22" r="14" fill="#fff"/><circle cx="-15" cy="-22" r="7" fill="#14281d"/><circle cx="15" cy="-22" r="7" fill="#14281d"/><path d="M-5 -8 L0 2 L5 -8Z" fill="#ffb020"/><path d="M-30 -48 L-20 -34 L-36 -36Z M30 -48 L20 -34 L36 -36Z" fill="#a8763e"/></g><g transform="translate(250 252)"><ellipse cx="0" cy="0" rx="16" ry="10" fill="#9a8f84"/><circle cx="14" cy="-6" r="7" fill="#9a8f84"/><circle cx="18" cy="-12" r="4" fill="#c8b8a8"/><path d="M-16 0 q-18 -4 -24 8" stroke="#9a8f84" stroke-width="2" fill="none"/></g>`,
