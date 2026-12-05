@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수학 레터 1주차</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm: a daily math letter a 10-year-old opens from KakaoTalk on a phone at 8 pm
+   IDEA a page of a grid-paper math notebook with a set square, one shape idea per day
+   PICTURE a live drawing on graph paper that the child bends with a slider until the idea "clicks"
+   COLOUR set-square blue ground, graph-paper white, coral for the key line, sun yellow for the mission
+   TYPE Jua for titles and numbers, Noto Sans KR body
+   LAYOUT day tabs, title, live drawing, then story, one sentence, try it, problems, mission in one column */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14213d;--soft:#4b5a7a;--blue:#1f4fb4;--paper:#f4f7ff;--grid:#dce5fb;--line:#d3dcf2;--coral:#ff5a3c;--sun:#ffc83d;--card:#ffffff}
+@supports (color:light-dark(#000,#fff)){:root{--bg:light-dark(#ffffff,#0e1526);--ink:light-dark(#14213d,#e6ecfa);--soft:light-dark(#4b5a7a,#a8b5d4);--paper:light-dark(#f4f7ff,#121c33);--grid:light-dark(#dce5fb,#1d2b4d);--line:light-dark(#d3dcf2,#2a3a60);--card:light-dark(#ffffff,#141f38)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,44px);padding-inline:max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+header{background:var(--blue);color:#fff;padding-bottom:20px}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.days a{color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 14px;font-weight:700;font-size:15px;min-height:40px;line-height:24px}
+.days a[aria-current]{background:var(--sun);border-color:var(--sun);color:#2a1e00}
+.days a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.kick{margin:0 0 6px;color:#ffe39a;font-weight:700}
+h1{font:400 clamp(32px,6vw,48px)/1.1 Jua,sans-serif;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;max-width:60ch;color:#dbe5ff}
+.scene{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid var(--line)}
+.scene .wrap{padding:18px 0 22px}
+.fig{position:relative;width:100%;aspect-ratio:860/300;min-height:200px}
+.fig svg{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible}
+.ln{stroke:var(--ink);stroke-width:4;stroke-linecap:round;fill:none}
+.hot{stroke:var(--coral);stroke-width:5;stroke-linecap:round;fill:none}
+.dash{stroke:var(--soft);stroke-width:2.5;stroke-dasharray:7 7;fill:none}
+.mk{stroke:var(--coral);stroke-width:3;fill:none}
+.sh{fill:rgba(31,79,180,.12);fill:light-dark(rgba(31,79,180,.12),rgba(120,160,255,.16));stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.dot{fill:var(--coral)}
+.lb{fill:var(--ink);font:400 24px Jua,sans-serif}
+.lbs{fill:var(--soft);font:700 17px "Noto Sans KR",sans-serif}
+.lbh{fill:var(--coral);font:400 26px Jua,sans-serif}
+.ctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
+.ctl label{font-weight:700;white-space:nowrap}
+input[type=range]{flex:1 1 220px;height:44px;accent-color:var(--coral);cursor:pointer}
+input[type=range]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cap{margin:8px 0 0;font:400 clamp(19px,2.6vw,22px)/1.45 Jua,sans-serif;min-height:2.9em;color:var(--ink)}
+.cap ul{list-style:none;padding:0;margin:4px 0 0;font:15px/1.6 "Noto Sans KR",sans-serif}
+.cap li b{display:inline-block;width:1.6em;color:var(--coral)}
+.cap li.no{color:var(--soft)}
+.cap li.no b{color:var(--soft)}
+h2{font:400 clamp(25px,4vw,32px)/1.15 Jua,sans-serif;margin:0 0 10px;color:var(--blue)}
+:root[data-theme=dark] h2{color:#9db8ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#9db8ff}}
+.part{border-top:1px solid var(--line)}
+.story{font-size:17px;max-width:64ch;margin:0}
+.story p{margin:0 0 12px}
+.key{background:linear-gradient(transparent 58%,#ffe08a 58%);background:linear-gradient(transparent 58%,light-dark(#ffe08a,#6b5410) 58%);font-weight:700;padding:0 2px}
+.rule{background:var(--paper);border-left:6px solid var(--blue);border-radius:0 14px 14px 0;padding:16px 18px;font-size:18px;font-weight:700;margin:0}
+.do{margin:0;padding-left:1.4em}
+.do li{margin:6px 0}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.item p{margin:0;font-size:17px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:6px;background:var(--paper);color:var(--blue);border:1px solid var(--line)}
+.tag.t3{background:var(--coral);color:#fff;border-color:var(--coral)}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--blue);font-weight:700;min-height:32px}
+:root[data-theme=dark] summary{color:#9db8ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) summary{color:#9db8ff}}
+summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.ans{margin:6px 0 0!important;color:var(--soft)}
+.mission{background:var(--sun);color:#2a1e00}
+.mission h2{color:#2a1e00!important}
+.mission p{margin:0 0 10px;font-size:17px;max-width:64ch}
+.mission .send{font-weight:700;margin:0}
+.hint{font-size:14px;color:var(--soft);margin:10px 0 0}
+@media(prefers-reduced-motion:no-preference){.fig svg .hot{transition:stroke .2s}}
+@media(max-width:600px){.lb{font-size:28px}.lbs{font-size:20px}}
+.done{background:var(--blue);color:#fff;text-align:center}
+.done h2{color:#fff!important}
+.done p{margin:0 auto 14px;max-width:52ch}
+.chal{margin:0 0 4px;font-weight:700;color:var(--blue)}
+.chal.won{color:var(--coral)}
+.chs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ch{font:700 16px "Noto Sans KR",sans-serif;min-height:44px;padding:6px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ch:hover:not(:disabled){border-color:var(--blue)}
+.ch:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.ch.right{background:#1f9d55;border-color:#1f9d55;color:#fff;opacity:1}
+.ch.wrong{opacity:.45;text-decoration:line-through}
+.ch:disabled{cursor:default}
+.fb{min-height:1.5em;font-weight:700;margin:8px 0 0!important}
+.fb.ok{color:#1f9d55}.fb.no{color:var(--coral)}
+.mission textarea{display:block;width:100%;margin:10px 0 0;font:17px/1.55 "Noto Sans KR",sans-serif;border:2px solid #2a1e00;border-radius:14px;padding:12px;background:#fffdf3;color:#2a1e00;min-height:110px;resize:vertical}
+.mission textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+#mMsg{font-weight:700}
+.answers{margin:14px 0 0}
+.answers p{margin:0 0 10px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mbtn{font:700 17px "Noto Sans KR",sans-serif;min-height:52px;padding:0 22px;border-radius:999px;border:2px solid #2a1e00;background:transparent;color:#2a1e00;cursor:pointer;margin-top:6px}
+.mbtn[aria-pressed=true]{background:#2a1e00;color:var(--sun)}
+.mbtn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.big:disabled{opacity:.55;cursor:not-allowed}
+.left{font-size:15px;color:#dbe5ff;margin:10px auto 0!important}
+.stamps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:520px;margin:18px auto 0}
+.st{aspect-ratio:1;min-height:38px;border-radius:50%;border:2px dashed rgba(255,255,255,.5);display:grid;place-items:center;font:400 clamp(13px,2.4vw,16px)/1.1 Jua,sans-serif;color:rgba(255,255,255,.8)}
+.st.on{background:var(--sun);border:2px solid var(--sun);color:#2a1e00}
+.st.now{box-shadow:0 0 0 3px #fff}
+.streak{margin:10px auto 0!important;font-weight:700;color:#ffe39a}
+.bar{position:sticky;bottom:0;background:var(--blue);color:#fff;padding:8px max(5vw,16px);z-index:5;border-top:1px solid rgba(255,255,255,.2)}
+.bar .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:700}
+.bar i{font-style:normal;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.15);white-space:nowrap}
+.bar i.ok{background:var(--sun);color:#2a1e00}
+.log{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px;min-width:420px}
+.log th,.log td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.log td.n{text-align:right}
+.src{font-size:13px;color:var(--soft);margin:8px 0 0}
+.big{font:400 clamp(22px,4vw,28px)/1 Jua,sans-serif;min-height:60px;padding:0 32px;border-radius:999px;border:0;background:var(--sun);color:#2a1e00;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.big:focus-visible,.alt:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.big[aria-pressed=true]{background:#fff;color:var(--blue)}
+.scroll{overflow-x:auto}
+.alt{font:700 16px "Noto Sans KR",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer;margin-top:12px}
+.yay{font:400 clamp(20px,3vw,24px)/1.4 Jua,sans-serif;min-height:1.4em;margin:14px 0 0!important}
+.days a.ok::after{content:" ✓"}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px}
+.topnav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;min-height:36px}
+.topnav a:hover,.topnav a:focus-visible{background:rgba(255,255,255,.28);outline:none}
+@media(prefers-reduced-motion:no-preference){.big[aria-pressed=true]{animation:pop .4s}@keyframes pop{50%{transform:scale(1.08)}}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <nav class="topnav" aria-label="레터 이동"><a href="../start.html">수학·영어 고르기</a><a href="week1.html">수학 레터</a><a href="../index.html">영어 레터</a></nav>
+  <nav class="days" id="days" aria-label="요일"></nav>
+  <p class="kick" id="kick"></p>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+</div></header>
+
+<section class="scene band" aria-label="움직이는 그림"><div class="wrap">
+  <div class="fig"><svg id="svg" viewBox="0 0 860 300" role="img" aria-labelledby="cap"></svg></div>
+  <p class="chal" id="chal"></p>
+  <div class="ctl"><label for="sl" id="slLabel"></label><input type="range" id="sl"></div>
+  <div class="cap" id="cap" aria-live="polite"></div>
+</div></section>
+
+<main>
+<section class="band"><div class="wrap">
+  <h2>오늘의 이야기</h2>
+  <div class="story" id="story"></div>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2>오늘의 한 문장</h2>
+  <p class="rule" id="rule"></p>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2>직접 해 보기</h2>
+  <ol class="do" id="do"></ol>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2>문제 3개</h2>
+  <div id="qs"></div>
+</div></section>
+
+<section class="band mission"><div class="wrap">
+  <h2>오늘의 미션</h2>
+  <p id="mission"></p>
+  <label class="send" for="mAns">미션을 하고, 찾은 것과 알게 된 것을 아래에 적어요. 엄마·아빠가 꼭 읽어 볼 거예요!</label>
+  <textarea id="mAns" maxlength="1000" rows="4" placeholder="예: 책 모서리, 창틀, 바둑판에서 서로 수직인 선을 찾았어요."></textarea>
+  <div class="mrow"><button type="button" class="mbtn" id="mBtn" aria-pressed="false">미션 답 남기기</button><span id="mMsg" aria-live="polite"></span></div>
+</div></section>
+
+<section class="band done"><div class="wrap">
+  <h2>오늘 레터 끝!</h2>
+  <p>그림 도전, 문제 3개, 미션을 모두 하면 버튼이 열려요.</p>
+  <button type="button" class="big" id="doneBtn" aria-pressed="false" disabled>오늘 레터 다 했어요!</button>
+  <p class="left" id="left"></p>
+  <p class="yay" id="yay" aria-live="polite"></p>
+  <button type="button" class="alt" id="copyBtn" hidden>엄마·아빠에게 보내기</button>
+  <div class="stamps" id="stamps"></div>
+  <p class="streak" id="streak"></p>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <details><summary>부모님께</summary><p id="tip"></p>
+    <h3 style="margin:16px 0 0;font:400 20px Jua,sans-serif">이번 주 기록</h3>
+    <div class="scroll"><table class="log"><thead><tr><th>날짜</th><th>완료</th><th>그림</th><th>한 번에 정답</th><th>미션</th></tr></thead><tbody id="logB"></tbody></table></div>
+    <h3 style="margin:16px 0 0;font:400 20px Jua,sans-serif">미션 답</h3>
+    <div class="answers" id="answers"></div>
+    <p class="src" id="src">기록은 이 태블릿에만 저장돼요.</p>
+  </details>
+  <p class="hint">1주차 견본 레터예요. 4학년 2학기 '사각형' 단원 순서에 맞춰 새로 쓴 내용이에요.</p>
+</div></section>
+</main>
+<div class="bar" aria-label="오늘 진행"><div class="in" id="bar"></div></div>
+
+<script>
+{
+const DATES=["2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13"];
+const WD=["월","화","수","목","금","토","일"];
+const D=[
+{t:"똑바로 만나는 두 선, 수직",i:"두 직선이 만나서 반듯한 모서리를 만들면 특별한 이름이 생겨요.",
+ sl:["직선 나 돌리기",20,160,60],
+ s:["횡단보도 앞에 서 볼까요? 길 가장자리 선과 횡단보도의 흰 줄이 만나는 곳을 보면 네모난 모서리가 생겨요. 바로 [직각](90°)이에요.","두 직선이 만나서 이루는 각이 직각일 때, 두 직선은 [서로 수직]이라고 해요. 그리고 한 직선에 수직인 다른 직선을 그 직선에 대한 [수선]이라고 불러요.","헷갈리지 않는 방법! '수직'은 두 선의 사이(관계)를 말하고, '수선'은 선의 이름이에요. \"가와 나는 서로 수직이에요.\" \"나는 가에 대한 수선이에요.\""],
+ r:"두 직선이 만나서 이루는 각이 직각일 때 두 직선은 서로 수직이라고 하고, 한 직선에 수직인 직선을 수선이라고 해요.",
+ d:["자를 대고 공책에 직선을 하나 그어요.","삼각자의 직각 모서리를 그 직선에 딱 맞춰요.","직각의 다른 변을 따라 선을 그으면 수선 완성!","각도기로 재서 정말 90°인지 확인해 봐요."],
+ q:[["쉬움","두 직선이 만나서 이루는 각이 90°예요. 이 두 직선의 관계를 뭐라고 할까요?","서로 수직이에요. 한 직선은 다른 직선에 대한 수선이에요."],["보통","정각일 때, 시계의 긴바늘과 짧은바늘이 서로 수직이 되는 시각을 모두 찾아보세요.","3시와 9시예요. 두 바늘 사이의 각이 90°가 돼요."],["생각","직선 가 위의 한 점을 지나면서 직선 가에 수직인 직선은 몇 개 그을 수 있을까요?","딱 1개예요. 조금만 기울여도 90°가 아니게 되니까요."]],
+ m:"집 안에서 서로 수직인 선을 3군데 찾아보세요. (예: 책 모서리, 창틀, 냉장고 문) 찾은 곳을 사진으로 찍어요.",
+ tip:"아이들이 '수직'(관계)과 '수선'(선 이름)을 가장 많이 헷갈려요. 사진을 받으시면 \"이 두 선은 서로 수직이네\", \"이 선은 저 선에 대한 수선이네\" 두 문장을 번갈아 말해 보게 해 주세요."},
+{t:"영원히 만나지 않는 선, 평행",i:"기찻길 두 레일은 아무리 멀리 가도 만나지 않아요. 왜 그럴까요?",
+ sl:["직선 나 기울이기",-20,20,8],
+ s:["기찻길을 떠올려 보세요. 두 레일은 아무리 멀리 가도 서로 만나지 않아요. 만난다면 기차가 달릴 수 없겠죠?","이렇게 아무리 길게 늘여도 서로 만나지 않는 두 직선을 [평행하다]고 하고, 평행한 두 직선을 [평행선]이라고 해요.","신기한 비밀 하나! 한 직선에 수직인 두 직선은 서로 평행해요. 기찻길에서 가로로 놓인 나무(침목)가 두 레일과 모두 수직인 것처럼요. 어제 배운 수직이 오늘 평행으로 이어져요."],
+ r:"서로 만나지 않는 두 직선을 평행하다고 하고, 평행한 두 직선을 평행선이라고 해요.",
+ d:["삼각자 하나를 공책 위에 대고 꼭 눌러 고정해요.","다른 삼각자를 그 옆에 붙이고 선을 하나 그어요.","붙인 채로 삼각자를 미끄러뜨려 내린 뒤 선을 하나 더 그어요.","두 선을 자로 길게 늘여 봐도 만나지 않으면 평행선 완성!"],
+ q:[["쉬움","평행선은 서로 몇 번 만날까요?","한 번도 만나지 않아요."],["보통","직사각형에는 서로 평행한 변이 몇 쌍 있을까요?","2쌍이에요. 위와 아래 변이 한 쌍, 왼쪽과 오른쪽 변이 한 쌍이에요."],["생각","직선 나와 직선 다가 모두 직선 가에 수직이에요. 직선 나와 직선 다는 어떤 관계일까요?","서로 평행해요. 한 직선에 수직인 두 직선은 평행해요."]],
+ m:"집 안에서 평행선을 3개 찾아보세요. (예: 공책 줄, 계단, 책장 칸) 하나를 골라 \"이건 왜 평행일까?\" 이유를 말로 설명해 녹음해요.",
+ tip:"짧게 그린 두 선은 만나지 않아 보여도 길게 늘이면 만날 수 있어요. 이게 가장 흔한 착각이라, 미션 사진을 보며 \"이 선을 끝없이 늘이면 어떻게 될까?\"라고 물어 주세요."},
+{t:"평행선 사이의 거리",i:"평행선 사이에 선을 그으면 어떤 선이 가장 짧을까요?",
+ sl:["아래쪽 점 옮기기",180,680,560],
+ s:["사다리의 두 기둥은 평행해요. 두 기둥 사이에 가로대를 비스듬히 놓으면 길이가 길어지고, 똑바로(수직으로) 놓으면 가장 짧아요.","평행선의 한 직선에서 다른 직선에 수선을 긋고, 그 수선의 길이를 [평행선 사이의 거리]라고 해요.","수선은 어디에서 그어도 길이가 똑같아요. 그래서 평행선은 어디서나 같은 간격을 유지하고, 끝까지 만나지 않는 거예요."],
+ r:"평행선의 한 직선에서 다른 직선에 수선을 긋고, 이 수선의 길이를 평행선 사이의 거리라고 해요.",
+ d:["공책의 줄 두 개를 골라요. 공책 줄은 평행선이에요.","두 줄 사이에 비스듬한 선분을 2개, 수직인 선분을 1개 그어요.","자로 세 선분의 길이를 재요.","가장 짧은 선분이 어떤 것인지 확인해요."],
+ q:[["쉬움","평행선 사이에 그은 여러 선분 중 가장 짧은 것은 어떤 선분일까요?","두 직선에 수직인 선분(수선)이에요."],["보통","평행선 가와 나 사이의 거리는 5 cm예요. 다른 곳에서 수선을 그으면 그 길이는 몇 cm일까요?","5 cm예요. 평행선 사이의 거리는 어디서나 같아요."],["생각","직선 가, 나, 다가 차례로 서로 평행해요. 가와 나 사이는 3 cm, 나와 다 사이는 4 cm예요. 가와 다 사이의 거리는?","3 + 4 = 7, 7 cm예요."]],
+ m:"공책 한 쪽의 줄과 줄 사이 거리를 자로 재 보세요. mm까지 읽어서 알려 주세요. 다른 공책도 재서 비교하면 더 좋아요!",
+ tip:"'거리'는 가장 짧은 길이라는 감각이 핵심이에요. 이 생각은 5학년 평행사변형·사다리꼴 넓이(높이)로 이어지니 오늘 확실히 잡아 두면 좋아요."},
+{t:"평행한 변이 한 쌍이라도, 사다리꼴",i:"사다리꼴은 생김새보다 '조건'으로 알아보는 사각형이에요.",
+ sl:["윗변 길이 바꾸기",100,540,260],
+ s:["팝콘 통을 옆에서 보면 위는 넓고 아래는 좁아요. 그래도 윗선과 아랫선은 나란히, 평행해요.","이렇게 [평행한 변이 한 쌍이라도 있는] 사각형을 [사다리꼴]이라고 해요.","'한 쌍이라도'가 중요해요! 한 쌍만 있어도 되고, 두 쌍이 있어도 사다리꼴이에요. 그래서 직사각형도 사실은 사다리꼴이랍니다. 그림에서 윗변을 끝까지 늘여 확인해 보세요."],
+ r:"평행한 변이 한 쌍이라도 있는 사각형을 사다리꼴이라고 해요.",
+ d:["공책 줄 두 개(평행선)를 골라요.","위 줄과 아래 줄을 잇는 선을 비스듬히 두 개 그어요.","만들어진 사각형에서 평행한 변에 화살표(>) 표시를 해요.","평행한 변이 몇 쌍인지 세어 봐요."],
+ q:[["쉬움","사다리꼴이 되려면 평행한 변이 적어도 몇 쌍 있어야 할까요?","1쌍이에요."],["보통","직사각형은 사다리꼴일까요? 이유도 말해 보세요.","네, 사다리꼴이에요. 평행한 변이 2쌍이라 '한 쌍이라도 있다'는 조건을 만족해요."],["생각","다음 중 사다리꼴이 아닌 것은 무엇일까요?","평행한 변이 하나도 없는 사각형이에요. 직사각형과 정사각형은 평행한 변이 2쌍이라 사다리꼴이에요."]],
+ m:"생활 속 사다리꼴을 찾아 그려 보세요. (예: 팝콘 통 옆모습, 쓰레받기, 가방) 평행한 변에 화살표 표시를 꼭 해요.",
+ tip:"'사다리꼴 = 위가 좁은 모양'으로 외우면 직사각형이 사다리꼴이라는 말에 반발하는 경우가 많아요. 모양이 아니라 조건(평행한 변 1쌍 이상)으로 판단하게 도와주세요."},
+{t:"두 쌍이 평행한 평행사변형",i:"이름 안에 뜻이 다 들어 있어요. 평행 + 사변형!",
+ sl:["옆으로 밀기",-120,120,60],
+ s:["[평행사변형]은 이름 그대로예요. '평행'한 변이 있는 '사변형(변이 네 개인 도형)'이에요. 정확히는 [마주 보는 두 쌍의 변이 서로 평행한] 사각형이에요.","평행사변형에는 성질이 세 가지 있어요. 마주 보는 두 변의 길이가 같아요. 마주 보는 두 각의 크기가 같아요. 이웃한 두 각의 크기를 더하면 180°예요.","그림에서 옆으로 밀어 보세요. 모양은 바뀌어도 세 가지 성질은 그대로예요. 똑바로 세우면 직사각형이 되는데, 직사각형도 평행사변형이에요."],
+ r:"마주 보는 두 쌍의 변이 서로 평행한 사각형을 평행사변형이라고 해요.",
+ d:["공책 줄 두 개 위에 같은 길이의 선분을 하나씩, 위아래로 엇갈리게 그어요.","두 선분의 왼쪽 끝끼리, 오른쪽 끝끼리 이어요.","마주 보는 변의 길이를 자로 재서 같은지 확인해요.","각도기로 네 각을 재서 마주 보는 각이 같은지 확인해요."],
+ q:[["쉬움","평행사변형의 한 각이 70°예요. 마주 보는 각은 몇 도일까요?","70°예요. 마주 보는 각의 크기는 같아요."],["보통","위 평행사변형에서 70°인 각과 이웃한 각은 몇 도일까요?","180° − 70° = 110°예요."],["생각","평행사변형의 네 변의 길이를 모두 더하면 30 cm예요. 한 변이 9 cm라면 이웃한 변은 몇 cm일까요?","마주 보는 변이 같으니 9 + 9 = 18 cm. 30 − 18 = 12 cm를 둘로 나누면 6 cm예요."]],
+ m:"빨대나 아이스크림 막대 4개(긴 것 2개, 짧은 것 2개)로 직사각형을 만들고, 모서리를 살짝 밀어 평행사변형으로 바꿔 보세요. 바뀌는 모습을 영상으로 찍어요.",
+ tip:"마지막 문제는 두 단계라 어려울 수 있어요. 그림을 그리고 같은 길이의 변에 같은 표시(|, ||)를 하게 하면 스스로 풀어요."},
+{t:"네 변이 모두 같은 마름모",i:"연, 다이아몬드 무늬, 창문 장식에 숨어 있는 사각형이에요.",
+ sl:["옆으로 늘이기",30,125,60],
+ s:["[네 변의 길이가 모두 같은 사각형]을 [마름모]라고 해요. 연이나 트럼프 카드의 다이아몬드 무늬에서 자주 볼 수 있어요.","마름모는 마주 보는 두 쌍의 변이 평행해서 [평행사변형이기도] 해요. 그래서 마주 보는 각의 크기가 같아요.","마름모만의 특별한 성질도 있어요. 마주 보는 꼭짓점끼리 이은 두 선분이 서로 수직으로 만나고, 서로를 똑같이 반으로 나눠요. 그림 가운데를 잘 보세요!"],
+ r:"네 변의 길이가 모두 같은 사각형을 마름모라고 해요.",
+ d:["색종이를 반으로 접고, 한 번 더 반으로 접어요.","접힌 쪽 모서리를 가위로 비스듬히 한 번 잘라요.","펼치면 마름모가 나와요!","접힌 선 두 개가 가운데에서 직각으로 만나는지 확인해요."],
+ q:[["쉬움","마름모의 한 변이 7 cm예요. 네 변의 길이의 합은?","7 × 4 = 28, 28 cm예요."],["보통","마름모의 한 각이 60°예요. 이웃한 각은 몇 도일까요?","180° − 60° = 120°예요."],["생각","정사각형은 마름모라고 할 수 있을까요?","네! 정사각형은 네 변의 길이가 모두 같으니까 마름모예요."]],
+ m:"'직접 해 보기'처럼 색종이로 마름모를 만들어요. 자르는 각도를 바꿔 모양이 다른 마름모를 2개 더 만들어 사진을 찍어요.",
+ tip:"주말이라 손으로 만드는 활동으로 구성했어요. 자르는 각도에 따라 정사각형이 나올 때가 있는데, \"이것도 마름모일까?\"라고 물어 주시면 내일 복습으로 자연스럽게 이어져요."},
+{t:"사각형 탐정, 이번 주 정리",i:"조건을 하나씩 따져 보면 사각형의 이름이 여러 개일 수 있어요.",
+ sl:["도형 바꾸기",0,5,0],
+ s:["이번 주에 만난 사각형들을 정리해 볼까요? 사각형의 이름은 생김새가 아니라 [조건]으로 정해요.","사다리꼴은 평행한 변이 한 쌍 이상, 평행사변형은 두 쌍, 마름모는 네 변의 길이가 같아요. 다음 주에 배울 직사각형은 네 각이 모두 직각이고, 정사각형은 네 각도 직각, 네 변도 같아요.","그래서 정사각형은 이름이 아주 많아요. 사다리꼴, 평행사변형, 마름모, 직사각형, 정사각형! 그림에서 도형을 바꾸며 조건을 하나씩 확인해 보세요."],
+ r:"사각형의 이름은 평행한 변, 변의 길이, 각의 크기라는 조건으로 정해요. 조건을 많이 만족할수록 이름이 많아져요.",
+ d:["그림의 도형 바꾸기를 끝까지 움직여 봐요.","도형마다 ✓가 몇 개인지 세어 봐요.","✓가 가장 많은 도형과 가장 적은 도형을 찾아요.","노트에 '사각형 가족 그림'을 그려 봐요."],
+ q:[["쉬움","평행사변형은 사다리꼴일까요?","네. 평행한 변이 한 쌍 이상 있으니까요."],["보통","마름모이면서 직사각형인 사각형은 무엇일까요?","정사각형이에요. 네 변이 같고 네 각도 직각이에요."],["생각","\"모든 사다리꼴은 평행사변형이다.\" 맞는 말일까요?","아니에요. 평행한 변이 한 쌍뿐인 사다리꼴은 평행사변형이 아니에요."]],
+ m:"엄마·아빠와 '사각형 스무고개'를 해요. 내가 사각형 하나를 마음속으로 정하고, 엄마·아빠는 \"평행한 변이 몇 쌍이야?\", \"네 변이 다 같아?\" 같은 질문으로만 맞혀요. 몇 번 만에 맞혔는지 기록해요.",
+ tip:"다음 주에는 직사각형과 정사각형의 성질, 사각형 사이의 관계를 더 깊게 다뤄요. 스무고개에서 아이가 질문에 정확히 답하는지 보시면 이해 정도를 바로 알 수 있어요."}];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R=Math.PI/180,f=n=>Math.round(n*10)/10;
+const L=(a,b,c,d,k="ln")=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" class="${k}"/>`;
+const T=(x,y,t,k="lb",a="middle")=>`<text x="${x}" y="${y}" class="${k}" text-anchor="${a}" dominant-baseline="middle">${t}</text>`;
+const P=(p,k="sh")=>`<polygon points="${p.map(q=>q.join(",")).join(" ")}" class="${k}"/>`;
+const sq=(x,y,ux,uy,vx,vy,s=16)=>`<path d="M${x+ux*s} ${y+uy*s} L${x+ux*s+vx*s} ${y+uy*s+vy*s} L${x+vx*s} ${y+vy*s}" class="mk"/>`;
+const chev=(x,y,dx,n=1)=>{let o="";for(let i=0;i<n;i++){const cx=x+i*14;o+=`<path d="M${cx-7} ${y-9} L${cx+5} ${y} L${cx-7} ${y+9}" class="mk"/>`}return o};
+const cen=p=>[p.reduce((s,q)=>s+q[0],0)/p.length,p.reduce((s,q)=>s+q[1],0)/p.length];
+const inward=(q,c,d=40)=>{const dx=c[0]-q[0],dy=c[1]-q[1],l=Math.hypot(dx,dy);return[q[0]+dx/l*d,q[1]+dy/l*d]};
+
+const DRAW=[
+ v=>{const ok=Math.abs(v-90)<=2;if(ok)v=90;const cx=430,cy=210,a=v*R,c=Math.cos(a),s=Math.sin(a),r=44;
+  let o=L(70,cy,790,cy)+L(cx-c*230,cy+s*230,cx+c*230,cy-s*230,ok?"hot":"ln")+T(800,cy-24,"가","lb","end")+T(cx+c*250,cy-s*250,"나");
+  o+=ok?sq(cx,cy,1,0,0,-1,22):`<path d="M${cx+r} ${cy} A${r} ${r} 0 0 0 ${cx+c*r} ${cy-s*r}" class="mk"/>`+T(cx+Math.cos(a/2)*74,cy-Math.sin(a/2)*74,v+"°","lbh");
+  return[o,ok?"직각! 두 직선은 서로 수직이에요. 직선 나는 직선 가에 대한 수선이에요.":`지금 두 직선이 만난 각은 ${v}°예요. 90°가 되도록 움직여 보세요.`]},
+ v=>{const y1=90,y2=220,t=Math.tan(v*R),Y=x=>y2-t*(x-430);let o=L(60,y1,800,y1,v?"ln":"hot")+L(60,Y(60),800,Y(800),v?"ln":"hot")+T(30,y1,"가")+T(30,Y(60),"나");
+  if(!v)return[o+chev(430,y1,0)+chev(430,y2,0),"평행! 아무리 길게 늘여도 두 직선은 만나지 않아요. 둘은 평행선이에요."];
+  const x=430+(y2-y1)/t;if(x>60&&x<800)return[o+`<circle cx="${x}" cy="${y1}" r="10" class="dot"/>`+T(x,y1-30,"여기서 만나요","lbh"),"조금만 기울어도 두 직선은 언젠가 만나요. 기울기를 0으로 맞춰 보세요."];
+  return[o+T(430,40,(v>0?"→ ":"← ")+"화면 밖 멀리서 만나요","lbs"),`그림 밖, 아주 멀리에서 만나요. 평행이 아니에요! 조금 더 돌려 보세요.`]},
+ v=>{const ax=430,y1=70,y2=230,dx=v-ax,ok=Math.abs(dx)<8,bx=ok?ax:v,cm=f(Math.hypot(bx-ax,y2-y1)/40);
+  let o=L(60,y1,800,y1)+L(60,y2,800,y2)+chev(700,y1,0)+chev(700,y2,0)+L(ax,y1,ax,y2,"dash")+L(ax,y1,bx,y2,"hot")+`<circle cx="${ax}" cy="${y1}" r="8" class="dot"/><circle cx="${bx}" cy="${y2}" r="8" class="dot"/>`+T((ax+bx)/2+(ok?46:(dx>0?54:-54)),(y1+y2)/2,cm+" cm","lbh");
+  if(ok)o+=sq(ax,y2,1,0,0,-1,18);
+  return[o,ok?"수선이 되었어요! 이때가 가장 짧아요. 이 길이 4 cm가 평행선 사이의 거리예요.":`이 선분의 길이는 ${cm} cm예요. 가장 짧아지는 곳을 찾아보세요.`]},
+ v=>{const full=v>=530,Lw=full?540:v,l=160+(540-Lw)*.35,p=[[160,240],[700,240],[l+Lw,90],[l,90]];
+  let o=P(p)+L(l,90,l+Lw,90,"hot")+L(160,240,700,240,"hot")+chev((l+l+Lw)/2,90,0)+chev(430,240,0);
+  if(full)o+=`<path d="M151 158 L160 170 L169 158 M151 172 L160 184 L169 172" class="mk"/><path d="M691 158 L700 170 L709 158 M691 172 L700 184 L709 172" class="mk"/>`;
+  return[o,full?"두 쌍이 모두 평행해졌어요(직사각형). 그래도 평행한 변이 '한 쌍이라도' 있으니 사다리꼴이에요!":"평행한 변이 한 쌍(윗변과 아랫변) 있어요. 그래서 사다리꼴이에요."]},
+ v=>{const p=[[260,230],[560,230],[560+v,80],[260+v,80]],c=cen(p),a=Math.round(Math.atan2(150,v)/R),b=180-a,sd=f(Math.hypot(v,150)/50);
+  let o=P(p)+L(260,230,560,230,"hot")+L(260+v,80,560+v,80,"hot")+T(410,262,"6 cm","lbs")+T(410+v,52,"6 cm","lbs")+T(240+v/2,155,sd+" cm","lbs","end")+T(580+v/2,155,sd+" cm","lbs","start");
+  [[p[0],a],[p[1],b],[p[2],a],[p[3],b]].forEach(([q,g])=>{const w=inward(q,c,46);o+=T(w[0],w[1],g+"°","lbh")});
+  return[o,v===0?"똑바로 서면 직사각형! 직사각형도 마주 보는 두 쌍의 변이 평행하니 평행사변형이에요.":`마주 보는 각은 ${a}°와 ${a}°, ${b}°와 ${b}°로 같아요. 이웃한 두 각을 더하면 ${a}° + ${b}° = 180°!`]},
+ v=>{const cx=430,cy=150,s=130,a=v,b=Math.sqrt(s*s-a*a),ok=Math.abs(a-b)<3,p=[[cx-a,cy],[cx,cy-b],[cx+a,cy],[cx,cy+b]],g=Math.round(2*Math.atan(b/a)/R);
+  let o=P(p)+L(cx-a,cy,cx+a,cy,"dash")+L(cx,cy-b,cx,cy+b,"dash")+sq(cx,cy,1,0,0,-1,14);
+  [[0,1],[1,2],[2,3],[3,0]].forEach(([i,j])=>{const m=[(p[i][0]+p[j][0])/2,(p[i][1]+p[j][1])/2],dx=m[0]-cx,dy=m[1]-cy,l=Math.hypot(dx,dy);o+=T(m[0]+dx/l*34,m[1]+dy/l*26,"5 cm","lbs")});
+  o+=T(cx-a+(ok?30:Math.min(40,a*.6)),cy,g+"°","lbh","start");
+  return[o,ok?"네 각이 모두 직각이 되었어요. 정사각형도 네 변이 같으니 마름모예요!":`네 변은 언제나 모두 5 cm! 가운데에서 두 선분이 수직으로 만나요. (왼쪽 각: ${g}°)`]},
+ v=>{const S=[["그냥 사각형",[[300,250],[560,230],[520,70],[340,110]],[0,0,0,0]],["사다리꼴",[[240,240],[620,240],[520,80],[330,80]],[1,0,0,0]],["평행사변형",[[230,230],[530,230],[630,80],[330,80]],[1,1,0,0]],["마름모",[[430,45],[570,150],[430,255],[290,150]],[1,1,1,0]],["직사각형",[[250,90],[610,90],[610,230],[250,230]],[1,1,0,1]],["정사각형",[[345,65],[515,65],[515,235],[345,235]],[1,1,1,1]]][v];
+  const k=["평행한 변이 한 쌍 이상","평행한 변이 두 쌍","네 변의 길이가 모두 같아요","네 각이 모두 직각이에요"],nm=["사다리꼴","평행사변형","마름모","직사각형"],ys=S[2];
+  const names=[];if(ys[0])names.push("사다리꼴");if(ys[1])names.push("평행사변형");if(ys[2])names.push("마름모");if(ys[3])names.push("직사각형");if(ys[2]&&ys[3])names.push("정사각형");
+  const o=P(S[1])+T(760,150,S[0],"lbh");
+  return[o,`${names.length?"이 도형의 이름: "+names.join(", "):"평행한 변이 없어서 그냥 사각형이에요."}<ul>${k.map((x,i)=>`<li class="${ys[i]?"":"no"}"><b>${ys[i]?"✓":"–"}</b>${x}</li>`).join("")}</ul>`]}];
+
+let n=0;
+function today(){const d=new Date(),s=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;return DATES.indexOf(s)}
+function pick(){const m=location.hash.match(/^#day([1-7])$/);if(m)return+m[1]-1;const t=today();return t>=0?t:0}
+function draw(user){const v=+$("sl").value,[svg,cap]=DRAW[n](v);$("svg").innerHTML=svg;$("cap").innerHTML=cap;
+  if(n===6)seen.add(v);
+  if(user&&OK[n](v)){const st=S(DATES[n]);if(!st.star){st.star=1;save(DATES[n]);renderAll()}}}
+function show(){
+  n=pick();const d=D[n],dt=DATES[n].split("-");
+  $("days").innerHTML=D.map((x,i)=>`<a href="#day${i+1}" ${i===n?'aria-current="page"':""}>${+DATES[i].slice(8)}일 ${WD[i]}</a>`).join("");
+  $("kick").textContent=`1주차 · 사각형 · 12월 ${+dt[2]}일 ${WD[n]}요일`;$("title").textContent=d.t;$("intro").textContent=d.i;
+  const sl=$("sl");sl.min=d.sl[1];sl.max=d.sl[2];sl.step=1;sl.value=d.sl[3];$("slLabel").textContent=d.sl[0];
+  $("story").innerHTML=d.s.map(p=>`<p>${esc(p).replace(/\[(.+?)\]/g,'<span class="key">$1</span>')}</p>`).join("");
+  $("rule").textContent=d.r;
+  $("do").innerHTML=d.d.map(x=>`<li>${esc(x)}</li>`).join("");
+  $("qs").innerHTML=d.q.map((q,i)=>`<div class="item" data-q="${i}"><span class="tag ${i===2?"t3":""}">${esc(q[0])}</span><p>${esc(q[1])}</p><div class="chs">${CH[n][i][0].map((c,j)=>`<button type="button" class="ch" data-j="${j}">${esc(c)}</button>`).join("")}</div><p class="fb" aria-live="polite"></p><p class="ans" hidden>${esc(q[2])}</p></div>`).join("");
+  $("mission").textContent=d.m;$("tip").textContent=d.tip;
+  document.title=`수학 레터 ${dt[1]|0}/${dt[2]|0}`;
+  seen=new Set();{const x=ST[DATES[n]],v=x&&x.ans||"";$("mAns").value=v;$("mAns").dataset.k=DATES[n]+"|"+v}$("mMsg").textContent="";draw();renderAll();$("yay").textContent="";$("copyBtn").textContent="엄마·아빠에게 보내기";
+}
+const CH=[
+ [[["서로 평행","서로 수직","서로 같아요"],1],[["3시만","3시와 9시","6시와 12시"],1],[["1개","2개","셀 수 없이 많아요"],0]],
+ [[["0번","1번","2번"],0],[["1쌍","2쌍","4쌍"],1],[["서로 수직","서로 평행","알 수 없어요"],1]],
+ [[["가장 비스듬한 선분","두 직선에 수직인 선분","가장 긴 선분"],1],[["3 cm","5 cm","재는 곳마다 달라요"],1],[["1 cm","7 cm","12 cm"],1]],
+ [[["0쌍","1쌍","2쌍"],1],[["네, 사다리꼴이에요","아니요, 사다리꼴이 아니에요"],0],[["직사각형","정사각형","평행한 변이 없는 사각형"],2]],
+ [[["70°","110°","180°"],0],[["70°","110°","290°"],1],[["6 cm","12 cm","21 cm"],0]],
+ [[["14 cm","21 cm","28 cm"],2],[["60°","120°","300°"],1],[["네, 마름모예요","아니요"],0]],
+ [[["네","아니요"],0],[["평행사변형","사다리꼴","정사각형"],2],[["맞아요","틀려요"],1]]];
+const CHL=["직선 나를 돌려 딱 90°를 만들어요.","직선 나를 기울여 절대 만나지 않게 만들어요.","아래쪽 점을 옮겨 가장 짧은 선분을 찾아요.","윗변을 끝까지 늘여 직사각형으로 만들어요.","옆으로 밀어서 직사각형을 만들어요.","마름모를 늘여서 정사각형을 만들어요.","도형 6개를 모두 살펴봐요."];
+let seen=new Set();
+const OK=[v=>Math.abs(v-90)<=2,v=>v===0,v=>Math.abs(v-430)<8,v=>v>=530,v=>v===0,v=>Math.abs(v-Math.sqrt(16900-v*v))<3,()=>seen.size>=6];
+const CHEER=["최고야! 수직 박사 탄생!","평행선처럼 꾸준한 너, 멋져!","거리 재기 성공! 오늘도 한 걸음 더!","사다리꼴 마스터!","평행사변형까지 정복!","마름모처럼 반짝반짝!","1주차 완주! 정말 대단해!"];
+const LK="mathLetterLog";let ST={},dbRef=null,dbOn=false,synced=false;
+const num=(x,a)=>{x=+x;return Number.isFinite(x)&&x>=0?Math.min(x,a):0};
+const clean=x=>({star:x.star?1:0,q:[0,1,2].map(i=>num(Array.isArray(x.q)?x.q[i]:0,2)|0),wrong:[0,1,2].map(i=>num(Array.isArray(x.wrong)?x.wrong[i]:0,99)|0),mission:x.mission?1:0,ans:typeof x.ans==="string"?x.ans.slice(0,1000):"",done:x.done?1:0,doneAt:num(x.doneAt,9e15),t:num(x.t,9e15)});
+try{const o=JSON.parse(localStorage.getItem(LK)||"{}")||{};for(const k of DATES)if(o[k])ST[k]=clean(o[k])}catch(e){}
+const S=k=>ST[k]||(ST[k]={star:0,q:[0,0,0],wrong:[0,0,0],mission:0,ans:"",done:0,doneAt:0,t:0});
+const writing={};
+async function save(k){ST[k].t=Date.now();try{localStorage.setItem(LK,JSON.stringify(ST))}catch(e){}
+  if(!dbRef)return;if(writing[k]){writing[k]=2;return}
+  try{do{writing[k]=1;await dbRef.doc(k).set(clean(ST[k]))}while(writing[k]===2);dbOn=true}catch(e){if(e&&e.code==="unavailable"){}else{dbRef=null}dbOn=false}
+  writing[k]=0;renderLog()}
+const fmt=t=>{const d=new Date(t);return `${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`};
+const firstOk=x=>x?x.q.filter(v=>v===1).length:0;
+const stars=x=>x?(x.star?1:0)+firstOk(x):0;
+function renderLog(){
+  $("logB").innerHTML=DATES.map((k,i)=>{const x=ST[k];return `<tr><td>${+k.slice(5,7)}/${+k.slice(8)} ${WD[i]}</td><td>${x&&x.done?"✓ "+fmt(x.doneAt):"–"}</td><td>${x&&x.star?"✓":"–"}</td><td class="n">${x&&x.q.some(Boolean)?firstOk(x)+" / "+x.q.filter(Boolean).length:"–"}</td><td>${x&&x.mission?"✓":"–"}</td></tr>`}).join("");
+  $("answers").innerHTML=DATES.map((k,i)=>{const x=ST[k];return x&&x.ans?`<p><b>${+k.slice(5,7)}/${+k.slice(8)} ${WD[i]} · ${esc(D[i].t)}</b><br>${esc(x.ans)}</p>`:""}).join("")||'<p class="src">아직 남긴 답이 없어요.</p>';
+  $("src").textContent="기록은 이 태블릿에만 저장돼요. 아이가 끝내고 보내는 카톡 메시지로도 확인할 수 있어요."}
+function renderAll(){const k=DATES[n],st=S(k);
+  $("chal").classList.toggle("won",!!st.star);$("chal").textContent=(st.star?"★ 도전 성공! ":"☆ 그림 도전: ")+CHL[n];
+  document.querySelectorAll("#qs .item").forEach(el=>{const i=+el.dataset.q,r=st.q[i],c=CH[n][i][1];if(!r)return;
+    el.querySelectorAll(".ch").forEach(b=>{b.classList.toggle("right",+b.dataset.j===c);b.disabled=true});
+    const fb=el.querySelector(".fb");fb.className="fb ok";fb.textContent=r===1?"정답! 한 번에 맞혔어요 ★":"정답! 다시 생각해서 맞혔어요";el.querySelector(".ans").hidden=false});
+  const qd=st.q.filter(Boolean).length,ready=st.star&&qd===3&&st.mission;
+  $("mBtn").setAttribute("aria-pressed",!!st.mission);$("mBtn").textContent=st.mission?"✓ 답 고쳐서 다시 저장":"미션 답 남기기";
+  if(document.activeElement!==$("mAns")&&$("mAns").dataset.k!==k+"|"+st.ans){$("mAns").value=st.ans||"";$("mAns").dataset.k=k+"|"+st.ans}
+  const b=$("doneBtn");b.disabled=!ready&&!st.done;b.setAttribute("aria-pressed",!!st.done);b.textContent=st.done?"✓ 다 했어요":"오늘 레터 다 했어요!";
+  const left=[];if(!st.star)left.push("그림 도전");if(qd<3)left.push(`문제 ${3-qd}개`);if(!st.mission)left.push("미션");
+  $("left").textContent=st.done?`${fmt(st.doneAt)}에 끝냈어요. 오늘 별 ${stars(st)}개!`:left.length?"남은 것: "+left.join(", "):"모두 끝! 버튼을 눌러요.";
+  $("copyBtn").hidden=!st.done;
+  $("stamps").innerHTML=DATES.map((d,i)=>{const x=ST[d],on=x&&x.done;return `<div class="st${on?" on":""}${i===n?" now":""}">${on?stars(x)+"★":WD[i]}</div>`}).join("");
+  let c=0;for(let i=n;i>=0&&ST[DATES[i]]&&ST[DATES[i]].done;i--)c++;
+  const tot=DATES.reduce((a,d)=>a+stars(ST[d]),0),all=DATES.every(d=>ST[d]&&ST[d].done);
+  $("streak").textContent=all?`1주차 완주 배지 획득! 이번 주 별 ${tot}개`:`이번 주 별 ${tot}개`+(c>=2?` · ${c}일 연속!`:"");
+  document.querySelectorAll(".days a").forEach((a,i)=>a.classList.toggle("ok",!!(ST[DATES[i]]&&ST[DATES[i]].done)));
+  $("bar").innerHTML=[["그림 ★",st.star],[`문제 ${qd}/3`,qd===3],["미션",st.mission],["다 했어요",st.done]].map(([t,o])=>`<i class="${o?"ok":""}">${o?"✓ ":""}${t}</i>`).join("");
+  renderLog()}
+$("qs").addEventListener("click",e=>{const b=e.target.closest(".ch");if(!b||b.disabled)return;const el=b.closest(".item"),i=+el.dataset.q,j=+b.dataset.j,k=DATES[n],st=S(k);
+  if(j===CH[n][i][1]){st.q[i]=st.wrong[i]?2:1;save(k);renderAll()}
+  else{st.wrong[i]++;b.classList.add("wrong");b.disabled=true;const fb=el.querySelector(".fb");fb.className="fb no";fb.textContent="아쉬워요! 그림과 이야기를 다시 보고 한 번 더.";save(k)}});
+$("mBtn").addEventListener("click",()=>{const k=DATES[n],st=S(k),v=$("mAns").value.trim().slice(0,1000);
+  if(v.length<5){$("mMsg").textContent="조금 더 자세히 적어 볼까요?";$("mAns").focus();return}
+  st.ans=v;st.mission=1;$("mAns").dataset.k=k+"|"+v;$("mMsg").textContent="저장했어요!";save(k);renderAll()});
+$("mAns").addEventListener("input",()=>{$("mMsg").textContent=""});
+$("doneBtn").addEventListener("click",()=>{const k=DATES[n],st=S(k);if(st.done){st.done=0;st.doneAt=0;$("yay").textContent=""}else{st.done=1;st.doneAt=Date.now();$("yay").textContent=CHEER[n]}save(k);renderAll()});
+$("copyBtn").addEventListener("click",async()=>{const st=S(DATES[n]),t=`[수학 레터] ${+DATES[n].slice(5,7)}/${+DATES[n].slice(8)} ${D[n].t} 완료 ✓\n별 ${stars(st)}개 · 한 번에 맞힌 문제 ${firstOk(st)}/3`+(st.ans?`\n미션 답: ${st.ans}`:"");
+  if(navigator.share){try{await navigator.share({text:t});$("copyBtn").textContent="보냈어요!";return}catch(e){if(e&&e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(t);$("copyBtn").textContent="복사했어요! 카톡에 붙여 넣어요"}catch(e){$("copyBtn").textContent=t}});
+
+$("sl").addEventListener("input",()=>draw(true));
+addEventListener("hashchange",()=>{show();try{scrollTo(0,0)}catch(e){}});
+show();
+}
+</script>
+</body>
+</html>

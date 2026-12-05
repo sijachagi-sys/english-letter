@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 레터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm: the one link a 10-year-old taps from KakaoTalk each evening
+   IDEA a school desk with two notebooks, pick one and open it
+   PICTURE two big notebook covers, math on grid paper blue, English on forest green
+   COLOUR set-square blue and forest green covers on white, sun yellow for today
+   TYPE Jua for titles, Noto Sans KR body
+   LAYOUT date title, then two notebook buttons side by side, stacked on phones */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#16213a;--soft:#53607c;--blue:#1f4fb4;--forest:#1f5a3a;--sun:#ffc83d;--line:#dbe2f0}
+@supports (color:light-dark(#000,#fff)){:root{--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#16213a,#e8edf8);--soft:light-dark(#53607c,#a9b4cc);--line:light-dark(#dbe2f0,#26304a)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.band{padding:clamp(28px,5vw,56px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+.kick{margin:0 0 6px;font-weight:700;color:var(--soft)}
+h1{font:400 clamp(34px,7vw,52px)/1.08 Jua,sans-serif;margin:0 0 8px;text-wrap:balance}
+h1 span{background:linear-gradient(transparent 60%,var(--sun) 60%)}
+.lead{margin:0 0 24px;color:var(--soft);font-size:17px}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.book{position:relative;display:block;color:#fff;text-decoration:none;border-radius:8px 22px 22px 8px;padding:26px 22px 22px 34px;min-height:300px;box-shadow:0 10px 0 rgba(0,0,0,.12);overflow:hidden;transition:transform .15s}
+.book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;background:rgba(0,0,0,.22)}
+.book:focus-visible{outline:4px solid var(--sun);outline-offset:4px}
+.math{background:var(--blue);background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:22px 22px}
+.eng{background:var(--forest)}
+.book svg{display:block;width:96px;height:96px;margin-bottom:14px}
+.book h2{font:400 clamp(30px,5vw,40px)/1.1 Jua,sans-serif;margin:0 0 4px}
+.book p{margin:0;color:rgba(255,255,255,.85)}
+.book .today{display:inline-block;margin-top:16px;background:var(--sun);color:#2a1e00;font-weight:700;border-radius:999px;padding:8px 16px;min-height:44px;line-height:28px}
+.book .today.wait{background:rgba(255,255,255,.18);color:#fff;border:1.5px dashed rgba(255,255,255,.6)}
+.note{margin:22px 0 0;font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){.book:hover{transform:translateY(-4px)}}
+@media(max-width:600px){.books{grid-template-columns:minmax(0,1fr)}.book{min-height:0}.book svg{width:64px;height:64px}}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+  <p class="kick" id="kick">오늘의 레터</p>
+  <h1 id="title">오늘은 어떤 공부부터 할까?</h1>
+  <p class="lead">공책을 골라 눌러요. 둘 다 하면 최고!</p>
+  <div class="books">
+    <a class="book math" id="math" href="math/week1.html">
+      <svg viewBox="0 0 96 96" aria-hidden="true"><path d="M14 82 L14 18 L78 82 Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M14 66 h16 v16" fill="none" stroke="#ffc83d" stroke-width="5"/><path d="M28 62 L28 44 L46 62 Z" fill="#ffc83d"/></svg>
+      <h2>수학 레터</h2>
+      <p id="mathSub">움직이는 그림으로 개념 이해하기</p>
+      <span class="today" id="mathGo">오늘 수학 열기</span>
+    </a>
+    <a class="book eng" id="eng" href="index.html">
+      <svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 14 C70 22 80 44 70 70 C60 84 36 84 26 70 C16 44 26 22 48 14 Z" fill="#7cc46f"/><path d="M48 20 V82" stroke="#1f5a3a" stroke-width="4"/><path d="M48 44 L62 34 M48 58 L34 48" stroke="#1f5a3a" stroke-width="3"/></svg>
+      <h2>영어 레터</h2>
+      <p id="engSub">이야기 읽고 말하기 미션</p>
+      <span class="today" id="engGo">오늘 영어 열기</span>
+    </a>
+  </div>
+  <p class="note">다 끝나면 엄마·아빠 카톡에 미션 결과를 보내 주세요.</p>
+</div></main>
+<script src="schedule.js"></script>
+<script>
+{
+// 주차별 링크: 새 주차가 생기면 이 목록 맨 아래에 한 줄씩 추가해요. start는 그 주 월요일.
+const MATH=[{start:"2026-12-07",url:"math/week1.html",topic:"사각형"}];
+const L=(window.LETTERS||[]);
+const WD=["일","월","화","수","목","금","토"];
+const d=new Date(),ymd=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const dayN=s=>{const[a,b,c]=s.split("-").map(Number);return Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(a,b-1,c))/864e5)};
+const cur=L=>{let w=L[0];for(const x of L)if(dayN(x.start)>=0)w=x;return w};
+const m=cur(MATH);
+document.getElementById("title").innerHTML=`오늘은 <span>${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일</span>`;
+const mi=dayN(m.start);
+document.getElementById("math").href=m.url+(mi>=0&&mi<7?`#day${mi+1}`:"");
+document.getElementById("mathSub").textContent=`이번 주 단원: ${m.topic}`;
+const lt=L.find(x=>x.date===ymd);
+document.getElementById("eng").href=lt?lt.href:"index.html";
+if(lt){document.getElementById("engSub").textContent=lt.topic+" · "+lt.title}
+else{document.getElementById("engSub").textContent="다음 단어 리스트를 기다리고 있어요";const g=document.getElementById("engGo");g.textContent="Vocabulary 추가 필요";g.classList.add("wait")}
+}
+</script>
+</body>
+</html>
