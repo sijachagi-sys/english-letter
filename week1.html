@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영어 레터 1주차</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@600;800&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm: a daily nature letter a 10-year-old opens from KakaoTalk on a phone
+   IDEA a page from a nature explorer's field notebook, one creature per day
+   PICTURE an illustrated scene of the day's animal across the top
+   COLOUR forest green ground, leaf green panels, sun yellow for the mission, pond blue links
+   TYPE Jua for Korean titles, Nunito for English text, Noto Sans KR body
+   LAYOUT day tabs, title, scene, then story, words, phrase, questions, mission in one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#14281d,#e8f1ea);--soft:light-dark(#4a6152,#a9bfb0);--forest:#1f5a3a;--leaf:light-dark(#e6f2e3,#1a2e22);--line:light-dark(#cfe0cf,#2b4434);--sun:#ffc83d;--pond:#2f8fc6;--card:light-dark(#ffffff,#13231a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+header{background:var(--forest);color:#fff}
+header h1{font:400 clamp(32px,6vw,48px)/1.1 Jua,sans-serif;margin:0 0 8px;letter-spacing:-.01em}
+header p{margin:0;max-width:62ch;color:#d9ecdf}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:15px;color:#ffe9a8}
+.scene{background:var(--forest);padding:0 max(5vw,16px) 0}
+.scene svg{display:block;width:100%;max-width:860px;height:clamp(240px,42vw,400px);margin:0 auto;border-radius:18px 18px 0 0}
+.how{background:var(--leaf)}
+.how ol{margin:8px 0 0;padding-left:1.3em}
+.how li{margin:4px 0}
+h2{font:400 clamp(26px,4vw,34px)/1.15 Jua,sans-serif;margin:0 0 6px;color:var(--forest)}
+:root[data-theme=dark] h2{color:#9fd8b0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#9fd8b0}}
+.part{border-top:1px solid var(--line)}
+.lead{color:var(--soft);margin:0 0 18px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.en{font:800 clamp(19px,2.6vw,22px)/1.45 Nunito,sans-serif;margin:0}
+.ko{color:var(--soft);font-size:14px;margin:2px 0 0}
+.passage{font:600 clamp(19px,2.6vw,22px)/1.7 Nunito,sans-serif;background:light-dark(#fff8e1,#2a2410);border-radius:12px;padding:14px 16px;margin:8px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--sun);color:#3a2a00;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.rate button{font:inherit;font-size:14px;line-height:1.25;min-height:48px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 4px;cursor:pointer}
+.rate button b{display:block;font-size:17px}
+.rate button:hover{border-color:var(--forest)}
+.rate button:focus-visible{outline:3px solid var(--pond);outline-offset:2px}
+.rate button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.hint{font-size:14px;color:var(--soft);margin:8px 0 0}
+details{margin-top:8px;font-size:14px}
+summary{cursor:pointer;color:var(--pond);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.result{background:var(--leaf)}
+.levels{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin:14px 0}
+.lv{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px}
+.lv.on{border-color:var(--forest);box-shadow:0 0 0 2px var(--forest)}
+.lv h3{font:400 20px/1.2 Jua,sans-serif;margin:0 0 4px}
+.lv p{margin:0;font-size:14px;color:var(--soft)}
+textarea{width:100%;font:16px/1.5 "Noto Sans KR",sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink);min-height:96px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{font:700 16px "Noto Sans KR",sans-serif;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--forest);color:#fff;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--pond);outline-offset:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--forest);color:#fff;padding:10px max(5vw,16px);z-index:5}
+.bar .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.meter{flex:1 1 160px;height:10px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+.bar span{white-space:nowrap;font-size:15px}
+#copied{color:var(--forest);font-weight:700;margin-left:6px}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+@media(max-width:600px){.rate{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.days a{color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;min-height:40px}
+.days a[aria-current]{background:var(--sun);border-color:var(--sun);color:#3a2a00}
+.kick{margin:0 0 6px;color:#ffe9a8;font-weight:700}
+header h1{font:800 clamp(32px,6vw,48px)/1.1 Nunito,sans-serif}
+.scene svg{height:clamp(200px,34vw,300px)}
+body{padding-bottom:24px}
+.hl{font:inherit;background:none;border:0;padding:0;color:inherit;text-decoration:underline 3px var(--sun);text-underline-offset:4px;cursor:pointer;font-weight:800}
+.hl-demo{text-decoration:underline 3px var(--sun);text-underline-offset:4px}
+.pop{min-height:1.6em;font-weight:700;color:var(--forest);margin:4px 0}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.word{margin:0}
+.def{margin:6px 0 0;font:600 16px/1.5 Nunito,sans-serif}
+.exs{margin:6px 0 0;font:600 15px/1.5 Nunito,sans-serif;color:var(--soft);font-style:italic}
+.say{font:700 13px "Noto Sans KR",sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 10px;vertical-align:middle;cursor:pointer;min-height:32px}
+.ex{margin:8px 0 0;padding-left:1.2em;font:600 16px/1.6 Nunito,sans-serif}
+.mission{background:var(--sun);color:#2a1e00}
+.mission h2{color:#2a1e00!important}
+.mission .ko{color:#4a3a10}
+.mission summary{color:#1f5a3a}
+.ex1{margin-top:8px}
+.send{margin:16px 0 0;font-weight:700}
+.rec{background:var(--leaf);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.tip summary{font-size:16px}
+.rec p{margin:0}
+.recbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.rb{font:700 16px "Noto Sans KR",sans-serif;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--forest);color:#fff;cursor:pointer}
+.rb.stop{background:#c8372d}
+.rb.alt{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.rb:disabled{opacity:.45;cursor:default}
+.rb:focus-visible{outline:3px solid var(--pond);outline-offset:2px}
+.rt{font:800 18px Nunito,sans-serif;min-width:3.5em;white-space:nowrap}
+.recbox audio{width:100%;max-width:420px}
+.rmsg{flex-basis:100%;font-size:14px;margin:0;color:var(--soft)}
+.mission .rmsg{color:#4a3a10}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;margin-right:8px;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <nav class="days" id="days"></nav>
+  <p class="kick" id="kick"></p>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+</div></header>
+<div class="scene" id="scene"></div>
+
+<main>
+<section class="band"><div class="wrap">
+  <h2>오늘의 이야기</h2>
+  <p class="lead">소리 내어 읽어 보세요. <span class="hl-demo">밑줄 단어</span>를 누르면 뜻이 나와요.</p>
+  <div class="rec"><p><b>읽기 녹음 미션:</b> 녹음 버튼을 누르고 이야기를 처음부터 끝까지 소리 내어 읽어요. 다시 들어 보고, <b>보내기</b>를 눌러 엄마·아빠 카톡으로 보내 주세요. 천천히, 또박또박 읽으면 돼요.</p><div class="recbox" data-kind="reading"></div></div>
+  <div class="passage" id="story"></div>
+  <p class="pop" id="pop" aria-live="polite"></p>
+  <div class="btns"><button class="btn alt" id="readAll" type="button">이야기 전체 듣기</button></div>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2>오늘의 단어</h2>
+  <div class="words" id="words"></div>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2>오늘의 표현</h2>
+  <div class="item"><p class="en" id="expr"></p><p class="ko" id="exprKo"></p><ul class="ex" id="exprEx"></ul></div>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2>읽고 생각하기</h2>
+  <div id="qs"></div>
+</div></section>
+
+<section class="band mission"><div class="wrap">
+  <h2>오늘의 말하기 미션</h2>
+  <p class="en" id="mission"></p>
+  <p class="ko" id="missionKo"></p>
+  <details><summary>막히면 예시를 봐요</summary><p class="en ex1" id="missionEx"></p></details>
+  <div class="recbox" data-kind="mission"></div>
+  <p class="send">녹음하고 보내기를 눌러 엄마·아빠 카톡으로 보내 주세요. 틀려도 괜찮아요, 말해 본 것 자체가 최고예요!</p>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <details class="tip"><summary>부모님께</summary><p id="tip"></p></details>
+  <p class="hint">녹음은 아이 휴대폰 안에서만 만들어지고, 보내기를 눌러 카톡으로 보낼 때까지 어디에도 저장되지 않아요.</p>
+  <p class="hint">1주차 견본 레터예요. 이야기와 문제는 아이 수준(A2, 과학 좋아함)에 맞춰 새로 쓴 것이에요.</p>
+</div></section>
+</main>
+
+<script>
+{
+const D=[
+ {k:"1주차 · 동물과 서식지 · 1일",t:"Every Animal Has a Home",i:"북극곰은 왜 사막에서 못 살까? 동물마다 꼭 맞는 집이 있어요.",scene:"bear",
+  s:"Every animal lives in a special place called a [habitat]. A habitat gives the animal food, water, and a safe place to rest. A polar bear's habitat is the [Arctic], where it is freezing and icy. Its thick fur and fat keep it warm, so it can [survive] the cold. A camel lives in the hot, dry desert. It can walk for days without drinking water. If you put a polar bear in the desert, it would not survive for long! Each animal fits its own home, like a key fits a lock.",
+  w:[["habitat","서식지 (동물이 사는 곳)","the natural home of an animal or plant","The ocean is the habitat of whales."],["Arctic","북극 지방","the very cold area around the North Pole","Polar bears and seals live in the Arctic."],["survive","살아남다","to stay alive, even when things are hard","Cactuses can survive with very little water."]],
+  e:["I think ~ because ~.","나는 ~라고 생각해, 왜냐하면 ~이니까.",["I think the polar bear is cool because it can live on the ice.","I think camels are strong because they can walk for days."]],
+  q:[["What is a habitat?","A place where an animal lives and finds food, water, and a safe place to rest."],["Why can a polar bear survive the cold?","Because its thick fur and fat keep it warm."]],
+  m:["If you could be any animal, what would you be? Where is its habitat?","어떤 동물이 되고 싶어? 그 동물의 서식지는 어디야? 오늘의 표현으로 한 문장 말해 봐요.","I think I would like to be a dolphin because its habitat is the ocean and I love swimming."],
+  tip:"오늘은 한 문장이면 충분해요. 답장이 오면 문법보다 내용에 반응해 주세요. 예: \"돌고래라니! 바다에서 뭐 하고 싶어?\" 자신감을 쌓는 첫 주라 고쳐 주기는 잠시 쉬어요."},
+ {k:"1주차 · 동물과 서식지 · 2일",t:"Hunters and the Hidden",i:"빠른 사냥꾼과 숨기의 달인, 누가 이길까요?",scene:"owl",
+  s:"In nature, some animals hunt other animals for food. A hunter is called a [predator]. The animal it hunts is called [prey]. A cheetah is a fast predator. It can run as fast as a car on a highway! But prey animals have tricks, too. Many of them use [camouflage]. Their colors match the place around them, so predators cannot see them easily. A green frog hides on a green leaf. A brown rabbit sits very still in the dry grass. Sometimes the best way to stay safe is to be hard to see.",
+  w:[["predator","포식자 (다른 동물을 잡아먹는 동물)","an animal that hunts and eats other animals","An owl is a predator that hunts at night."],["prey","먹잇감 (잡아먹히는 동물)","an animal that is hunted by another animal","Mice are prey for owls and snakes."],["camouflage","위장 (주변과 비슷한 색으로 숨기)","colors or patterns that help an animal hide","The snowy owl's white feathers are camouflage in the snow."]],
+  e:["I think ~ is better because ~.","나는 ~가 더 낫다고 생각해, 왜냐하면 ~이니까.",["I think being fast is better because you can run away.","I think camouflage is better because the predator can't find you."]],
+  q:[["What is prey?","An animal that is hunted by a predator."],["How does camouflage help prey animals?","Their colors match the place around them, so predators cannot see them easily."]],
+  m:["Which is better for staying safe: being fast or being hidden?","안전하려면 빠른 게 좋을까, 잘 숨는 게 좋을까? 내 생각과 이유를 말해 봐요. 오늘은 두 문장에 도전!","I think being hidden is better because the predator can't see you. And you don't get tired!"],
+  tip:"정답이 없는 질문이에요. 아이 의견에 \"오, 왜 그렇게 생각했어?\"라고 한 번 더 물어 주시면 자연스럽게 두 번째 문장이 나와요."},
+ {k:"1주차 · 동물과 서식지 · 3일",t:"Clever Body Parts",i:"오리 발, 기린 목, 고래 지방에는 다 이유가 있어요.",scene:"duck",
+  s:"Over a very long time, animals change slowly to fit their habitats. We say they [adapt]. A duck has [webbed] feet. The skin between its toes works like a paddle, so it can swim easily. A giraffe has a long neck, so it can eat leaves at the top of tall trees where other animals cannot reach. A whale lives in icy oceans, and it has a thick layer of fat called [blubber] to keep warm. Every body part tells a story about where the animal lives.",
+  w:[["adapt","적응하다","to change to fit a new place or situation","Camels adapted to the desert, so they need little water."],["webbed","물갈퀴가 있는","having skin between the toes","Frogs have webbed feet for swimming."],["blubber","(고래, 물개의) 두꺼운 지방층","a thick layer of fat under the skin of sea animals","Seals have blubber to stay warm in cold water."]],
+  e:["It has ~, so it can ~.","~를 가지고 있어서, ~할 수 있어.",["A duck has webbed feet, so it can swim easily.","A giraffe has a long neck, so it can eat leaves from tall trees."]],
+  q:[["Why does a duck have webbed feet?","So it can swim easily. The skin between its toes works like a paddle."],["What keeps a whale warm?","A thick layer of fat called blubber."]],
+  m:["Invent a new animal! Where does it live, and what special body part does it have?","새로운 동물을 만들어 봐요! 어디에 살고, 어떤 특별한 몸을 가졌을까요? 오늘의 표현을 써 봐요.","My animal lives in a volcano. It has fireproof skin, so it can swim in lava. I think it eats hot rocks!"],
+  tip:"상상하는 미션이라 아이가 가장 신나게 말할 수 있는 날이에요. 그림으로 먼저 그려 보고 설명하게 해도 좋아요. 녹음이 30초를 넘으면 크게 칭찬해 주세요."}];
+const SC={
+ bear:`<rect width="860" height="300" fill="url(#sk)"/><circle cx="700" cy="70" r="36" fill="#fff6c8"/><path d="M0 210 Q200 180 420 205 T860 195 V300 H0Z" fill="#e9f6fb"/><path d="M0 240 H860 V300 H0Z" fill="#2f78a8"/><path d="M300 240 L340 205 H560 L600 240Z" fill="#f4fbff"/><path d="M300 240 L340 205 H380 L350 240Z" fill="#cfe6f1"/><g transform="translate(450 200)"><ellipse cx="0" cy="0" rx="62" ry="30" fill="#fbfbf6"/><ellipse cx="0" cy="10" rx="56" ry="18" fill="#e4e8e0"/><circle cx="58" cy="-14" r="22" fill="#fbfbf6"/><circle cx="50" cy="-34" r="7" fill="#fbfbf6"/><circle cx="76" cy="-10" r="4" fill="#14281d"/><circle cx="62" cy="-20" r="3" fill="#14281d"/><rect x="-46" y="14" width="16" height="22" rx="7" fill="#fbfbf6"/><rect x="26" y="14" width="16" height="22" rx="7" fill="#fbfbf6"/></g>`,
+ owl:`<rect width="860" height="300" fill="#1d3b5c"/><circle cx="160" cy="70" r="34" fill="#fff4c4"/><circle cx="148" cy="62" r="34" fill="#1d3b5c"/><g fill="#fff" opacity=".7"><circle cx="300" cy="40" r="2"/><circle cx="520" cy="60" r="2"/><circle cx="760" cy="30" r="2"/><circle cx="640" cy="110" r="1.5"/></g><path d="M0 250 Q430 220 860 250 V300 H0Z" fill="#2f5a3a"/><path d="M380 140 L860 120" stroke="#5a3a22" stroke-width="16" stroke-linecap="round"/><g transform="translate(560 90)"><ellipse cx="0" cy="0" rx="40" ry="52" fill="#a8763e"/><ellipse cx="0" cy="12" rx="26" ry="36" fill="#e8c993"/><circle cx="-15" cy="-22" r="14" fill="#fff"/><circle cx="15" cy="-22" r="14" fill="#fff"/><circle cx="-15" cy="-22" r="7" fill="#14281d"/><circle cx="15" cy="-22" r="7" fill="#14281d"/><path d="M-5 -8 L0 2 L5 -8Z" fill="#ffb020"/><path d="M-30 -48 L-20 -34 L-36 -36Z M30 -48 L20 -34 L36 -36Z" fill="#a8763e"/></g><g transform="translate(250 252)"><ellipse cx="0" cy="0" rx="16" ry="10" fill="#9a8f84"/><circle cx="14" cy="-6" r="7" fill="#9a8f84"/><circle cx="18" cy="-12" r="4" fill="#c8b8a8"/><path d="M-16 0 q-18 -4 -24 8" stroke="#9a8f84" stroke-width="2" fill="none"/></g>`,
+ duck:`<rect width="860" height="300" fill="url(#sk)"/><circle cx="120" cy="60" r="34" fill="#ffd84d"/><path d="M0 170 Q220 140 430 165 T860 160 V200 H0Z" fill="#7cc46f"/><path d="M0 190 H860 V300 H0Z" fill="#3f9ad0"/><path d="M80 230 q30 -6 60 0 M640 260 q40 -8 80 0" stroke="#c6ecff" stroke-width="3" fill="none"/><g transform="translate(430 188)"><ellipse cx="0" cy="0" rx="58" ry="28" fill="#fff6dc"/><path d="M-50 -6 q-20 -14 -24 6z" fill="#fff6dc"/><circle cx="46" cy="-34" r="20" fill="#2f8a43"/><path d="M62 -32 l26 4 -26 8z" fill="#ff9a1f"/><circle cx="52" cy="-38" r="3.5" fill="#14281d"/><path d="M36 -16 q8 10 0 18" stroke="#fff" stroke-width="5" fill="none"/></g><g transform="translate(420 250)" fill="#ff9a1f" opacity=".9"><path d="M0 0 l-22 18 h44z"/><path d="M-22 18 l11 -6 11 6 11 -6 11 6" stroke="#e07a00" stroke-width="2" fill="none"/></g>`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const canSay="speechSynthesis" in window;
+function show(){
+  let n=parseInt((location.hash.match(/day(\d)/)||[])[1]||"1",10)-1;if(!(n>=0&&n<D.length))n=0;const d=D[n];
+  document.getElementById("days").innerHTML=D.map((x,i)=>`<a href="#day${i+1}" ${i===n?'aria-current="page"':""}>${i+1}일차</a>`).join("");
+  document.getElementById("kick").textContent=d.k;document.getElementById("title").textContent=d.t;document.getElementById("intro").textContent=d.i;
+  document.getElementById("scene").innerHTML=`<svg viewBox="0 0 860 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${esc(d.t)} 그림"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3f4"/><stop offset="1" stop-color="#e2f5ff"/></linearGradient></defs>${SC[d.scene]}</svg>`;
+  const W=Object.fromEntries(d.w.map(w=>[w[0].toLowerCase(),w]));
+  document.getElementById("story").innerHTML=esc(d.s).replace(/\[(.+?)\]/g,(m,w)=>`<button type="button" class="hl" data-w="${esc(w.toLowerCase())}">${w}</button>`);
+  const pop=document.getElementById("pop");pop.textContent="";
+  document.getElementById("story").onclick=e=>{const b=e.target.closest(".hl");if(!b)return;const w=W[b.dataset.w];pop.textContent=`${w[0]}: ${w[1]}`;if(canSay)say(w[0])};
+  document.getElementById("readAll").onclick=()=>say(d.s.replace(/[\[\]]/g,""));
+  document.getElementById("readAll").hidden=!canSay;
+  document.getElementById("words").innerHTML=d.w.map((w,i)=>`<div class="item word"><p class="en">${esc(w[0])} ${canSay?`<button type="button" class="say" data-t="${esc(w[0])}">듣기</button>`:""}</p><p class="ko"><b>${esc(w[1])}</b></p><p class="def">${esc(w[2])}</p><p class="exs">${esc(w[3])}</p></div>`).join("");
+  document.getElementById("words").onclick=e=>{const b=e.target.closest(".say");if(b)say(b.dataset.t)};
+  document.getElementById("expr").textContent=d.e[0];document.getElementById("exprKo").textContent=d.e[1];
+  document.getElementById("exprEx").innerHTML=d.e[2].map(x=>`<li>${esc(x)}</li>`).join("");
+  document.getElementById("qs").innerHTML=d.q.map(q=>`<div class="item"><p class="en">${esc(q[0])}</p><details><summary>생각해 보고 답 확인하기</summary><p class="def">${esc(q[1])}</p></details></div>`).join("");
+  document.getElementById("mission").textContent=d.m[0];document.getElementById("missionKo").textContent=d.m[1];document.getElementById("missionEx").textContent=d.m[2];
+  document.getElementById("tip").textContent=d.tip;
+  document.title=`영어 레터 ${n+1}일차`;
+}
+addEventListener("hashchange",()=>{show();scrollTo(0,0)});
+show();
+}
+
+{
+const DAYN=()=>parseInt((location.hash.match(/day(\d)/)||[])[1]||"1",10);
+const pickType=()=>{if(!window.MediaRecorder)return null;for(const t of["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg"])if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))return t;return ""};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+function setup(box){
+  const kind=box.dataset.kind;
+  box.innerHTML=`<button type="button" class="rb rec-go">녹음 시작</button><span class="rt" aria-live="off">0:00</span><button type="button" class="rb alt rec-send" disabled>보내기</button><audio controls hidden></audio><p class="rmsg" aria-live="polite"></p>`;
+  const go=box.querySelector(".rec-go"),send=box.querySelector(".rec-send"),au=box.querySelector("audio"),t=box.querySelector(".rt"),msg=box.querySelector(".rmsg");
+  let mr=null,chunks=[],timer=null,sec=0,file=null,stream=null;
+  const type=pickType();
+  if(type===null||!navigator.mediaDevices){go.disabled=true;msg.textContent="이 브라우저에서는 녹음이 안 돼요. 카톡 음성 메시지로 보내 주세요.";return}
+  const reset=()=>{clearInterval(timer);go.innerHTML="다시 녹음";go.classList.remove("stop")};
+  go.addEventListener("click",async()=>{
+    if(mr&&mr.state==="recording"){mr.stop();return}
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){msg.textContent="마이크 사용을 허용해 주세요. 주소창 옆 설정에서 바꿀 수 있어요.";return}
+    chunks=[];file=null;send.disabled=true;au.hidden=true;msg.textContent="";
+    mr=type?new MediaRecorder(stream,{mimeType:type}):new MediaRecorder(stream);
+    mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    mr.onstop=()=>{stream.getTracks().forEach(x=>x.stop());reset();
+      const mt=(mr.mimeType||type||"audio/webm").split(";")[0];const ext=mt.includes("mp4")?"m4a":mt.includes("ogg")?"ogg":"webm";
+      const blob=new Blob(chunks,{type:mt});
+      const d=new Date();const stamp=`${d.getMonth()+1}월${d.getDate()}일`;
+      file=new File([blob],`영어레터_${DAYN()}일차_${kind==="reading"?"읽기":"미션"}_${stamp}.${ext}`,{type:mt});
+      au.src=URL.createObjectURL(blob);au.hidden=false;send.disabled=false;
+      msg.textContent=`${fmt(sec)} 녹음했어요. 들어 보고 괜찮으면 보내기를 눌러요.`};
+    mr.start(1000);sec=0;t.textContent="0:00";
+    go.innerHTML='<span class="dot"></span>녹음 끝내기';go.classList.add("stop");
+    timer=setInterval(()=>{sec++;t.textContent=fmt(sec);if(sec>=300)mr.stop()},1000);
+  });
+  send.addEventListener("click",async()=>{
+    if(!file)return;
+    const data={files:[file],title:file.name};
+    if(navigator.canShare&&navigator.canShare(data)){
+      try{await navigator.share(data);msg.textContent="보냈어요! 정말 잘했어요."}catch(e){if(e.name!=="AbortError")msg.textContent="보내기가 안 됐어요. 한 번 더 눌러 보세요."}
+    }else{
+      const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+      msg.textContent="파일로 저장했어요. 카톡에서 파일로 보내 주세요."}
+  });
+  addEventListener("hashchange",()=>{if(mr&&mr.state==="recording")mr.stop();file=null;send.disabled=true;au.hidden=true;au.removeAttribute("src");t.textContent="0:00";msg.textContent="";go.innerHTML="녹음 시작"});
+}
+document.querySelectorAll(".recbox").forEach(setup);
+}
+</script>
+</body>
+</html>
