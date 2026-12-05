@@ -23,8 +23,8 @@ function upd(){
   chip.textContent=LT.label(L.date)+(L.date===LT.today()?" · 오늘":"");
   kick.parentNode.insertBefore(chip,kick);
   const done=LT.isDone(L.href);
-  host.innerHTML=done?`<span class="gotst" aria-hidden="true">${LT.sticker(L.href)[0]}</span><button type="button" class="donebtn on" id="tell2">엄마·아빠에게 완료 알리기</button><button type="button" class="undo" id="undo">완료 취소</button><a class="homebtn" href="./">레터 목록과 스티커 도감</a><p class="cel-m" id="tell2Msg" aria-live="polite"></p>`
-    :`<button type="button" class="donebtn" id="doneBtn">오늘 레터 다 했어요</button><a class="homebtn" href="./">레터 목록과 스티커 도감</a>`;
+  host.innerHTML=done?`<span class="gotst" aria-hidden="true">${LT.sticker(L.href)[0]}</span><button type="button" class="donebtn on" id="tell2">엄마·아빠에게 완료 알리기</button><button type="button" class="undo" id="undo">완료 취소</button><a class="homebtn" href="./?v=${window.ASSET_V||1}">레터 목록과 스티커 도감</a><p class="cel-m" id="tell2Msg" aria-live="polite"></p>`
+    :`<button type="button" class="donebtn" id="doneBtn">오늘 레터 다 했어요</button><a class="homebtn" href="./?v=${window.ASSET_V||1}">레터 목록과 스티커 도감</a>`;
   const b=document.getElementById("doneBtn");if(b)b.onclick=()=>{LT.setDone(L.href,true);upd();celebrate(L)};
   const t2=document.getElementById("tell2");if(t2)t2.onclick=()=>tell(L,document.getElementById("tell2Msg"));
   const u=document.getElementById("undo");if(u)u.onclick=()=>{LT.setDone(L.href,false);upd()};

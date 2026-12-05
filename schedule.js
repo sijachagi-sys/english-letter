@@ -1,3 +1,4 @@
+window.ASSET_V="12051401";
 // Letter schedule: one entry per day. Dates are local (Korea) dates.
 window.LETTERS=[
  {date:"2026-12-05",href:"week1.html#day1",title:"Every Animal Has a Home",topic:"동물과 서식지"},
@@ -12,6 +13,7 @@ window.LT={
  ymd(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`},
  today(){return this.ymd(new Date())},
  label(s){const [y,m,d]=s.split("-").map(Number);const w="일월화수목금토"[new Date(y,m-1,d).getDay()];return `${m}월 ${d}일 (${w})`},
+ url(href){return href.replace(/(#|$)/,"?v="+window.ASSET_V+"$1")},
  key(href){return "done:"+href},
  isDone(href){try{return !!localStorage.getItem(this.key(href))}catch(e){return false}},
  setDone(href,v){try{v?localStorage.setItem(this.key(href),this.today()):localStorage.removeItem(this.key(href))}catch(e){}},
