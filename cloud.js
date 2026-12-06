@@ -12,7 +12,7 @@ var LS;try{LS=window.localStorage;LS.getItem("x")}catch(e){return}
 if(window.__cloudLoaded)return;window.__cloudLoaded=1;
 var P=Storage.prototype,oGet=P.getItem,oSet=P.setItem,oRem=P.removeItem;
 var SKIP=/^(firebase|cloud:|_)/;
-var REC_DB="letter-rec",REC_ST="r",CHUNK=700000;
+var REC_DB="letter-rec",REC_ST="r",CHUNK=700000,MAXREC=8e6; // 녹음 1개 최대 8MB(3분이면 보통 1~3MB)
 var T0=Date.now(),applying=0,applyingRec=0;
 var kid=oGet.call(LS,"cloud:kid")||"kid1";
 var base=null,user=null,unsub=[],timer=0,state="off",changed=0,recBusy=0;
@@ -66,10 +66,13 @@ function recKeys(){return recTx("readonly",function(s){return s.getAllKeys()}).c
 function recSet(k,v){applyingRec=1;var p;try{p=recTx("readwrite",function(s){return s.put(v,k)})}finally{applyingRec=0}return p}
 var remoteRec={};
 function upRec(k){return recGet(k).then(function(v){if(!v||!v.blob)return;
-  var at=+v.at||Date.now();if(remoteRec[k]&&remoteRec[k].at>=at)return;
-  return v.blob.arrayBuffer().then(function(buf){var u=new Uint8Array(buf),n=Math.max(1,Math.ceil(u.length/CHUNK)),doc=base.rec.doc(id(k)),ps=[];
+  var at=+v.at||Date.now();if(remoteRec[k]&&remoteRec[k].at>=at)return;if(v.blob.size>MAXREC)return;
+  var doc=base.rec.doc(id(k)),old=0;
+  return doc.get().then(function(d){var m=d.data();old=m&&+m.n||0;return v.blob.arrayBuffer()}).then(function(buf){var u=new Uint8Array(buf),n=Math.max(1,Math.ceil(u.length/CHUNK)),ps=[];
     for(var i=0;i<n;i++)ps.push(doc.collection("c").doc(String(i)).set({d:firebase.firestore.Blob.fromUint8Array(u.subarray(i*CHUNK,(i+1)*CHUNK)),at:at}));
-    return Promise.all(ps).then(function(){return doc.set({k:k,at:at,sec:+v.sec||0,type:v.blob.type||"audio/webm",n:n,size:u.length})})})})}
+    return Promise.all(ps).then(function(){return doc.set({k:k,at:at,sec:+v.sec||0,type:v.blob.type||"audio/webm",n:n,size:u.length})}).then(function(){
+      // 다시 녹음해서 짧아졌으면 남은 옛 조각을 지워요.
+      remoteRec[k]={k:k,at:at,n:n};var ds=[];for(var j=n;j<old;j++)ds.push(doc.collection("c").doc(String(j)).delete());return Promise.all(ds)})})})}
 function pumpRec(){if(!base||recBusy||!recQ.length)return;recBusy=1;setState("saving");var k=recQ[0];
   upRec(k).then(function(){recQ=recQ.filter(function(x){return x!==k});saveQ();recBusy=0;if(recQ.length)pumpRec();else setState("ok")},
     function(){recBusy=0;setState("offline");setTimeout(pumpRec,20000)})}

@@ -159,7 +159,7 @@ body{padding-bottom:24px}
 .topnav a:hover,.topnav a:focus-visible{background:rgba(255,255,255,.28);outline:none}
 .step{margin:4px 0 8px}
 </style>
-<script src="cloud.js?v=12061335"></script>
+<script src="cloud.js?v=12061420"></script>
 </head>
 <body>
 <header class="band"><div class="wrap">
@@ -183,7 +183,7 @@ body{padding-bottom:24px}
   <div class="btns"><button class="btn alt" id="readAll" type="button">이야기 전체 듣기</button></div>
   <div class="passage" id="story"></div>
   <p class="pop" id="pop" aria-live="polite"></p>
-  <div class="rec"><p><b>③ 읽기 녹음:</b> 전체 듣기를 들은 다음, 녹음 버튼을 누르고 이야기를 처음부터 끝까지 소리 내어 읽어요. 녹음은 이 태블릿에 저장돼서 엄마·아빠가 나중에 들어 볼 수 있어요. 천천히, 또박또박 읽으면 돼요.</p><div class="recbox" data-kind="reading"></div></div>
+  <div class="rec"><p><b>③ 읽기 녹음:</b> 전체 듣기를 들은 다음, 녹음 버튼을 누르고 이야기를 처음부터 끝까지 소리 내어 읽어요. 녹음은 최대 3분이고, 저장돼서 엄마·아빠가 나중에 들어 볼 수 있어요. 천천히, 또박또박 읽으면 돼요.</p><div class="recbox" data-kind="reading"></div></div>
 </div></section>
 
 <section class="band part"><div class="wrap">
@@ -202,7 +202,7 @@ body{padding-bottom:24px}
   <p class="ko" id="missionKo"></p>
   <details><summary>막히면 예시를 봐요</summary><p class="en ex1" id="missionEx"></p></details>
   <div class="recbox" data-kind="mission"></div>
-  <p class="send">녹음하면 이 태블릿에 저장돼요. 틀려도 괜찮아요, 말해 본 것 자체가 최고예요!</p>
+  <p class="send">녹음하면 저장돼요(최대 3분). 틀려도 괜찮아요, 말해 본 것 자체가 최고예요!</p>
 </div></section>
 
 <section class="band part" id="quizsec"><div class="wrap">
@@ -216,7 +216,7 @@ body{padding-bottom:24px}
 <section class="band part"><div class="wrap"><div class="donebox" id="doneBox"></div></div></section>
 <section class="band part"><div class="wrap">
   <details class="tip"><summary>부모님께</summary><p id="tip"></p></details>
-  <p class="hint">녹음은 이 태블릿 안에만 저장돼요(날짜·종류별로 마지막 녹음 1개). 해당 레터를 열면 녹음 아래에서 다시 들을 수 있어요.</p>
+  <p class="hint">녹음은 날짜·종류별로 마지막 1개만 저장되고, 한 번에 최대 3분이에요. 오른쪽 위에서 로그인하면 계정에도 저장돼 다른 기기에서도 들을 수 있어요. 해당 레터를 열면 녹음 아래에서 다시 들을 수 있어요.</p>
   <p class="hint">학원 단어장(12월 7일 시험)의 20단어로 새로 쓴 이야기예요. 뜻풀이는 단어장 내용을 따랐어요.</p>
 </div></section>
 </main>
@@ -264,7 +264,7 @@ const RDB=(()=>{let p=null;const open=()=>p||(p=new Promise((ok,no)=>{try{const 
   return{put:(k,v)=>tx("readwrite",s=>s.put(v,k)),get:k=>tx("readonly",s=>s.get(k))}})();
 function setup(box){
   const kind=box.dataset.kind;
-  box.innerHTML=`<button type="button" class="rb rec-go">녹음 시작</button><span class="rt" aria-live="off">0:00</span><audio controls hidden></audio><p class="rmsg" aria-live="polite"></p>`;
+  box.innerHTML=`<button type="button" class="rb rec-go">녹음 시작</button><span class="rt" aria-live="off">0:00 / 3:00</span><audio controls hidden></audio><p class="rmsg" aria-live="polite"></p>`;
   const go=box.querySelector(".rec-go"),au=box.querySelector("audio"),t=box.querySelector(".rt"),msg=box.querySelector(".rmsg");
   let mr=null,chunks=[],timer=null,sec=0,stream=null,url=null;
   const key=()=>(location.pathname.split("/").pop()||"index.html")+(location.hash||"#day1")+":"+kind;
@@ -277,20 +277,20 @@ function setup(box){
     if(mr&&mr.state==="recording"){mr.stop();return}
     try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){msg.textContent="마이크 사용을 허용해 주세요. 주소창 옆 설정에서 바꿀 수 있어요.";return}
     chunks=[];au.hidden=true;msg.textContent="";
-    mr=type?new MediaRecorder(stream,{mimeType:type}):new MediaRecorder(stream);
+    {const o={audioBitsPerSecond:48000};if(type)o.mimeType=type;try{mr=new MediaRecorder(stream,o)}catch(x){mr=type?new MediaRecorder(stream,{mimeType:type}):new MediaRecorder(stream)}}
     mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
     const k=key();
     mr.onstop=()=>{stream.getTracks().forEach(x=>x.stop());reset();
       const mt=(mr.mimeType||type||"audio/webm").split(";")[0];
       const blob=new Blob(chunks,{type:mt});
       const here=k===key();if(here)show(blob,`${fmt(sec)} 녹음했어요. 저장하는 중…`);
-      RDB.put(k,{blob,sec,at:Date.now()}).then(()=>{if(here)msg.textContent=`${fmt(sec)} 녹음을 저장했어요! 정말 잘했어요. 들어 보고 마음에 안 들면 다시 녹음해요.`}).catch(()=>{if(here)msg.textContent=`${fmt(sec)} 녹음했어요. (저장 공간이 부족해서 저장은 못 했어요.)`});
+      RDB.put(k,{blob,sec,at:Date.now()}).then(()=>{if(here)msg.textContent=`${sec>=180?"3분이 다 돼서 멈췄어요. ":""}${fmt(sec)} 녹음을 저장했어요! 정말 잘했어요. 들어 보고 마음에 안 들면 다시 녹음해요.`}).catch(()=>{if(here)msg.textContent=`${fmt(sec)} 녹음했어요. (저장 공간이 부족해서 저장은 못 했어요.)`});
       try{localStorage.setItem("rec:"+k,String(Date.now()))}catch(x){}};
-    mr.start(1000);sec=0;t.textContent="0:00";
+    mr.start(1000);sec=0;t.textContent="0:00 / 3:00";
     go.innerHTML='<span class="dot"></span>녹음 끝내기';go.classList.add("stop");
-    timer=setInterval(()=>{sec++;t.textContent=fmt(sec);if(sec>=300)mr.stop()},1000);
+    timer=setInterval(()=>{sec++;t.textContent=fmt(sec)+" / 3:00";if(sec>=180)mr.stop()},1000);
   });
-  addEventListener("hashchange",()=>{if(mr&&mr.state==="recording")mr.stop();au.hidden=true;au.removeAttribute("src");t.textContent="0:00";msg.textContent="";go.innerHTML="녹음 시작";load()});
+  addEventListener("hashchange",()=>{if(mr&&mr.state==="recording")mr.stop();au.hidden=true;au.removeAttribute("src");t.textContent="0:00 / 3:00";msg.textContent="";go.innerHTML="녹음 시작";load()});
   load();
 }
 document.querySelectorAll(".recbox").forEach(setup);
