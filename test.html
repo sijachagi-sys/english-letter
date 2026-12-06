@@ -46,6 +46,10 @@ input:disabled{background:var(--leaf)}
 .stage{display:inline-block;font:700 13px "Noto Sans KR",sans-serif;color:#fff;background:var(--forest);border-radius:999px;padding:4px 12px;margin:0 0 10px}
 .kom{font:700 20px "Noto Sans KR",sans-serif;margin:-4px 0 6px;padding:0 4px}
 .nextstage{font-weight:700;color:var(--forest);margin:14px 0 0}
+.hint-btn{font:700 15px "Noto Sans KR",sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:2px dashed var(--sun);background:#fffbe9;color:#6b4e00;cursor:pointer;margin:-6px 0 6px}
+.gloss{list-style:none;margin:4px 0 8px;padding:10px 14px;background:#fffbe9;border-radius:12px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:16px}
+.gloss b{font:800 17px Nunito,sans-serif;margin-right:4px}
+.mean u{text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:4px}
 .hint{font-size:14px;color:var(--soft)}
 .sets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .sets button{font:700 15px "Noto Sans KR",sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer}
@@ -59,7 +63,7 @@ input:disabled{background:var(--leaf)}
 <div id="app"></div>
 <p class="hint">대문자·소문자는 상관없어요. 띄어쓰기는 맞춰 써요 (예: cut down).</p>
 </main>
-<script src="testwords.js?v=12061310"></script>
+<script src="testwords.js?v=12062220"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -81,7 +85,7 @@ function ask(){
   prog();const w=Q[i];cur={w,ko:null,koTry:0,sp:null,spTry:0};
   const others=shuf(set.words.filter(x=>x[1]!==w[1])).slice(0,3).map(x=>x[1]);
   const opts=shuf([w[1],...others]);
-  $("app").innerHTML=`<div class="card"><p class="stage">1단계 · 빈칸 채우기</p><p class="lab">영어 뜻 (Meaning)</p><p class="mean">${es(w[2])}</p>
+  $("app").innerHTML=`<div class="card"><p class="stage">1단계 · 빈칸 채우기</p><p class="lab">영어 뜻 (Meaning)</p><p class="mean" id="mean">${es(w[2])}</p>${hintBox(w)}
   <p class="step">① 한글 뜻을 골라요</p><div class="chs" id="chs">${opts.map(o=>`<button type="button" class="ch" data-o="${es(o)}">${es(o)}</button>`).join("")}</div>
   <div class="row" id="koRow"><button type="button" class="btn" id="koOk" disabled>이 뜻으로 확인</button></div>
   <div id="sp" hidden><p class="step">② 빈칸에 알맞은 글자를 채워요</p><div class="wb" id="wb">${[...pat(w[0])].map((c,k)=>c==="_"?`<input class="bl" data-k="${k}" maxlength="2" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${k+1}번째 글자">`:c===" "?'<span class="sp"></span>':`<span class="lt">${es(c)}</span>`).join("")}</div>
@@ -104,7 +108,7 @@ function ask(){
 }
 function askFull(){
   prog();const w=Q[i];cur={w,ko:true,koTry:0,sp:null,spTry:0};
-  $("app").innerHTML=`<div class="card"><p class="stage">2단계 · 스펠링 전체 쓰기</p><p class="lab">영어 뜻 (Meaning)</p><p class="mean">${es(w[2])}</p><p class="kom">${es(w[1])}</p>
+  $("app").innerHTML=`<div class="card"><p class="stage">2단계 · 스펠링 전체 쓰기</p><p class="lab">영어 뜻 (Meaning)</p><p class="mean" id="mean">${es(w[2])}</p>${hintBox(w)}<p class="kom">${es(w[1])}</p>
   <p class="step">영어 단어를 처음부터 끝까지 써요</p><input id="inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="영어 스펠링" enterkeyhint="done">
   <div class="row"><button type="button" class="btn" id="chk">확인</button><button type="button" class="btn alt" id="nxt" hidden>다음 문제</button></div>
   <p class="fb" id="fb" aria-live="polite"></p></div>`;
@@ -115,6 +119,9 @@ function askFull(){
   $("chk").addEventListener("click",chk);$("inp").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();chk()}});
   $("nxt").addEventListener("click",next);$("inp").focus();
 }
+function hintBox(w){const g=(set.gloss||{})[w[0]]||[];return g.length?`<button type="button" class="hint-btn" id="hintBtn" aria-expanded="false">💡 힌트: 어려운 단어 뜻 보기</button><ul class="gloss" id="gloss" hidden>${g.map(x=>`<li><b>${es(x[0])}</b> ${es(x[1])}</li>`).join("")}</ul>`:""}
+document.addEventListener("click",e=>{if(e.target.id!=="hintBtn")return;const g=$("gloss"),o=g.hidden;g.hidden=!o;e.target.setAttribute("aria-expanded",String(o));e.target.textContent=o?"💡 힌트 닫기":"💡 힌트: 어려운 단어 뜻 보기";
+  if(o&&cur){const m=$("mean");let h=es(cur.w[2]);((set.gloss||{})[cur.w[0]]||[]).forEach(x=>{h=h.replace(es(x[0]),`<u>${es(x[0])}</u>`)});m.innerHTML=h}});
 function bls(){return [...document.querySelectorAll("#wb .bl")]}
 function word(){const p=pat(cur.w[0]);let j=0;const B=bls();return [...p].map(c=>c==="_"?(B[j++].value||""):c).join("")}
 function fb(c,t){const f=$("fb");f.className="fb "+c;f.textContent=t}
