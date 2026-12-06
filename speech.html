@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>말하기 리포트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, for a parent checking at night
+   IDEA a teacher's reading log: one card per recording
+   COLOUR forest green like the English notebook, sun yellow for praise, coral for sounds to practise
+   TYPE Jua for headings, Noto Sans KR body
+   LAYOUT title, then cards newest first in one column
+   데이터는 공개 저장소가 아니라 로그인한 계정의 Firestore(speech)에서만 읽어요. */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#16213a;--soft:#53607c;--forest:#1f5a3a;--sun:#ffc83d;--coral:#d9472b;--line:#dbe2f0;--card:#f6faf7}
+@supports (color:light-dark(#000,#fff)){:root{--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#16213a,#e8edf8);--soft:light-dark(#53607c,#a9b4cc);--line:light-dark(#dbe2f0,#26304a);--card:light-dark(#f6faf7,#152019)}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,5vw,56px) max(5vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+.topnav a{color:var(--soft);font-weight:700;text-decoration:none}
+h1{font:400 clamp(32px,6vw,46px)/1.1 Jua,sans-serif;margin:12px 0 6px}
+.lead{margin:0 0 24px;color:var(--soft)}
+.msg{padding:16px;border:1px dashed var(--line);border-radius:14px;color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 18px}
+.card h2{font:400 26px/1.2 Jua,sans-serif;margin:0 0 2px}
+.meta{margin:0 0 12px;color:var(--soft);font-size:14px}
+.sum{font-weight:700;margin:0 0 10px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 0 14px}
+.bar i{display:block;height:100%;background:var(--forest)}
+.praise{background:rgba(255,200,61,.22);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.praise b{display:block}
+.sounds{list-style:none;padding:0;margin:0 0 12px}
+.sounds li{border-left:4px solid var(--coral);padding:4px 0 4px 12px;margin:0 0 8px}
+.sounds .w{font-weight:700}
+.sounds .h{color:var(--coral);font-weight:700}
+.next{margin:0 0 12px}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--soft);font-weight:700}
+.txt{white-space:pre-wrap;margin:8px 0 0}
+mark{background:rgba(217,71,43,.18);color:inherit;border-radius:4px;padding:0 2px}
+audio{width:100%;margin:6px 0 10px}
+.note{font-size:14px;color:var(--soft)}
+</style>
+<script src="cloud.js?v=12061335"></script>
+</head>
+<body>
+<main class="band"><div class="wrap">
+  <nav class="topnav"><a href="start.html">← 오늘의 레터</a></nav>
+  <h1>말하기 리포트</h1>
+  <p class="lead">아이 녹음을 매일 저녁 글자로 바꿔서 본문과 비교해요. 부모님용 화면이에요.</p>
+  <div id="list"><p class="msg">불러오는 중…</p></div>
+  <p class="note">글자 변환은 자동이라 틀릴 수 있어요. 이상한 부분은 녹음을 직접 들어 보세요.</p>
+</div></main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KIND={reading:"읽기 녹음",mission:"말하기 미션"};
+function audioFor(key,el){try{const r=indexedDB.open("letter-rec",1);r.onupgradeneeded=()=>r.result.createObjectStore("r");
+  r.onsuccess=()=>{try{const q=r.result.transaction("r").objectStore("r").get(key);q.onsuccess=()=>{const v=q.result;if(v&&v.blob){el.src=URL.createObjectURL(v.blob);el.hidden=false}}}catch(e){}}}catch(e){}}
+function marked(expected,swaps){let t=esc(expected);(swaps||[]).forEach(s=>{const w=esc(s.expected);if(!w)return;
+  t=t.replace(new RegExp("\\b("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")\\b","i"),"<mark>$1</mark>")});return t}
+function card(x){const c=x.compare||{},pct=Math.round((c.coverage||0)*100);
+  const d=new Date(x.at),when=`${d.getMonth()+1}월 ${d.getDate()}일 ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`;
+  const sounds=(x.sounds||[]).map(s=>`<li><span class="w">${esc(s.word)}</span>${s.heard?` → <span class="h">${esc(s.heard)}</span>로 들렸어요`:""}<br>${esc(s.tip)}</li>`).join("");
+  const missed=(c.missed||[]).length?`<p>빠뜨린 부분: ${c.missed.map(esc).join(" / ")}</p>`:"";
+  return `<article class="card"><h2>${esc(x.title||x.key)}</h2>
+  <p class="meta">${KIND[x.kind]||esc(x.kind)} · ${when} · ${Math.round(x.seconds||0)}초${x.words_per_min?` · 분당 ${x.words_per_min}단어`:""}</p>
+  <audio controls hidden></audio>
+  ${x.summary?`<p class="sum">${esc(x.summary)}</p>`:""}
+  ${c.expected_words?`<div class="bar" role="img" aria-label="맞게 읽은 비율 ${pct}%"><i style="width:${pct}%"></i></div>`:""}
+  ${x.praise?`<div class="praise"><b>칭찬할 점</b>${esc(x.praise)}</div>`:""}
+  ${sounds?`<ul class="sounds">${sounds}</ul>`:""}${missed}
+  ${x.next?`<p class="next"><b>다음에 연습할 것:</b> ${esc(x.next)}</p>`:""}
+  <details><summary>들린 그대로 보기</summary><p class="txt">${esc(x.transcript)}</p>
+  ${x.expected?`<p class="txt"><b>본문</b> (다르게 들린 곳 표시)<br>${marked(x.expected,c.heard_differently)}</p>`:""}</details></article>`}
+function load(u){
+  if(!u){$("list").innerHTML='<p class="msg">오른쪽 위 <b>☁️ 로그인</b>을 눌러 레터와 같은 구글 계정으로 로그인해 주세요.</p>';return}
+  const kid=(window.Cloud&&Cloud.kid())||"kid1";
+  firebase.firestore().collection("families").doc(u.uid).collection("kids").doc(kid).collection("speech").orderBy("at","desc").limit(60).get().then(s=>{
+    const xs=s.docs.map(d=>d.data()).filter(x=>x&&x.at);
+    if(!xs.length){$("list").innerHTML='<p class="msg">아직 분석한 녹음이 없어요. 레터에서 녹음하면 그날 저녁에 여기 나와요.</p>';return}
+    $("list").innerHTML=xs.map(card).join("");
+    $("list").querySelectorAll("audio").forEach((a,i)=>audioFor(xs[i].key,a));
+  }).catch(e=>{$("list").innerHTML='<p class="msg">불러오지 못했어요: '+esc(e&&e.code||e)+'</p>'})}
+(function wait(n){if(window.firebase&&firebase.apps&&firebase.apps.length&&firebase.firestore)firebase.auth().onAuthStateChanged(load);
+  else if(n<100)setTimeout(()=>wait(n+1),100);else $("list").innerHTML='<p class="msg">연결하지 못했어요. 인터넷을 확인하고 새로고침해 주세요.</p>'})(0);
+}
+</script>
+</body>
+</html>
