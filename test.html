@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단어 시험 연습</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* Practice for the academy word test: the English meaning is shown, the child picks the Korean meaning, then writes the spelling. */
+:root{--bg:#fff;--ink:#14281d;--soft:#4a6152;--line:#cfe0cf;--leaf:#e6f2e3;--forest:#1f5a3a;--sun:#ffc83d;--red:#c4361c;--green:#1f9d55}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans KR",system-ui,sans-serif}
+header{background:var(--forest);color:#fff;padding:28px max(5vw,16px) 22px}
+h1{font:400 clamp(30px,6vw,42px)/1.1 Jua,sans-serif;margin:0 0 6px}header p{margin:0;color:#d9ecdf}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px}
+.topnav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;min-height:36px}
+.prog{margin-top:14px;display:flex;align-items:center;gap:12px;font-weight:700}.bar{flex:1;max-width:320px;height:10px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--sun)}
+main{max-width:720px;margin:0 auto;padding:20px max(5vw,16px) 48px}
+.card{border:2px solid var(--line);border-radius:18px;padding:18px 18px 20px;background:#fff}
+.lab{font-size:14px;font-weight:700;color:var(--soft);margin:0 0 4px}
+.mean{font:800 clamp(22px,4.4vw,28px)/1.35 Nunito,sans-serif;margin:0 0 14px;background:#fff8e1;border-radius:12px;padding:12px 14px}
+.step{font:400 20px Jua,sans-serif;margin:14px 0 8px}
+.chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ch{font:700 17px "Noto Sans KR",sans-serif;min-height:52px;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-align:center}
+.ch.right{background:var(--green);border-color:var(--green);color:#fff}
+.ch.wrong{opacity:.4;text-decoration:line-through}
+.ch:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input{width:100%;font:800 24px/1.2 Nunito,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;color:var(--ink);background:#fff;letter-spacing:.02em}
+input:disabled{background:var(--leaf)}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{font:700 17px "Noto Sans KR",sans-serif;min-height:52px;padding:0 22px;border-radius:999px;border:0;background:var(--forest);color:#fff;cursor:pointer}
+.btn.alt{background:transparent;color:var(--forest);border:2px solid var(--forest)}
+.btn[hidden]{display:none}
+.fb{min-height:1.6em;font-weight:700;margin:10px 0 0}
+.fb.ok{color:var(--green)}.fb.no{color:var(--red)}
+.ans{font:800 22px Nunito,sans-serif}
+.res{text-align:center}
+.big{font:400 clamp(40px,10vw,64px)/1 Jua,sans-serif;color:var(--forest);margin:8px 0}
+.miss{text-align:left;margin:14px 0 0;padding:0;list-style:none}
+.miss li{border-bottom:1px solid var(--line);padding:8px 2px}
+.miss b{font:800 18px Nunito,sans-serif}
+.hint{font-size:14px;color:var(--soft)}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.sets button{font:700 15px "Noto Sans KR",sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.sets button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+</style></head><body>
+<header><nav class="topnav" aria-label="레터 이동"><a href="start.html">수학·영어 고르기</a><a href="math/index.html">수학 레터</a><a href="index.html">영어 레터</a></nav>
+<h1>단어 시험 연습</h1><p>학원 시험처럼! 영어 뜻을 보고, 한글 뜻을 고르고, 영어 스펠링을 써요.</p>
+<div class="prog"><div class="bar"><i id="fill"></i></div><span id="cnt"></span></div></header>
+<main>
+<div class="sets" id="sets"></div>
+<div id="app"></div>
+<p class="hint">대문자·소문자는 상관없어요. 띄어쓰기는 맞춰 써요 (예: cut down).</p>
+</main>
+<script src="testwords.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const es=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/\s+/g," ").trim();
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const SETS=window.TESTSETS||[];let set=SETS[0],Q=[],i=0,res=[],cur=null;
+function pickSet(k){set=SETS[k];$("sets").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===k));start(set.words)}
+$("sets").innerHTML=SETS.length>1?SETS.map((s,k)=>`<button type="button" aria-pressed="${k===0}">${es(s.name)}</button>`).join(""):"";
+$("sets").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pickSet([...$("sets").children].indexOf(b))});
+function start(words){Q=shuf(words);i=0;res=[];ask()}
+function prog(){$("cnt").textContent=`${Math.min(i+1,Q.length)} / ${Q.length}`;$("fill").style.width=(Q.length?i/Q.length*100:0)+"%"}
+function ask(){
+  if(i>=Q.length)return done();
+  prog();const w=Q[i];cur={w,ko:null,koTry:0,sp:null,spTry:0};
+  const others=shuf(set.words.filter(x=>x[1]!==w[1])).slice(0,3).map(x=>x[1]);
+  const opts=shuf([w[1],...others]);
+  $("app").innerHTML=`<div class="card"><p class="lab">영어 뜻 (Meaning)</p><p class="mean">${es(w[2])}</p>
+  <p class="step">① 한글 뜻을 골라요</p><div class="chs" id="chs">${opts.map(o=>`<button type="button" class="ch" data-o="${es(o)}">${es(o)}</button>`).join("")}</div>
+  <div id="sp" hidden><p class="step">② 영어 스펠링을 써요</p><input id="inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="영어 스펠링" enterkeyhint="done">
+  <div class="row"><button type="button" class="btn" id="chk">확인</button><button type="button" class="btn alt" id="nxt" hidden>다음 문제</button></div></div>
+  <p class="fb" id="fb" aria-live="polite"></p></div>`;
+  $("chs").addEventListener("click",e=>{const b=e.target.closest(".ch");if(!b||b.disabled||cur.ko!==null)return;cur.koTry++;
+    if(b.dataset.o===w[1]){cur.ko=cur.koTry===1;b.classList.add("right");$("chs").querySelectorAll(".ch").forEach(x=>x.disabled=true);fb("ok",cur.ko?"정답! 이제 스펠링을 써 봐요.":"맞았어요! 이제 스펠링을 써 봐요.");$("sp").hidden=false;$("inp").focus()}
+    else{b.classList.add("wrong");b.disabled=true;fb("no","다시 골라 봐요.")}});
+  const chk=()=>{if(cur.sp!==null)return;const v=norm($("inp").value);if(!v){fb("no","스펠링을 써 주세요.");return}cur.spTry++;
+    if(v===norm(w[0])){cur.sp=cur.spTry===1;fb("ok",cur.sp?"완벽해요! ✓":"맞았어요! ✓");end()}
+    else if(cur.spTry<2){fb("no","아쉬워요! 한 번 더 써 봐요.");$("inp").select()}
+    else{cur.sp=false;$("app").querySelector(".fb").innerHTML=`정답은 <span class="ans">${es(w[0])}</span> 예요. 공책에 세 번 써 봐요.`;$("fb").className="fb no";end()}};
+  $("chk").addEventListener("click",chk);$("inp").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();chk()}});
+  $("nxt").addEventListener("click",next);
+}
+function fb(c,t){const f=$("fb");f.className="fb "+c;f.textContent=t}
+function end(){$("inp").disabled=true;$("chk").hidden=true;$("nxt").hidden=false;$("nxt").textContent=i+1<Q.length?"다음 문제":"결과 보기";$("nxt").focus();res.push({w:cur.w,ko:cur.ko,sp:cur.sp})}
+function next(){i++;ask()}
+function done(){
+  $("fill").style.width="100%";$("cnt").textContent=`${Q.length} / ${Q.length}`;
+  const ko=res.filter(r=>r.ko).length,sp=res.filter(r=>r.sp).length,miss=res.filter(r=>!r.ko||!r.sp);
+  try{const k="test:"+set.id,b=JSON.parse(localStorage.getItem(k)||"null");if(!b||sp>b.sp)localStorage.setItem(k,JSON.stringify({sp,ko,n:res.length,at:Date.now()}))}catch(e){}
+  $("app").innerHTML=`<div class="card res"><p class="step">결과</p><p class="big">${sp} / ${res.length}</p><p>스펠링 한 번에 정답 · 한글 뜻 한 번에 정답 ${ko} / ${res.length}</p>
+  ${miss.length?`<ul class="miss">${miss.map(r=>`<li><b>${es(r.w[0])}</b> · ${es(r.w[1])}<br><span class="hint">${es(r.w[2])}</span></li>`).join("")}</ul>`:"<p>모두 한 번에 맞혔어요! 시험 준비 끝!</p>"}
+  <div class="row" style="justify-content:center">${miss.length?'<button type="button" class="btn" id="again">틀린 것만 다시</button>':""}<button type="button" class="btn alt" id="all">처음부터 다시</button><button type="button" class="btn alt" id="send">엄마·아빠에게 보내기</button></div><p class="fb" id="fb" aria-live="polite"></p></div>`;
+  if(miss.length)$("again").addEventListener("click",()=>start(miss.map(r=>r.w)));
+  $("all").addEventListener("click",()=>start(set.words));
+  $("send").addEventListener("click",async()=>{const t=`[단어 시험 연습] ${set.name}\n스펠링 ${sp}/${res.length} · 한글 뜻 ${ko}/${res.length}`+(miss.length?`\n다시 볼 단어: ${miss.map(r=>r.w[0]).join(", ")}`:"\n모두 한 번에 정답!");
+    if(navigator.share){try{await navigator.share({text:t});fb("ok","보냈어요!");return}catch(e){if(e&&e.name==="AbortError")return}}
+    try{await navigator.clipboard.writeText(t);fb("ok","복사했어요. 카톡에 붙여 넣어 보내 주세요.")}catch(e){fb("ok",t)}});
+}
+if(set)start(set.words);else $("app").innerHTML='<p class="hint">아직 시험 단어가 없어요.</p>';
+}
+</script></body></html>
