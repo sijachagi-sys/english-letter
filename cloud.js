@@ -81,7 +81,8 @@ function downRec(m){var doc=base.rec.doc(id(m.k)),ps=[];for(var i=0;i<m.n;i++)ps
     return recSet(m.k,{blob:new Blob(parts,{type:m.type}),sec:m.sec,at:m.at}).then(function(){changed=1})})}
 var recFirst=1;
 function onRec(snap){if(snap.metadata.fromCache)return;var metas=[];
-  snap.docs.forEach(function(d){var m=d.data();if(m&&typeof m.k==="string"&&m.n>0){remoteRec[m.k]=m;metas.push(m)}});
+  // n이 0인 문서는 오래돼서 지운 녹음 표시예요. 기기에 남은 같은 녹음을 다시 올리지 않게 기억만 해요.
+  snap.docs.forEach(function(d){var m=d.data();if(m&&typeof m.k==="string"){remoteRec[m.k]=m;if(m.n>0)metas.push(m)}});
   var jobs=metas.map(function(m){return recGet(m.k).then(function(v){if(!v||!v.at||m.at>v.at)return downRec(m)}).catch(function(){})});
   if(recFirst){recFirst=0;jobs.push(recKeys().then(function(ks){ks.forEach(function(k){if(typeof k==="string"&&recQ.indexOf(k)<0&&!remoteRec[k])recQ.push(k)});saveQ()}))}
   Promise.all(jobs).then(function(){pumpRec();afterSync()})}
