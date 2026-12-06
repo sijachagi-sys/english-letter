@@ -50,6 +50,16 @@ input:disabled{background:var(--leaf)}
 .gloss{list-style:none;margin:4px 0 8px;padding:10px 14px;background:#fffbe9;border-radius:12px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:16px}
 .gloss b{font:800 17px Nunito,sans-serif;margin-right:4px}
 .mean u{text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:4px}
+.chunks{font:800 26px Nunito,sans-serif;letter-spacing:.02em}
+.ck.c0{color:#1f6fb2}.ck.c1{color:#c0571b}.ck.c2{color:#2e8b3e}
+.wb .ck{display:inline-flex;align-items:flex-end;gap:4px;padding:0 4px 4px;border-bottom:4px solid currentColor;border-radius:2px;margin-right:4px}
+.chunks em{font-style:normal;color:#fff;background:var(--red);border-radius:6px;padding:0 3px}
+.chunks .dot{font-style:normal;color:var(--soft);margin:0 4px}
+.chv{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:10px 12px;background:#f3f8f4;border-radius:12px}
+.chv .lead{font-weight:700;font-size:15px;color:var(--soft)}
+.chv .say{font-size:20px;min-height:40px;min-width:44px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.step small{font:700 13px "Noto Sans KR",sans-serif;color:var(--soft)}.step small.again{color:var(--red)}
+.miss .chunks{font-size:20px}
 .hint{font-size:14px;color:var(--soft)}
 .sets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .sets button{font:700 15px "Noto Sans KR",sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer}
@@ -57,14 +67,14 @@ input:disabled{background:var(--leaf)}
 </style><script src="cloud.js?v=12061335"></script>
 </head><body>
 <header><nav class="topnav" aria-label="레터 이동"><a href="index.html?v=12061240">← 뒤로</a><a href="start.html">오늘의 레터</a></nav>
-<h1>단어 시험 연습</h1><p>학원 시험처럼! 영어 뜻을 보고 한글 뜻을 고르고, 1단계 빈칸 채우기 → 2단계 스펠링 전체 쓰기.</p>
+<h1>단어 시험 연습</h1><p>학원 시험처럼! 영어 뜻을 보고 한글 뜻을 고르고, 빈칸 조금 → 빈칸 많이 → 전체 쓰기, 3단계로 연습해요.</p>
 <div class="prog"><div class="bar"><i id="fill"></i></div><span id="cnt"></span></div></header>
 <main>
 <div class="sets" id="sets"></div>
 <div id="app"></div>
 <p class="hint">대문자·소문자는 상관없어요. 띄어쓰기는 맞춰 써요 (예: cut down).</p>
 </main>
-<script src="testwords.js?v=12062220"></script>
+<script src="testwords.js?v=12062240"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -72,71 +82,94 @@ const es=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/\s+/g," ").trim();
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const SETS=window.TESTSETS||[];let set=SETS[0],Q=[],i=0,res=[],cur=null;
-// spelling: fill in the tricky letters of every word (pattern from the set, else vowels)
-const pat=w=>{const b=(set.blanks||{})[w];if(b&&b.length===w.length)return b;let n=0;return w.replace(/[aeiou]/gi,(c,k)=>k>0&&n<3?(n++,"_"):c)};
+// ---- spelling helpers ----
+// chunks: syllable pieces from the set (fallback: whole word). spellmiss: letters the child got wrong, asked again next time.
+const chunks=w=>{const c=(set.chunks||{})[w];return c&&c.join("")===w?c:[w]};
+const MK=()=>"spellmiss:"+set.id;
+const missGet=()=>{try{return JSON.parse(localStorage.getItem(MK())||"{}")||{}}catch(e){return {}}};
+const missPut=m=>{try{localStorage.setItem(MK(),JSON.stringify(m))}catch(e){}};
+const missAdd=(w,ks)=>{if(!ks.length)return;const m=missGet();m[w]=[...new Set((m[w]||[]).concat(ks))].sort((a,b)=>a-b);missPut(m)};
+const missClear=w=>{const m=missGet();if(m[w]){delete m[w];missPut(m)}};
+const missOf=w=>missGet()[w]||[];
+// stage 1: tricky letters (set.blanks, else vowels); stage 2: every letter except the first of each chunk. Missed letters are always blanked.
+function pat(w,mode){const out=[...w].map(c=>c);const miss=new Set(missOf(w));
+  if(mode==="more"){let k=0;chunks(w).forEach(ch=>{[...ch].forEach((c,j)=>{if(j>0&&c!==" ")out[k]="_";k++})})}
+  else{const b=(set.blanks||{})[w];if(b&&b.length===w.length)[...b].forEach((c,k)=>{if(c==="_")out[k]="_"});else{let n=0;[...w].forEach((c,k)=>{if(k>0&&n<3&&/[aeiou]/i.test(c)){out[k]="_";n++}})}}
+  miss.forEach(k=>{if(k<w.length&&w[k]!==" ")out[k]="_"});return out.join("")}
+// which letters of the answer were wrong: blanks compare by position; free typing uses a longest-common-subsequence match
+function wrongKs(ans,typed){ans=ans.toLowerCase();typed=String(typed).toLowerCase();if(typed.length===ans.length)return [...ans].map((c,k)=>c!==typed[k]?k:-1).filter(k=>k>=0);
+  const n=ans.length,m=typed.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let a=n-1;a>=0;a--)for(let b=m-1;b>=0;b--)L[a][b]=ans[a]===typed[b]?L[a+1][b+1]+1:Math.max(L[a+1][b],L[a][b+1]);
+  const keep=new Set();let a=0,b=0;while(a<n&&b<m){if(ans[a]===typed[b]){keep.add(a);a++;b++}else if(L[a+1][b]>=L[a][b+1])a++;else b++}
+  return [...ans].map((c,k)=>keep.has(k)||c===" "?-1:k).filter(k=>k>=0)}
+// colored chunks, wrong letters in red
+function chunkHTML(w,bad){bad=new Set(bad||[]);let k=0;return `<span class="chunks">${chunks(w).map((ch,j)=>`<span class="ck c${j%3}">${[...ch].map(c=>{const h=bad.has(k)?`<em>${es(c)}</em>`:es(c===" "?" ":c);k++;return h}).join("")}</span>`).join('<i class="dot">·</i>')}</span>`}
+function showChunks(w,bad,lead){const el=$("chv");el.hidden=false;el.innerHTML=`${lead?`<span class="lead">${lead}</span>`:""}${chunkHTML(w,bad)}<button type="button" class="say" aria-label="발음 듣기">🔊</button>`;el.querySelector(".say").addEventListener("click",()=>say(w));say(w)}
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
 function pickSet(k){set=SETS[k];$("sets").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===k));start(set.words)}
 $("sets").innerHTML=SETS.length>1?SETS.map((s,k)=>`<button type="button" aria-pressed="${k===0}">${es(s.name)}</button>`).join(""):"";
 $("sets").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pickSet([...$("sets").children].indexOf(b))});
+const STG={blank:["1단계 · 빈칸 채우기","test:"],more:["2단계 · 더 많은 빈칸","testmore:"],full:["3단계 · 스펠링 전체 쓰기","testfull:"]};
 let MODE="blank";
-function start(words,mode){MODE=mode||"blank";Q=shuf(words);i=0;res=[];ask()}
+// words with letters missed before come first
+function start(words,mode){MODE=mode||"blank";const m=missGet();Q=shuf(words.filter(w=>m[w[0]])).concat(shuf(words.filter(w=>!m[w[0]])));i=0;res=[];ask()}
 function prog(){$("cnt").textContent=`${Math.min(i+1,Q.length)} / ${Q.length}`;$("fill").style.width=(Q.length?i/Q.length*100:0)+"%"}
+function wbHTML(p){let k=0;return chunks(cur.w[0]).map((ch,j)=>`<span class="ck c${j%3}">${[...ch].map(()=>{const c=p[k],h=c==="_"?`<input class="bl" data-k="${k}" maxlength="2" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${k+1}번째 글자">`:c===" "?'<span class="sp"></span>':`<span class="lt">${es(c)}</span>`;k++;return h}).join("")}</span>`).join("")}
 function ask(){
   if(i>=Q.length)return done();
-  if(MODE==="full")return askFull();
-  prog();const w=Q[i];cur={w,ko:null,koTry:0,sp:null,spTry:0};
-  const others=shuf(set.words.filter(x=>x[1]!==w[1])).slice(0,3).map(x=>x[1]);
-  const opts=shuf([w[1],...others]);
-  $("app").innerHTML=`<div class="card"><p class="stage">1단계 · 빈칸 채우기</p><p class="lab">영어 뜻 (Meaning)</p><p class="mean" id="mean">${es(w[2])}</p>${hintBox(w)}
-  <p class="step">① 한글 뜻을 골라요</p><div class="chs" id="chs">${opts.map(o=>`<button type="button" class="ch" data-o="${es(o)}">${es(o)}</button>`).join("")}</div>
-  <div class="row" id="koRow"><button type="button" class="btn" id="koOk" disabled>이 뜻으로 확인</button></div>
-  <div id="sp" hidden><p class="step">② 빈칸에 알맞은 글자를 채워요</p><div class="wb" id="wb">${[...pat(w[0])].map((c,k)=>c==="_"?`<input class="bl" data-k="${k}" maxlength="2" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${k+1}번째 글자">`:c===" "?'<span class="sp"></span>':`<span class="lt">${es(c)}</span>`).join("")}</div>
+  prog();const w=Q[i],full=MODE==="full",first=MODE==="blank";cur={w,ko:first?null:true,koTry:0,sp:null,spTry:0,pat:full?null:pat(w[0],MODE),bad:[]};
+  const old=missOf(w[0]).length;
+  let top=`<div class="card"><p class="stage">${STG[MODE][0]}</p><p class="lab">영어 뜻 (Meaning)</p><p class="mean" id="mean">${es(w[2])}</p>${hintBox(w)}`;
+  if(first){const others=shuf(set.words.filter(x=>x[1]!==w[1])).slice(0,3).map(x=>x[1]),opts=shuf([w[1],...others]);
+    top+=`<p class="step">① 한글 뜻을 골라요</p><div class="chs" id="chs">${opts.map(o=>`<button type="button" class="ch" data-o="${es(o)}">${es(o)}</button>`).join("")}</div><div class="row" id="koRow"><button type="button" class="btn" id="koOk" disabled>이 뜻으로 확인</button></div>`}
+  else top+=`<p class="kom">${es(w[1])}</p>`;
+  const spStep=full?`<p class="step">영어 단어를 처음부터 끝까지 써요${chunks(w[0]).length>1?` <small>(${chunks(w[0]).length}덩어리)</small>`:""}</p><input id="inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="영어 스펠링" enterkeyhint="done">`
+    :`<p class="step">${first?"② ":""}빈칸에 알맞은 글자를 채워요${old?' <small class="again">지난번에 틀린 글자도 빈칸이에요</small>':""}</p><div class="wb" id="wb">${wbHTML(cur.pat)}</div>`;
+  $("app").innerHTML=top+`<div id="sp"${first?" hidden":""}>${spStep}<div class="chv" id="chv" hidden></div>
   <div class="row"><button type="button" class="btn" id="chk">확인</button><button type="button" class="btn alt" id="nxt" hidden>다음 문제</button></div></div>
   <p class="fb" id="fb" aria-live="polite"></p></div>`;
-  let picked=null;
-  $("chs").addEventListener("click",e=>{const b=e.target.closest(".ch");if(!b||b.disabled||cur.ko!==null)return;
-    $("chs").querySelectorAll(".ch").forEach(x=>x.classList.toggle("sel",x===b));picked=b;$("koOk").disabled=false;fb("","골랐으면 '이 뜻으로 확인'을 눌러요. 바꾸고 싶으면 다른 뜻을 눌러요.")});
-  $("koOk").addEventListener("click",()=>{const b=picked;if(!b||cur.ko!==null)return;cur.koTry++;b.classList.remove("sel");picked=null;$("koOk").disabled=true;
-    if(b.dataset.o===w[1]){cur.ko=cur.koTry===1;b.classList.add("right");$("chs").querySelectorAll(".ch").forEach(x=>x.disabled=true);$("koRow").hidden=true;fb("ok",cur.ko?"정답! 이제 빈칸을 채워 봐요.":"맞았어요! 이제 빈칸을 채워 봐요.");$("sp").hidden=false;bls()[0].focus()}
-    else{b.classList.add("wrong");b.disabled=true;fb("no","다시 골라 봐요.")}});
-  const chk=()=>{if(cur.sp!==null)return;if(bls().some(x=>!x.value.trim())){fb("no","빈칸을 모두 채워 주세요.");(bls().find(x=>!x.value.trim())).focus();return}cur.spTry++;const v=norm(word());
-    if(v===norm(w[0])){cur.sp=cur.spTry===1;fb("ok",cur.sp?"완벽해요! ✓":"맞았어요! ✓");end()}
-    else if(cur.spTry<2){fb("no","아쉬워요! 빨간 칸을 다시 채워 봐요.");bls().forEach(x=>x.classList.toggle("bad",x.value.toLowerCase()!==w[0][+x.dataset.k].toLowerCase()));(bls().find(x=>x.classList.contains("bad"))||bls()[0]).select()}
-    else{cur.sp=false;$("app").querySelector(".fb").innerHTML=`정답은 <span class="ans">${es(w[0])}</span> 예요. 공책에 세 번 써 봐요.`;$("fb").className="fb no";end()}};
+  if(first){let picked=null;
+    $("chs").addEventListener("click",e=>{const b=e.target.closest(".ch");if(!b||b.disabled||cur.ko!==null)return;
+      $("chs").querySelectorAll(".ch").forEach(x=>x.classList.toggle("sel",x===b));picked=b;$("koOk").disabled=false;fb("","골랐으면 '이 뜻으로 확인'을 눌러요. 바꾸고 싶으면 다른 뜻을 눌러요.")});
+    $("koOk").addEventListener("click",()=>{const b=picked;if(!b||cur.ko!==null)return;cur.koTry++;b.classList.remove("sel");picked=null;$("koOk").disabled=true;
+      if(b.dataset.o===w[1]){cur.ko=cur.koTry===1;b.classList.add("right");$("chs").querySelectorAll(".ch").forEach(x=>x.disabled=true);$("koRow").hidden=true;fb("ok",cur.ko?"정답! 이제 빈칸을 채워 봐요.":"맞았어요! 이제 빈칸을 채워 봐요.");$("sp").hidden=false;bls()[0].focus()}
+      else{b.classList.add("wrong");b.disabled=true;fb("no","다시 골라 봐요.")}})}
+  const chk=()=>{if(cur.sp!==null)return;let v,bad;
+    if(full){v=norm($("inp").value);if(!v){fb("no","스펠링을 써 주세요.");$("inp").focus();return}bad=wrongKs(w[0],v)}
+    else{if(bls().some(x=>!x.value.trim())){fb("no","빈칸을 모두 채워 주세요.");(bls().find(x=>!x.value.trim())).focus();return}v=norm(word());bad=bls().filter(x=>x.value.toLowerCase()!==w[0][+x.dataset.k].toLowerCase()).map(x=>+x.dataset.k)}
+    cur.spTry++;
+    if(v===norm(w[0])){cur.sp=cur.spTry===1;if(full&&cur.sp)missClear(w[0]);else if(!full&&cur.sp&&!cur.bad.length){const m=missGet();if(m[w[0]]){m[w[0]]=m[w[0]].filter(k=>cur.pat[k]!=="_");if(!m[w[0]].length)delete m[w[0]];missPut(m)}}
+      fb("ok",cur.sp?"완벽해요! ✓":"맞았어요! ✓");showChunks(w[0],cur.bad,cur.bad.length?"빨간 글자를 조심해요:":"덩어리로 기억해요:");end();return}
+    // a wild guess (more than half the letters wrong) after a closer first try would bury the real tricky letters, so skip it
+    if(!(cur.bad.length&&bad.length>Math.ceil(w[0].replace(/ /g,"").length/2))){cur.bad=[...new Set(cur.bad.concat(bad))];missAdd(w[0],bad)}
+    if(cur.spTry<2){
+      if(full){fb("no","아쉬워요! 빨간 글자를 보고 한 번 더 써 봐요.");showChunks(w[0],bad,"정답과 비교:");$("chv").classList.add("peek");setTimeout(()=>{if(cur&&cur.sp===null&&$("chv")){$("chv").hidden=true;$("chv").classList.remove("peek")}},3000);$("inp").select()}
+      else{fb("no","아쉬워요! 빨간 칸을 다시 채워 봐요.");bls().forEach(x=>x.classList.toggle("bad",bad.includes(+x.dataset.k)));(bls().find(x=>x.classList.contains("bad"))||bls()[0]).select()}}
+    else{cur.sp=false;fb("no","정답을 덩어리로 보고, 빨간 글자를 공책에 세 번 써 봐요.");showChunks(w[0],cur.bad,"정답:");end()}};
   $("chk").addEventListener("click",chk);
-  const B=bls();B.forEach((x,j)=>{x.addEventListener("input",()=>{x.classList.remove("bad");const v=x.value.replace(/[^a-z]/gi,"");x.value=v.slice(-1).toLowerCase();if(x.value&&B[j+1])B[j+1].focus()});
+  if(full){$("inp").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();chk()}});$("inp").focus()}
+  else{const B=bls();B.forEach((x,j)=>{x.addEventListener("input",()=>{x.classList.remove("bad");const v=x.value.replace(/[^a-z]/gi,"");x.value=v.slice(-1).toLowerCase();if(x.value&&B[j+1])B[j+1].focus()});
     x.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();chk()}else if(e.key==="Backspace"&&!x.value&&B[j-1]){e.preventDefault();B[j-1].focus();B[j-1].value=""}});x.addEventListener("focus",()=>x.select())});
+    if(!first)B[0].focus()}
   $("nxt").addEventListener("click",next);
-}
-function askFull(){
-  prog();const w=Q[i];cur={w,ko:true,koTry:0,sp:null,spTry:0};
-  $("app").innerHTML=`<div class="card"><p class="stage">2단계 · 스펠링 전체 쓰기</p><p class="lab">영어 뜻 (Meaning)</p><p class="mean" id="mean">${es(w[2])}</p>${hintBox(w)}<p class="kom">${es(w[1])}</p>
-  <p class="step">영어 단어를 처음부터 끝까지 써요</p><input id="inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="영어 스펠링" enterkeyhint="done">
-  <div class="row"><button type="button" class="btn" id="chk">확인</button><button type="button" class="btn alt" id="nxt" hidden>다음 문제</button></div>
-  <p class="fb" id="fb" aria-live="polite"></p></div>`;
-  const chk=()=>{if(cur.sp!==null)return;const v=norm($("inp").value);if(!v){fb("no","스펠링을 써 주세요.");$("inp").focus();return}cur.spTry++;
-    if(v===norm(w[0])){cur.sp=cur.spTry===1;fb("ok",cur.sp?"완벽해요! ✓":"맞았어요! ✓");end()}
-    else if(cur.spTry<2){fb("no","아쉬워요! 한 번 더 써 봐요.");$("inp").select()}
-    else{cur.sp=false;$("app").querySelector(".fb").innerHTML=`정답은 <span class="ans">${es(w[0])}</span> 예요. 공책에 세 번 써 봐요.`;$("fb").className="fb no";end()}};
-  $("chk").addEventListener("click",chk);$("inp").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();chk()}});
-  $("nxt").addEventListener("click",next);$("inp").focus();
 }
 function hintBox(w){const g=(set.gloss||{})[w[0]]||[];return g.length?`<button type="button" class="hint-btn" id="hintBtn" aria-expanded="false">💡 힌트: 어려운 단어 뜻 보기</button><ul class="gloss" id="gloss" hidden>${g.map(x=>`<li><b>${es(x[0])}</b> ${es(x[1])}</li>`).join("")}</ul>`:""}
 document.addEventListener("click",e=>{if(e.target.id!=="hintBtn")return;const g=$("gloss"),o=g.hidden;g.hidden=!o;e.target.setAttribute("aria-expanded",String(o));e.target.textContent=o?"💡 힌트 닫기":"💡 힌트: 어려운 단어 뜻 보기";
   if(o&&cur){const m=$("mean");let h=es(cur.w[2]);((set.gloss||{})[cur.w[0]]||[]).forEach(x=>{h=h.replace(es(x[0]),`<u>${es(x[0])}</u>`)});m.innerHTML=h}});
 function bls(){return [...document.querySelectorAll("#wb .bl")]}
-function word(){const p=pat(cur.w[0]);let j=0;const B=bls();return [...p].map(c=>c==="_"?(B[j++].value||""):c).join("")}
+function word(){let j=0;const B=bls();return [...cur.pat].map(c=>c==="_"?(B[j++].value||""):c).join("")}
 function fb(c,t){const f=$("fb");f.className="fb "+c;f.textContent=t}
-function end(){bls().forEach(x=>x.disabled=true);if($("wb"))$("wb").classList.add("fin");if($("inp"))$("inp").disabled=true;$("chk").hidden=true;$("nxt").hidden=false;$("nxt").textContent=i+1<Q.length?"다음 문제":"결과 보기";$("nxt").focus();res.push({w:cur.w,ko:cur.ko,sp:cur.sp})}
+function end(){bls().forEach(x=>x.disabled=true);if($("wb"))$("wb").classList.add("fin");if($("inp"))$("inp").disabled=true;$("chk").hidden=true;$("nxt").hidden=false;$("nxt").textContent=i+1<Q.length?"다음 문제":"결과 보기";$("nxt").focus();res.push({w:cur.w,ko:cur.ko,sp:cur.sp,bad:cur.bad.slice()})}
 function next(){i++;ask()}
 function done(){
   $("fill").style.width="100%";$("cnt").textContent=`${Q.length} / ${Q.length}`;
-  const F=MODE==="full",ko=res.filter(r=>r.ko).length,sp=res.filter(r=>r.sp).length,miss=res.filter(r=>!r.ko||!r.sp),all=Q.length===set.words.length;
-  if(all)try{const k=(F?"testfull:":"test:")+set.id,b=JSON.parse(localStorage.getItem(k)||"null");if(!b||ko+sp>(b.ko||0)+(b.sp||0))localStorage.setItem(k,JSON.stringify({sp,spn:res.length,ko,n:res.length,at:Date.now()}))}catch(e){}
-  $("app").innerHTML=`<div class="card res"><p class="stage">${F?"2단계 · 스펠링 전체 쓰기":"1단계 · 빈칸 채우기"} 결과</p><p class="big">${sp} / ${res.length}</p><p>${F?`스펠링 한 번에 정답 ${sp} / ${res.length}`:`빈칸 한 번에 정답 ${sp} / ${res.length} · 한글 뜻 한 번에 정답 ${ko} / ${res.length}`}</p>
-  ${miss.length?`<ul class="miss">${miss.map(r=>`<li><b>${es(r.w[0])}</b> · ${es(r.w[1])}<br><span class="hint">${es(r.w[2])}</span></li>`).join("")}</ul>`:`<p>${F?"모두 한 번에 맞혔어요! 시험 준비 끝!":"모두 한 번에 맞혔어요!"}</p>`}
-  ${F?"":'<p class="nextstage">빈칸 채우기를 끝냈어요! 이제 스펠링을 처음부터 끝까지 써 봐요.</p>'}
-  <div class="row" style="justify-content:center">${F?"":'<button type="button" class="btn" id="toFull">2단계 스펠링 전체 쓰기 →</button>'}${miss.length?`<button type="button" class="btn${F?"":" alt"}" id="again">틀린 것만 다시</button>`:""}<button type="button" class="btn alt" id="all">${F?"1단계부터 다시":"처음부터 다시"}</button></div><p class="fb" id="fb" aria-live="polite"></p></div>`;
-  if(!F)$("toFull").addEventListener("click",()=>start(set.words,"full"));
+  const F=MODE==="full",NX=MODE==="blank"?"more":MODE==="more"?"full":null,ko=res.filter(r=>r.ko).length,sp=res.filter(r=>r.sp).length,miss=res.filter(r=>!r.ko||!r.sp),all=Q.length===set.words.length;
+  if(all)try{const k=STG[MODE][1]+set.id,b=JSON.parse(localStorage.getItem(k)||"null");if(!b||ko+sp>(b.ko||0)+(b.sp||0))localStorage.setItem(k,JSON.stringify({sp,spn:res.length,ko,n:res.length,at:Date.now()}))}catch(e){}
+  $("app").innerHTML=`<div class="card res"><p class="stage">${STG[MODE][0]} 결과</p><p class="big">${sp} / ${res.length}</p><p>${MODE==="blank"?`빈칸 한 번에 정답 ${sp} / ${res.length} · 한글 뜻 한 번에 정답 ${ko} / ${res.length}`:`한 번에 정답 ${sp} / ${res.length}`}</p>
+  ${miss.length?`<ul class="miss">${miss.map(r=>`<li>${chunkHTML(r.w[0],r.bad)} · ${es(r.w[1])}<br><span class="hint">${es(r.w[2])}</span></li>`).join("")}</ul><p class="hint">빨간 글자는 다음 판에도 빈칸으로 나와요.</p>`:`<p>${F?"모두 한 번에 맞혔어요! 시험 준비 끝!":"모두 한 번에 맞혔어요!"}</p>`}
+  ${NX?`<p class="nextstage">${MODE==="blank"?"잘했어요! 이번엔 빈칸이 더 많아요. 덩어리 첫 글자만 보고 채워 봐요.":"거의 다 왔어요! 이제 스펠링을 처음부터 끝까지 써 봐요."}</p>`:""}
+  <div class="row" style="justify-content:center">${NX?`<button type="button" class="btn" id="toNext">${STG[NX][0]} →</button>`:""}${miss.length?`<button type="button" class="btn${NX?" alt":""}" id="again">틀린 것만 다시</button>`:""}<button type="button" class="btn alt" id="all">${MODE==="blank"?"처음부터 다시":"1단계부터 다시"}</button></div><p class="fb" id="fb" aria-live="polite"></p></div>`;
+  if(NX)$("toNext").addEventListener("click",()=>start(set.words,NX));
   if(miss.length)$("again").addEventListener("click",()=>start(miss.map(r=>r.w),MODE));
   $("all").addEventListener("click",()=>start(set.words));
 }
