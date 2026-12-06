@@ -141,7 +141,7 @@ body{padding-bottom:24px}
 </head>
 <body>
 <header class="band"><div class="wrap">
-<nav class="topnav" aria-label="레터 이동"><a href="index.html?v=12061230">← 뒤로</a><a href="start.html">오늘의 레터</a></nav>  <nav class="days" id="days"></nav>
+<nav class="topnav" aria-label="레터 이동"><a href="index.html?v=12061240">← 뒤로</a><a href="start.html">오늘의 레터</a></nav>  <nav class="days" id="days"></nav>
   <p class="kick" id="kick"></p>
   <h1 id="title"></h1>
   <p id="intro"></p>
@@ -288,7 +288,7 @@ function setup(box){
 document.querySelectorAll(".recbox").forEach(setup);
 }
 </script>
-<script src="schedule.js?v=12051407"></script>
+<script>document.write('<script src="schedule.js?t='+Date.now()+'"><\/script>')</script>
 <script src="done.js?v=12051407"></script>
 <script src="player.js?v=12051407"></script>
 </body>

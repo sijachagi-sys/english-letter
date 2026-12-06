@@ -41,8 +41,7 @@ h2{font:400 24px Jua,sans-serif;margin:22px 0 8px}
 <h2>지난 레터</h2><ul class="list" id="past"></ul>
 <h2>다음 레터</h2><ul class="list" id="next"></ul>
 </main>
-<script src="../schedule.js"></script>
-<script src="schedule.js"></script>
+<script>{const t=Date.now();document.write('<script src="../schedule.js?t='+t+'"><\/script><script src="schedule.js?t='+t+'"><\/script>')}</script>
 <script>
 {
 const $=id=>document.getElementById(id),t=MLT.today(),es=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
