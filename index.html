@@ -38,7 +38,7 @@ h2{font:400 24px Jua,sans-serif;margin:22px 0 8px}
 <h2>오늘의 레터</h2><div id="today"></div>
 <div class="wk"><button type="button" id="weekly" aria-expanded="false">이번 주 기록 보기</button><pre id="wmsg" class="wrep" hidden></pre><p class="hint">엄마·아빠가 이 태블릿에서 최근 7일 기록을 확인하는 곳이에요.</p></div>
 <a class="games" href="games.html?v=12061240"><b>단어 게임</b><span>짝 맞추기 · 30초 퀴즈로 이번 주 단어 연습하기</span></a>
-<a class="games" href="test.html?v=12061310"><b>단어 시험 연습</b><span>학원 시험처럼: 영어 뜻 보고 → 한글 뜻 고르기 → 빈칸 스펠링</span></a>
+<a class="games" href="test.html?v=12061320"><b>단어 시험 연습</b><span>학원 시험처럼: 영어 뜻 보고 → 한글 뜻 고르기 → 빈칸 채우기 → 스펠링 전체 쓰기</span></a>
 <h2>스티커 도감</h2><div class="book" id="book"></div>
 <h2>지난 레터</h2><ul class="list" id="past"></ul>
 <h2>다음 레터</h2><ul class="list" id="next"></ul>
@@ -68,7 +68,7 @@ function report(){
   const lines=[`[영어 레터 주간 기록] ${LT.label(from)} ~ ${LT.label(t)}`,`완료 ${wk.filter(l=>LT.isDone(l.href)).length} / ${wk.length}`];
   wk.forEach(l=>{const r=ls("rec:"+l.href+":reading"),m=ls("rec:"+l.href+":mission");lines.push(`${LT.isDone(l.href)?"O":"X"} ${LT.label(l.date)} ${l.title} · 읽기녹음 ${r?"O":"-"} · 미션녹음 ${m?"O":"-"}`)});
   keys().filter(k=>k&&k.startsWith("cards:")).forEach(k=>{try{const c=JSON.parse(ls(k));lines.push(`단어 카드: 알아요 ${c.known.length} · 다시 ${c.again.length} / ${c.total}`);if(c.again.length)lines.push(`다시 단어: ${c.again.join(", ")}`)}catch(e){}});
-  try{(window.TESTSETS||[]).forEach(x=>{const b=JSON.parse(ls("test:"+x.id)||"null");if(b)lines.push(`단어 시험 연습 최고: 한글 뜻 ${b.ko}/${b.n} · 빈칸 스펠링 ${b.sp}/${b.spn||b.n}`)})}catch(e){}
+  try{(window.TESTSETS||[]).forEach(x=>{const b=JSON.parse(ls("test:"+x.id)||"null");if(b)lines.push(`단어 시험 연습 최고: 한글 뜻 ${b.ko}/${b.n} · 빈칸 스펠링 ${b.sp}/${b.spn||b.n}`);const f=JSON.parse(ls("testfull:"+x.id)||"null");if(f)lines.push(`스펠링 전체 쓰기 최고: ${f.sp}/${f.n}`)})}catch(e){}
   return lines.join("\n");
 }
 const $W=id=>document.getElementById(id);
