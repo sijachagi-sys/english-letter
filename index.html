@@ -37,12 +37,12 @@ h2{font:400 24px Jua,sans-serif;margin:22px 0 8px}
 <header><nav class="topnav" aria-label="레터 이동"><a href="start.html">← 오늘의 레터</a></nav><h1>매일 영어 레터</h1><p>하루 한 장! 오늘의 레터를 읽고, 말하고, 녹음해요.</p><div class="prog"><div class="bar"><i id="fill"></i></div><span id="cnt"></span></div><p class="streak" id="streak"></p></header>
 <main>
 <h2>오늘의 레터</h2><div id="today"></div>
-<div class="wk"><button type="button" id="weekly" aria-expanded="false">이번 주 기록 보기</button><pre id="wmsg" class="wrep" hidden></pre><p class="hint">엄마·아빠가 이 태블릿에서 최근 7일 기록을 확인하는 곳이에요.</p></div>
 <a class="games" href="games.html?v=12061240"><b>단어 게임</b><span>짝 맞추기 · 30초 퀴즈로 이번 주 단어 연습하기</span></a>
 <a class="games" href="test.html?v=12062240"><b>단어 시험 연습</b><span>학원 시험처럼: 영어 뜻 보고 → 한글 뜻 → 빈칸 조금 → 빈칸 많이 → 전체 쓰기</span></a>
 <h2>스티커 도감</h2><div class="book" id="book"></div>
 <h2>지난 레터</h2><ul class="list" id="past"></ul>
 <h2>다음 레터</h2><ul class="list" id="next"></ul>
+<section id="weeklySec"><h2>엄마·아빠용 · 이번 주 기록</h2><div class="wk"><button type="button" id="weekly" aria-expanded="false">이번 주 기록 보기</button><div id="wmsg" class="wrep" hidden></div><p class="hint">최근 7일 동안 이 태블릿에서 한 기록이에요.</p></div></section>
 </main>
 <script>document.write('<script src="schedule.js?t='+Date.now()+'"><\/script>')</script><script src="testwords.js?v=12062240"></script>
 <script>
@@ -62,18 +62,27 @@ document.getElementById("cnt").textContent=`${dn} / ${upto.length} 완료`;docum
 const btn=document.getElementById("weekly"),wm=document.getElementById("wmsg");
 const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const keys=()=>{const a=[];try{for(let i=0;i<localStorage.length;i++)a.push(localStorage.key(i))}catch(e){}return a};
+const sd=x=>{const d=new Date(x+"T12:00:00");return `${d.getMonth()+1}/${d.getDate()}<small>${"일월화수목금토"[d.getDay()]}요일</small>`};
 function report(){
   const t=LT.today();const d=new Date();d.setDate(d.getDate()-6);
   const from=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-  const wk=LETTERS.filter(l=>l.date>=from&&l.date<=t);
-  const lines=[`[영어 레터 주간 기록] ${LT.label(from)} ~ ${LT.label(t)}`,`완료 ${wk.filter(l=>LT.isDone(l.href)).length} / ${wk.length}`];
-  wk.forEach(l=>{const r=ls("rec:"+l.href+":reading"),m=ls("rec:"+l.href+":mission");lines.push(`${LT.isDone(l.href)?"O":"X"} ${LT.label(l.date)} ${l.title} · 읽기녹음 ${r?"O":"-"} · 미션녹음 ${m?"O":"-"}`)});
-  keys().filter(k=>k&&k.startsWith("cards:")).forEach(k=>{try{const c=JSON.parse(ls(k));lines.push(`단어 카드: 알아요 ${c.known.length} · 다시 ${c.again.length} / ${c.total}`);if(c.again.length)lines.push(`다시 단어: ${c.again.join(", ")}`);if(c.star&&c.star.length)lines.push(`★ 어려운 단어: ${c.star.join(", ")}`)}catch(e){}});
-  try{(window.TESTSETS||[]).forEach(x=>{const b=JSON.parse(ls("test:"+x.id)||"null");if(b)lines.push(`단어 시험 연습 최고: 한글 뜻 ${b.ko}/${b.n} · 빈칸 스펠링 ${b.sp}/${b.spn||b.n}`);const mo=JSON.parse(ls("testmore:"+x.id)||"null");if(mo)lines.push(`빈칸 많이 최고: ${mo.sp}/${mo.n}`);const f=JSON.parse(ls("testfull:"+x.id)||"null");if(f)lines.push(`스펠링 전체 쓰기 최고: ${f.sp}/${f.n}`);const sm=Object.keys(JSON.parse(ls("spellmiss:"+x.id)||"{}"));if(sm.length)lines.push(`철자 조심 단어: ${sm.join(", ")}`)})}catch(e){}
-  return lines.join("\n");
+  const es=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const J=k=>{try{return JSON.parse(ls(k)||"null")}catch(e){return null}};
+  const ok=v=>v?'<span class="y">✓</span>':'<span class="f">–</span>';
+  const wk=LETTERS.filter(l=>l.date>=from&&l.date<=t),dn=wk.filter(l=>LT.isDone(l.href)).length,st=LT.streak();
+  let h=`<p class="range">${LT.label(from)} ~ ${LT.label(t)}</p><div class="chips"><span class="chip">완료 <b>${dn} / ${wk.length}</b></span><span class="chip">🔥 연속 <b>${st}일</b></span></div>`;
+  h+=`<div class="sec"><h3>📖 날짜별 레터</h3>${wk.length?`<table><thead><tr><th>날짜</th><th>레터</th><th>완료</th><th>읽기🎙</th><th>미션🎙</th></tr></thead><tbody>${wk.slice().reverse().map(l=>`<tr${l.date===t?' class="tdy"':""}><td>${sd(l.date)}</td><td>${es(l.title)}<small>${es(l.topic||"")}</small></td><td>${LT.isDone(l.href)?ok(1):l.date<t?'<span class="n">✗</span>':ok(0)}</td><td>${ok(ls("rec:"+l.href+":reading"))}</td><td>${ok(ls("rec:"+l.href+":mission"))}</td></tr>`).join("")}</tbody></table>`:'<p class="none">이번 주 레터가 아직 없어요.</p>'}<p class="hint">녹음은 각 레터를 열면 녹음 버튼 아래에서 들을 수 있어요.</p></div>`;
+  const wl=(lbl,arr,cls)=>arr&&arr.length?`<p class="lbl">${lbl} (${arr.length})</p><div class="words ${cls||""}">${arr.map(x=>`<span>${es(x)}</span>`).join("")}</div>`:"";
+  let cards="";keys().filter(k=>k&&k.startsWith("cards:")).forEach(k=>{const c=J(k);if(!c)return;cards+=`<div class="chips"><span class="chip">알아요 <b>${c.known.length}</b></span><span class="chip">다시 <b>${c.again.length}</b></span><span class="chip">전체 <b>${c.total}</b></span></div>${wl("다시 볼 단어",c.again)}${wl("★ 어려운 단어",c.star,"star")}`});
+  h+=`<div class="sec"><h3>🃏 단어 카드</h3>${cards||'<p class="none">아직 단어 카드를 안 했어요.</p>'}</div>`;
+  let tests="";(window.TESTSETS||[]).forEach(x=>{const rows=[["① 빈칸 조금","test:"],["② 빈칸 많이","testmore:"],["③ 전체 쓰기","testfull:"]].map(([n,p])=>{const b=J(p+x.id);if(!b)return `<div class="bar2"><span>${n}</span><i></i><span class="f">–</span></div>`;const tot=b.spn||b.n;return `<div class="bar2"><span>${n}</span><i><span style="width:${tot?Math.round(b.sp/tot*100):0}%"></span></i><span>${b.sp}/${tot}</span></div>`}).join("");
+    const k1=J("test:"+x.id),sm=Object.keys(J("spellmiss:"+x.id)||{});
+    tests+=`<p class="lbl">${es(x.name)}</p>${k1?`<div class="bar2"><span>한글 뜻</span><i><span style="width:${k1.n?Math.round(k1.ko/k1.n*100):0}%"></span></i><span>${k1.ko}/${k1.n}</span></div>`:""}${rows}${wl("철자 조심 단어 (틀린 글자가 남아 있어요)",sm,"red")}`});
+  h+=`<div class="sec"><h3>✏️ 단어 시험 연습 · 최고 점수</h3>${tests||'<p class="none">아직 시험 연습을 안 했어요.</p>'}</div>`;
+  return h;
 }
 const $W=id=>document.getElementById(id);
-btn.addEventListener("click",()=>{const o=$W("wmsg").hidden;$W("wmsg").hidden=!o;if(o)$W("wmsg").textContent=report();$W("weekly").setAttribute("aria-expanded",String(o));$W("weekly").textContent=o?"기록 닫기":"이번 주 기록 보기"});
+btn.addEventListener("click",()=>{const o=$W("wmsg").hidden;$W("wmsg").hidden=!o;if(o)$W("wmsg").innerHTML=report();$W("weekly").setAttribute("aria-expanded",String(o));$W("weekly").textContent=o?"기록 닫기":"이번 주 기록 보기";if(o)$W("weekly").scrollIntoView({block:"start",behavior:"smooth"})});
 }
 
 {
@@ -82,5 +91,31 @@ const t=LT.today(),s=LT.streak();
 document.getElementById("streak").textContent=s>=2?`🔥 ${s}일 연속 공부 중!`:s===1?"🔥 1일째! 내일도 이어 가요":"오늘 레터를 끝내고 스티커를 모아요!";
 document.getElementById("book").innerHTML=LETTERS.map(l=>{const [em,nm]=LT.sticker(l.href);const d=LT.isDone(l.href);return d?`<div class="stk got" title="${es(nm)}"><span>${em}<small>${es(nm)}</small></span></div>`:l.date<=t?`<div class="stk no" title="아직 안 했어요">${em}</div>`:`<div class="stk" title="${es(LT.label(l.date))}"></div>`}).join("");
 }
-</script><style>.wrep{white-space:pre-wrap;text-align:left;font:15px/1.6 "Jua",sans-serif;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.3);border-radius:12px;padding:12px 14px;margin:10px 0 0}</style>
+</script><style>
+.wrep{text-align:left;margin:12px 0 0;display:grid;gap:12px}
+.wrep .sec{background:light-dark(#fff,#13231a);border:1.5px solid light-dark(#dbe6dc,#2b4434);border-radius:16px;padding:14px 16px}
+.wrep h3{font:400 19px Jua,sans-serif;margin:0 0 10px}
+.wrep .range{font-weight:700;color:light-dark(#4a6152,#a9bfb0);margin:0}
+.wrep .chips{display:flex;flex-wrap:wrap;gap:8px}
+.wrep .chip{display:inline-flex;align-items:baseline;gap:6px;padding:8px 14px;border-radius:999px;background:light-dark(#eef5ef,#1a2e22);font-weight:700}
+.wrep .chip b{font:400 22px Jua,sans-serif}
+.wrep table{width:100%;border-collapse:collapse;font-size:15px}
+.wrep th{white-space:nowrap;font-size:13px;color:light-dark(#4a6152,#a9bfb0);text-align:center;padding:6px 4px;border-bottom:2px solid light-dark(#dbe6dc,#2b4434)}
+.wrep th:nth-child(2),.wrep td:nth-child(2){text-align:left}
+.wrep td{padding:9px 4px;border-bottom:1px solid light-dark(#e7eee8,#22382a);text-align:center;vertical-align:middle}
+.wrep td:first-child{white-space:nowrap;font-weight:700}.wrep td:nth-child(n+3){white-space:nowrap;width:3em}
+.wrep td small{display:block;color:light-dark(#4a6152,#a9bfb0);font-size:12px}
+.wrep .y{color:#1e9b4b;font-weight:800;font-size:18px}.wrep .n{color:#c8372d;font-weight:800}.wrep .f{color:#9aa79e}
+.wrep tr.tdy td{background:light-dark(#fff8e1,#2a2410)}
+.wrep .words{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.wrep .words span{font:800 15px Nunito,sans-serif;padding:4px 10px;border-radius:8px;background:light-dark(#f3f5f3,#1a2e22)}
+.wrep .words.star span{background:light-dark(#fff2c2,#3a3010)}.wrep .words.red span{background:light-dark(#ffe3e0,#3a1c1a);color:light-dark(#a3261d,#ffb4ac)}
+.wrep .lbl{font-weight:700;font-size:14px;margin:8px 0 0}
+.wrep .bar2{display:grid;grid-template-columns:7.5em 1fr 3.2em;align-items:center;gap:8px;margin:6px 0;font-size:14px;font-weight:700}
+.wrep .bar2 i{display:block;height:12px;border-radius:99px;background:light-dark(#e7eee8,#22382a);overflow:hidden}.wrep .bar2 i span{display:block;height:100%;background:#2fae55;border-radius:99px}
+.wrep .ans{margin:8px 0 0;padding:10px 12px;border-left:4px solid #f5b400;background:light-dark(#fffbe9,#2a2410);border-radius:8px;white-space:pre-wrap}
+.wrep .ans small{display:block;font-weight:700;color:light-dark(#6b4e00,#e8c76a);margin-bottom:2px}
+.wrep .none{color:light-dark(#4a6152,#a9bfb0);margin:0}
+#weeklySec h2{margin-top:34px}
+</style>
 </body></html>
