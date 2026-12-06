@@ -26,7 +26,14 @@ h1{font:400 clamp(32px,6vw,46px)/1.1 Jua,sans-serif;margin:12px 0 6px}
 .lead{margin:0 0 24px;color:var(--soft)}
 .msg{padding:16px;border:1px dashed var(--line);border-radius:14px;color:var(--soft)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 18px}
-.card h2{font:400 26px/1.2 Jua,sans-serif;margin:0 0 2px}
+.card{padding:14px 20px}.card>summary{list-style:none;cursor:pointer;display:block}.card>summary::-webkit-details-marker{display:none}
+.card>summary::after{content:"펼치기 ▾";float:right;margin-top:-22px;font-size:13px;color:var(--soft)}.card[open]>summary::after{content:"접기 ▴"}
+.card[open]>summary{margin-bottom:10px}.ct{display:block;font:400 22px/1.25 Jua,sans-serif;padding-right:70px}.card .meta{margin:0}
+.week-sum{background:#1f5a3a;color:#fff;border-radius:18px;padding:20px;margin:0 0 18px}.week-sum h2{font:400 26px/1.2 Jua,sans-serif;margin:0 0 12px}
+.stats{display:flex;gap:28px;margin:0 0 12px}.stats .n{display:block;font:400 34px/1 Jua,sans-serif}.stats .l{font-size:14px;opacity:.85}
+.week-sum p{margin:0 0 8px}.week-sum .praise{color:var(--ink)}.chip{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 10px;margin:2px 0;font-weight:700}
+.past{font:400 24px/1.2 Jua,sans-serif;margin:28px 0 10px}.week{border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin:0 0 12px}
+.week>summary{font-weight:700;cursor:pointer}.week[open]>summary{margin-bottom:12px}
 .meta{margin:0 0 12px;color:var(--soft);font-size:14px}
 .sum{font-weight:700;margin:0 0 10px}
 .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 0 14px}
@@ -49,7 +56,7 @@ audio{width:100%;margin:6px 0 10px}
 </head>
 <body>
 <main class="band"><div class="wrap">
-  <nav class="topnav"><a href="start.html">← 오늘의 레터</a></nav>
+  <nav class="topnav"><a href="index.html">← 뒤로</a></nav>
   <h1>말하기 리포트</h1>
   <p class="lead">아이 녹음을 매일 저녁 글자로 바꿔서 본문과 비교해요. 부모님용 화면이에요.</p>
   <div id="list"><p class="msg">불러오는 중…</p></div>
@@ -64,28 +71,56 @@ function audioFor(key,el){try{const r=indexedDB.open("letter-rec",1);r.onupgrade
   r.onsuccess=()=>{try{const q=r.result.transaction("r").objectStore("r").get(key);q.onsuccess=()=>{const v=q.result;if(v&&v.blob){el.src=URL.createObjectURL(v.blob);el.hidden=false}}}catch(e){}}}catch(e){}}
 function marked(expected,swaps){let t=esc(expected);(swaps||[]).forEach(s=>{const w=esc(s.expected);if(!w)return;
   t=t.replace(new RegExp("\\b("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")\\b","i"),"<mark>$1</mark>")});return t}
-function card(x){const c=x.compare||{},pct=Math.round((c.coverage||0)*100);
+const DAY=t=>{const d=new Date(t);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+const MD=d=>`${d.getMonth()+1}/${d.getDate()}`;
+function monday(t){const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
+const pctOf=x=>x.compare&&x.compare.expected_words?Math.round((x.compare.coverage||0)*100):null;
+function avg(xs){const v=xs.map(pctOf).filter(n=>n!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null}
+function card(x,open){const c=x.compare||{},pct=pctOf(x);
   const d=new Date(x.at),when=`${d.getMonth()+1}월 ${d.getDate()}일 ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`;
   const sounds=(x.sounds||[]).map(s=>`<li><span class="w">${esc(s.word)}</span>${s.heard?` → <span class="h">${esc(s.heard)}</span>로 들렸어요`:""}<br>${esc(s.tip)}</li>`).join("");
   const missed=(c.missed||[]).length?`<p>빠뜨린 부분: ${c.missed.map(esc).join(" / ")}</p>`:"";
-  return `<article class="card"><h2>${esc(x.title||x.key)}</h2>
-  <p class="meta">${KIND[x.kind]||esc(x.kind)} · ${when} · ${Math.round(x.seconds||0)}초${x.words_per_min?` · 분당 ${x.words_per_min}단어`:""}</p>
+  return `<details class="card"${open?" open":""} data-key="${esc(x.key)}"><summary class="ch"><span class="ct">${esc(x.title||x.key)}</span>
+  <span class="meta">${KIND[x.kind]||esc(x.kind)} · ${when} · ${Math.round(x.seconds||0)}초${pct!=null?` · <b>${pct}%</b>`:""}</span></summary>
   <audio controls hidden></audio>
   ${x.summary?`<p class="sum">${esc(x.summary)}</p>`:""}
-  ${c.expected_words?`<div class="bar" role="img" aria-label="맞게 읽은 비율 ${pct}%"><i style="width:${pct}%"></i></div>`:""}
+  ${pct!=null?`<div class="bar" role="img" aria-label="맞게 읽은 비율 ${pct}%"><i style="width:${pct}%"></i></div>`:""}
   ${x.praise?`<div class="praise"><b>칭찬할 점</b>${esc(x.praise)}</div>`:""}
   ${sounds?`<ul class="sounds">${sounds}</ul>`:""}${missed}
   ${x.next?`<p class="next"><b>다음에 연습할 것:</b> ${esc(x.next)}</p>`:""}
+  ${x.words_per_min?`<p class="meta">속도: 분당 약 ${x.words_per_min}단어</p>`:""}
   <details><summary>들린 그대로 보기</summary><p class="txt">${esc(x.transcript)}</p>
-  ${x.expected?`<p class="txt"><b>본문</b> (다르게 들린 곳 표시)<br>${marked(x.expected,c.heard_differently)}</p>`:""}</details></article>`}
+  ${x.expected?`<p class="txt"><b>본문</b> (다르게 들린 곳 표시)<br>${marked(x.expected,c.heard_differently)}</p>`:""}</details></details>`}
+function summaryBox(xs,label){const a=avg(xs),cnt={};
+  xs.forEach(x=>(x.sounds||[]).forEach(s=>{const k=s.pattern||(s.heard?`${s.word} → ${s.heard}`:s.word);if(k)cnt[k]=(cnt[k]||0)+1}));
+  const top=Object.entries(cnt).sort((p,q)=>q[1]-p[1]).slice(0,3);
+  const pr=xs.find(x=>x.praise);
+  return `<section class="week-sum"><h2>${label}</h2><div class="stats">
+   <div><span class="n">${xs.length}</span><span class="l">녹음</span></div>
+   <div><span class="n">${a!=null?a+"%":"–"}</span><span class="l">평균 정확도</span></div></div>
+   <p><b>자주 헷갈린 발음</b> ${top.length?top.map(([k,n])=>`<span class="chip">${esc(k)}${n>1?` ×${n}`:""}</span>`).join(" "):"없어요"}</p>
+   ${pr?`<p class="praise"><b>칭찬 한 줄</b>${esc(pr.praise)}</p>`:""}</section>`}
+function render(xs){
+  const now=Date.now(),wk=+monday(now),today=DAY(now);
+  const cur=xs.filter(x=>+monday(x.at)===wk),old=xs.filter(x=>+monday(x.at)<wk);
+  const openDay=cur.some(x=>DAY(x.at)===today)?today:(cur[0]||xs[0])&&DAY((cur[0]||xs[0]).at);
+  let h="";
+  if(cur.length)h+=summaryBox(cur,"이번 주 요약 ("+MD(new Date(wk))+"~)")+cur.map(x=>card(x,DAY(x.at)===openDay)).join("");
+  else h+=`<p class="msg">이번 주에는 아직 분석한 녹음이 없어요.</p>`;
+  const groups={};old.forEach(x=>{const k=+monday(x.at);(groups[k]=groups[k]||[]).push(x)});
+  const ks=Object.keys(groups).map(Number).sort((a,b)=>b-a);
+  if(ks.length)h+=`<h2 class="past">지난 기록</h2>`+ks.map((k,i)=>{const g=groups[k],e=new Date(k+6*864e5),a=avg(g);
+    return `<details class="week"><summary>${MD(new Date(k))}~${MD(e)} · 녹음 ${g.length}개${a!=null?` · 평균 ${a}%`:""}</summary>${summaryBox(g,"이 주 요약")}${g.map(x=>card(x,false)).join("")}</details>`}).join("");
+  $("list").innerHTML=h;
+  $("list").querySelectorAll("details.card").forEach(el=>{const a=el.querySelector("audio");audioFor(el.dataset.key,a)});
+}
 function load(u){
   if(!u){$("list").innerHTML='<p class="msg">오른쪽 위 <b>☁️ 로그인</b>을 눌러 레터와 같은 구글 계정으로 로그인해 주세요.</p>';return}
   const kid=(window.Cloud&&Cloud.kid())||"kid1";
-  firebase.firestore().collection("families").doc(u.uid).collection("kids").doc(kid).collection("speech").orderBy("at","desc").limit(60).get().then(s=>{
+  firebase.firestore().collection("families").doc(u.uid).collection("kids").doc(kid).collection("speech").orderBy("at","desc").limit(200).get().then(s=>{
     const xs=s.docs.map(d=>d.data()).filter(x=>x&&x.at);
     if(!xs.length){$("list").innerHTML='<p class="msg">아직 분석한 녹음이 없어요. 레터에서 녹음하면 그날 저녁에 여기 나와요.</p>';return}
-    $("list").innerHTML=xs.map(card).join("");
-    $("list").querySelectorAll("audio").forEach((a,i)=>audioFor(xs[i].key,a));
+    render(xs);
   }).catch(e=>{$("list").innerHTML='<p class="msg">불러오지 못했어요: '+esc(e&&e.code||e)+'</p>'})}
 (function wait(n){if(window.firebase&&firebase.apps&&firebase.apps.length&&firebase.firestore)firebase.auth().onAuthStateChanged(load);
   else if(n<100)setTimeout(()=>wait(n+1),100);else $("list").innerHTML='<p class="msg">연결하지 못했어요. 인터넷을 확인하고 새로고침해 주세요.</p>'})(0);
