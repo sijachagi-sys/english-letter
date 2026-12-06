@@ -40,6 +40,8 @@ button:focus-visible{outline:3px solid var(--pond);outline-offset:2px}
 .timer i{display:block;height:100%;background:var(--sun);width:100%}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .opt{font:800 19px/1.2 Nunito,sans-serif;min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opt.sel{border-color:var(--sun);background:light-dark(#fff6d6,#2a2410);box-shadow:0 0 0 2px var(--sun) inset}
+.qok{display:block;width:100%;margin-top:10px;font:800 18px "Noto Sans KR",sans-serif;min-height:56px;border-radius:999px;border:0;background:var(--forest,#1f5a3a);color:#fff;cursor:pointer}.qok:disabled{opacity:.4;cursor:default}
 .opt.ok{background:#2fae55;border-color:#2fae55;color:#fff}.opt.no{background:var(--bad);border-color:var(--bad);color:#fff}
 .go{font:400 22px Jua,sans-serif;min-height:56px;padding:0 28px;border-radius:999px;border:0;background:var(--forest);color:#fff;cursor:pointer}
 .res{text-align:center;padding:10px 0}
@@ -94,16 +96,16 @@ M.addEventListener("click",e=>{
   if(e.target.id==="mAgain")newMatch();
 });
 // ---- 30-second quiz ----
-const Q=document.getElementById("quiz");let qt=null,score=0,wrong=[],cur=null,end=0,raf=0;
+const Q=document.getElementById("quiz");let sel_=null,qt=null,score=0,wrong=[],cur=null,end=0,raf=0;
 function quizStart(){
   const k="best:quiz:"+sel.value;
-  Q.innerHTML=`<div class="res"><p>우리말 뜻을 보고 맞는 영어 단어를 골라요.<br>30초 안에 몇 개 맞힐 수 있을까?</p><p class="best">최고 기록 ${+get(k)||0}개</p><button type="button" class="go" id="qGo">시작!</button></div>`;
+  Q.innerHTML=`<div class="res"><p>우리말 뜻을 보고 맞는 영어 단어를 고른 다음 <b>확인</b>을 눌러요.<br>30초 안에 몇 개 맞힐 수 있을까?</p><p class="best">최고 기록 ${+get(k)||0}개</p><button type="button" class="go" id="qGo">시작!</button></div>`;
 }
 function nextQ(){
   const ws=W();cur=draw("quiz",1)[0];
   const opts=shuf([cur,...shuf(ws.filter(w=>w!==cur)).slice(0,3)]);
   document.getElementById("qWord").textContent=cur[1];
-  document.getElementById("qOpts").innerHTML=opts.map(o=>`<button type="button" class="opt" data-e="${es(o[0])}">${es(o[0])}</button>`).join("");
+  sel_=null;document.getElementById("qOk").disabled=true;document.getElementById("qOpts").innerHTML=opts.map(o=>`<button type="button" class="opt" data-e="${es(o[0])}">${es(o[0])}</button>`).join("");
 }
 function tick(){const r=Math.max(0,end-Date.now());document.getElementById("qBar").style.width=(r/300)+"%";document.getElementById("qSec").textContent=Math.ceil(r/1000)+"초";if(r<=0)return quizEnd();raf=requestAnimationFrame(tick)}
 function quizEnd(){
@@ -113,9 +115,10 @@ function quizEnd(){
 }
 Q.addEventListener("click",e=>{
   if(e.target.id==="qGo"){score=0;wrong=[];end=Date.now()+30000;
-    Q.innerHTML=`<div class="top"><b id="qScore">0개</b><span id="qSec">30초</span></div><div class="timer"><i id="qBar"></i></div><div class="big"><p>이 뜻의 영어 단어는?</p><strong id="qWord"></strong></div><div class="opts" id="qOpts"></div>`;
+    Q.innerHTML=`<div class="top"><b id="qScore">0개</b><span id="qSec">30초</span></div><div class="timer"><i id="qBar"></i></div><div class="big"><p>이 뜻의 영어 단어는?</p><strong id="qWord"></strong></div><div class="opts" id="qOpts"></div><button type="button" class="qok" id="qOk" disabled>확인</button>`;
     nextQ();tick();return}
-  const b=e.target.closest(".opt");if(!b||Date.now()>end||b.disabled)return;
+  const o=e.target.closest(".opt");if(o&&!o.disabled&&Date.now()<=end){document.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===o));sel_=o;document.getElementById("qOk").disabled=false;return}
+  if(e.target.id!=="qOk")return;const b=sel_;if(!b||Date.now()>end||b.disabled)return;sel_=null;e.target.disabled=true;b.classList.remove("sel");
   const ok=b.dataset.e===cur[0];document.querySelectorAll(".opt").forEach(x=>x.disabled=true);
   if(ok){score++;b.classList.add("ok")}else{wrong.push(cur);b.classList.add("no");document.querySelectorAll(".opt").forEach(x=>{if(x.dataset.e===cur[0])x.classList.add("ok")})}
   say(cur[0]);document.getElementById("qScore").textContent=score+"개";
