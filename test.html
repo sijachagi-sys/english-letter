@@ -42,7 +42,7 @@ input:disabled{background:var(--leaf)}
 .sets button{font:700 15px "Noto Sans KR",sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer}
 .sets button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
 </style></head><body>
-<header><nav class="topnav" aria-label="레터 이동"><a href="index.html?v=12061220">← 뒤로</a><a href="start.html">오늘의 레터</a></nav>
+<header><nav class="topnav" aria-label="레터 이동"><a href="index.html?v=12061230">← 뒤로</a><a href="start.html">오늘의 레터</a></nav>
 <h1>단어 시험 연습</h1><p>학원 시험처럼! 영어 뜻을 보고, 한글 뜻을 고르고, 영어 스펠링을 써요.</p>
 <div class="prog"><div class="bar"><i id="fill"></i></div><span id="cnt"></span></div></header>
 <main>
@@ -96,12 +96,10 @@ function done(){
   try{const k="test:"+set.id,b=JSON.parse(localStorage.getItem(k)||"null");if(!b||sp>b.sp)localStorage.setItem(k,JSON.stringify({sp,ko,n:res.length,at:Date.now()}))}catch(e){}
   $("app").innerHTML=`<div class="card res"><p class="step">결과</p><p class="big">${sp} / ${res.length}</p><p>스펠링 한 번에 정답 · 한글 뜻 한 번에 정답 ${ko} / ${res.length}</p>
   ${miss.length?`<ul class="miss">${miss.map(r=>`<li><b>${es(r.w[0])}</b> · ${es(r.w[1])}<br><span class="hint">${es(r.w[2])}</span></li>`).join("")}</ul>`:"<p>모두 한 번에 맞혔어요! 시험 준비 끝!</p>"}
-  <div class="row" style="justify-content:center">${miss.length?'<button type="button" class="btn" id="again">틀린 것만 다시</button>':""}<button type="button" class="btn alt" id="all">처음부터 다시</button><button type="button" class="btn alt" id="send">엄마·아빠에게 보내기</button></div><p class="fb" id="fb" aria-live="polite"></p></div>`;
+  <div class="row" style="justify-content:center">${miss.length?'<button type="button" class="btn" id="again">틀린 것만 다시</button>':""}<button type="button" class="btn alt" id="all">처음부터 다시</button></div><p class="fb" id="fb" aria-live="polite"></p></div>`;
   if(miss.length)$("again").addEventListener("click",()=>start(miss.map(r=>r.w)));
   $("all").addEventListener("click",()=>start(set.words));
-  $("send").addEventListener("click",async()=>{const t=`[단어 시험 연습] ${set.name}\n스펠링 ${sp}/${res.length} · 한글 뜻 ${ko}/${res.length}`+(miss.length?`\n다시 볼 단어: ${miss.map(r=>r.w[0]).join(", ")}`:"\n모두 한 번에 정답!");
-    if(navigator.share){try{await navigator.share({text:t});fb("ok","보냈어요!");return}catch(e){if(e&&e.name==="AbortError")return}}
-    try{await navigator.clipboard.writeText(t);fb("ok","복사했어요. 카톡에 붙여 넣어 보내 주세요.")}catch(e){fb("ok",t)}});
+
 }
 if(set)start(set.words);else $("app").innerHTML='<p class="hint">아직 시험 단어가 없어요.</p>';
 }

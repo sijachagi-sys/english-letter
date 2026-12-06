@@ -131,7 +131,7 @@ summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <nav class="topnav" aria-label="레터 이동"><a href="index.html?v=12061220">← 뒤로</a><a href="../start.html">오늘의 레터</a></nav>
+  <nav class="topnav" aria-label="레터 이동"><a href="index.html?v=12061230">← 뒤로</a><a href="../start.html">오늘의 레터</a></nav>
   <nav class="days" id="days" aria-label="요일"></nav>
   <p class="kick" id="kick"></p>
   <h1 id="title"></h1>
@@ -180,7 +180,6 @@ summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
   <button type="button" class="big" id="doneBtn" aria-pressed="false" disabled>오늘 레터 다 했어요!</button>
   <p class="left" id="left"></p>
   <p class="yay" id="yay" aria-live="polite"></p>
-  <button type="button" class="alt" id="copyBtn" hidden>엄마·아빠에게 보내기</button>
   <div class="stamps" id="stamps"></div>
   <p class="streak" id="streak"></p>
 </div></section>
@@ -320,7 +319,7 @@ function show(){
   $("qs").innerHTML=d.q.map((q,i)=>`<div class="item" data-q="${i}"><span class="tag ${i===2?"t3":""}">${esc(q[0])}</span><p>${esc(q[1])}</p><div class="chs">${CH[n][i][0].map((c,j)=>`<button type="button" class="ch" data-j="${j}">${esc(c)}</button>`).join("")}</div><p class="fb" aria-live="polite"></p><p class="ans" hidden>${esc(q[2])}</p></div>`).join("");
   $("mission").textContent=d.m;$("tip").textContent=d.tip;
   document.title=`수학 레터 ${dt[1]|0}/${dt[2]|0}`;
-  seen=new Set();{const x=ST[DATES[n]],v=x&&x.ans||"";$("mAns").value=v;$("mAns").dataset.k=DATES[n]+"|"+v}$("mMsg").textContent="";draw();renderAll();$("yay").textContent="";$("copyBtn").textContent="엄마·아빠에게 보내기";
+  seen=new Set();{const x=ST[DATES[n]],v=x&&x.ans||"";$("mAns").value=v;$("mAns").dataset.k=DATES[n]+"|"+v}$("mMsg").textContent="";draw();renderAll();$("yay").textContent="";
 }
 const CH=[
  [[["서로 평행","서로 수직","서로 같아요"],1],[["3시만","3시와 9시","6시와 12시"],1],[["1개","2개","셀 수 없이 많아요"],0]],
@@ -350,7 +349,7 @@ const stars=x=>x?(x.star?1:0)+firstOk(x):0;
 function renderLog(){
   $("logB").innerHTML=DATES.map((k,i)=>{const x=ST[k];return `<tr><td>${+k.slice(5,7)}/${+k.slice(8)} ${WD[i]}</td><td>${x&&x.done?"✓ "+fmt(x.doneAt):"–"}</td><td>${x&&x.star?"✓":"–"}</td><td class="n">${x&&x.q.some(Boolean)?firstOk(x)+" / "+x.q.filter(Boolean).length:"–"}</td><td>${x&&x.mission?"✓":"–"}</td></tr>`}).join("");
   $("answers").innerHTML=DATES.map((k,i)=>{const x=ST[k];return x&&x.ans?`<p><b>${+k.slice(5,7)}/${+k.slice(8)} ${WD[i]} · ${esc(D[i].t)}</b><br>${esc(x.ans)}</p>`:""}).join("")||'<p class="src">아직 남긴 답이 없어요.</p>';
-  $("src").textContent="기록은 이 태블릿에만 저장돼요. 아이가 끝내고 보내는 카톡 메시지로도 확인할 수 있어요."}
+  $("src").textContent="기록은 이 태블릿에만 저장돼요. 수학 홈의 ‘이번 주 기록 보기’에서 한 주를 모아 볼 수 있어요."}
 function renderAll(){const k=DATES[n],st=S(k);
   $("chal").classList.toggle("won",!!st.star);$("chal").textContent=(st.star?"★ 도전 성공! ":"☆ 그림 도전: ")+CHL[n];
   document.querySelectorAll("#qs .item").forEach(el=>{const i=+el.dataset.q,r=st.q[i],c=CH[n][i][1];if(!r)return;
@@ -362,7 +361,7 @@ function renderAll(){const k=DATES[n],st=S(k);
   const b=$("doneBtn");b.disabled=!ready&&!st.done;b.setAttribute("aria-pressed",!!st.done);b.textContent=st.done?"✓ 다 했어요":"오늘 레터 다 했어요!";
   const left=[];if(!st.star)left.push("그림 도전");if(qd<3)left.push(`문제 ${3-qd}개`);if(!st.mission)left.push("미션");
   $("left").textContent=st.done?`${fmt(st.doneAt)}에 끝냈어요. 오늘 별 ${stars(st)}개!`:left.length?"남은 것: "+left.join(", "):"모두 끝! 버튼을 눌러요.";
-  $("copyBtn").hidden=!st.done;
+
   $("stamps").innerHTML=DATES.map((d,i)=>{const x=ST[d],on=x&&x.done;return `<div class="st${on?" on":""}${i===n?" now":""}">${on?stars(x)+"★":WD[i]}</div>`}).join("");
   let c=0;for(let i=n;i>=0&&ST[DATES[i]]&&ST[DATES[i]].done;i--)c++;
   const tot=DATES.reduce((a,d)=>a+stars(ST[d]),0),all=DATES.every(d=>ST[d]&&ST[d].done);
@@ -378,9 +377,7 @@ $("mBtn").addEventListener("click",()=>{const k=DATES[n],st=S(k),v=$("mAns").val
   st.ans=v;st.mission=1;$("mAns").dataset.k=k+"|"+v;$("mMsg").textContent="저장했어요!";save(k);renderAll()});
 $("mAns").addEventListener("input",()=>{$("mMsg").textContent=""});
 $("doneBtn").addEventListener("click",()=>{const k=DATES[n],st=S(k);if(st.done){st.done=0;st.doneAt=0;$("yay").textContent=""}else{st.done=1;st.doneAt=Date.now();$("yay").textContent=CHEER[n]}save(k);renderAll()});
-$("copyBtn").addEventListener("click",async()=>{const st=S(DATES[n]),t=`[수학 레터] ${+DATES[n].slice(5,7)}/${+DATES[n].slice(8)} ${D[n].t} 완료 ✓\n별 ${stars(st)}개 · 한 번에 맞힌 문제 ${firstOk(st)}/3`+(st.ans?`\n미션 답: ${st.ans}`:"");
-  if(navigator.share){try{await navigator.share({text:t});$("copyBtn").textContent="보냈어요!";return}catch(e){if(e&&e.name==="AbortError")return}}
-  try{await navigator.clipboard.writeText(t);$("copyBtn").textContent="복사했어요! 카톡에 붙여 넣어요"}catch(e){$("copyBtn").textContent=t}});
+
 
 $("sl").addEventListener("input",()=>draw(true));
 addEventListener("hashchange",()=>{show();try{scrollTo(0,0)}catch(e){}});
