@@ -44,6 +44,7 @@ h1{font:400 clamp(32px,6vw,46px)/1.1 Jua,sans-serif;margin:12px 0 6px}
 .sounds li{border-left:4px solid var(--coral);padding:4px 0 4px 12px;margin:0 0 8px}
 .sounds .w{font-weight:700}
 .sounds .h{color:var(--coral);font-weight:700}
+.plays{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.pb{font:700 14px "Noto Sans KR",sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.pb.kid{border-color:var(--coral);color:var(--coral)}
 .next{margin:0 0 12px}
 details{margin-top:8px}
 summary{cursor:pointer;color:var(--soft);font-weight:700}
@@ -67,8 +68,8 @@ audio{width:100%;margin:6px 0 10px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KIND={reading:"읽기 녹음",mission:"말하기 미션"};
-function audioFor(key,el){try{const r=indexedDB.open("letter-rec",1);r.onupgradeneeded=()=>r.result.createObjectStore("r");
-  r.onsuccess=()=>{try{const q=r.result.transaction("r").objectStore("r").get(key);q.onsuccess=()=>{const v=q.result;if(v&&v.blob){el.src=URL.createObjectURL(v.blob);el.hidden=false}}}catch(e){}}}catch(e){}}
+function audioFor(key,el,ready){try{const r=indexedDB.open("letter-rec",1);r.onupgradeneeded=()=>r.result.createObjectStore("r");
+  r.onsuccess=()=>{try{const q=r.result.transaction("r").objectStore("r").get(key);q.onsuccess=()=>{const v=q.result;if(v&&v.blob){el.src=URL.createObjectURL(v.blob);el.hidden=false;ready&&ready()}}}catch(e){}}}catch(e){}}
 function marked(expected,swaps){let t=esc(expected);(swaps||[]).forEach(s=>{const w=esc(s.expected);if(!w)return;
   t=t.replace(new RegExp("\\b("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")\\b","i"),"<mark>$1</mark>")});return t}
 const DAY=t=>{const d=new Date(t);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
@@ -78,7 +79,10 @@ const pctOf=x=>x.compare&&x.compare.expected_words?Math.round((x.compare.coverag
 function avg(xs){const v=xs.map(pctOf).filter(n=>n!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null}
 function card(x,open){const c=x.compare||{},pct=pctOf(x);
   const d=new Date(x.at),when=`${d.getMonth()+1}월 ${d.getDate()}일 ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`;
-  const sounds=(x.sounds||[]).map(s=>`<li><span class="w">${esc(s.word)}</span>${s.heard?` → <span class="h">${esc(s.heard)}</span>로 들렸어요`:""}<br>${esc(s.tip)}</li>`).join("");
+  const hd=c.heard_differently||[];
+  const sounds=(x.sounds||[]).map(s=>{const m=hd.find(h=>(h.expected||"").toLowerCase()===String(s.word||"").toLowerCase()),t=m&&m.t;
+    return `<li><span class="w">${esc(s.word)}</span>${s.heard?` → <span class="h">${esc(s.heard)}</span>로 들렸어요`:""}<br>${esc(s.tip)}
+    <span class="plays"><button type="button" class="pb say" data-w="${esc(s.word)}">🔊 바른 발음</button>${t?`<button type="button" class="pb kid" data-s="${t[0]}" data-e="${t[1]}" hidden>▶ 녹음에서 듣기</button>`:""}</span></li>`}).join("");
   const missed=(c.missed||[]).length?`<p>빠뜨린 부분: ${c.missed.map(esc).join(" / ")}</p>`:"";
   return `<details class="card"${open?" open":""} data-key="${esc(x.key)}"><summary class="ch"><span class="ct">${esc(x.title||x.key)}</span>
   <span class="meta">${KIND[x.kind]||esc(x.kind)} · ${when} · ${Math.round(x.seconds||0)}초${pct!=null?` · <b>${pct}%</b>`:""}</span></summary>
@@ -112,7 +116,11 @@ function render(xs){
   if(ks.length)h+=`<h2 class="past">지난 기록</h2>`+ks.map((k,i)=>{const g=groups[k],e=new Date(k+6*864e5),a=avg(g);
     return `<details class="week"><summary>${MD(new Date(k))}~${MD(e)} · 녹음 ${g.length}개${a!=null?` · 평균 ${a}%`:""}</summary>${summaryBox(g,"이 주 요약")}${g.map(x=>card(x,false)).join("")}</details>`}).join("");
   $("list").innerHTML=h;
-  $("list").querySelectorAll("details.card").forEach(el=>{const a=el.querySelector("audio");audioFor(el.dataset.key,a)});
+  $("list").querySelectorAll("details.card").forEach(el=>{const a=el.querySelector("audio");audioFor(el.dataset.key,a,()=>el.querySelectorAll(".pb.kid").forEach(b=>b.hidden=false))});
+  $("list").onclick=e=>{const b=e.target.closest(".pb");if(!b)return;
+    if(b.classList.contains("say")){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.w);u.lang="en-US";u.rate=.75;speechSynthesis.speak(u)}catch(x){}return}
+    const a=b.closest("details.card").querySelector("audio");if(!a||!a.src)return;const st=+b.dataset.s,en=+b.dataset.e;
+    clearTimeout(a._stop);a.pause();a.currentTime=st;a.play().then(()=>{a._stop=setTimeout(()=>a.pause(),Math.max(300,(en-st)*1000))}).catch(()=>{})};
 }
 function load(u){
   if(!u){$("list").innerHTML='<p class="msg">오른쪽 위 <b>☁️ 로그인</b>을 눌러 레터와 같은 구글 계정으로 로그인해 주세요.</p>';return}
