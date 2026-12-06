@@ -5,7 +5,7 @@
 (function(){
 "use strict";
 // Firebase 콘솔 → 프로젝트 설정 → 내 앱(웹)의 firebaseConfig. null이면 이 파일은 아무것도 하지 않아요.
-var CFG=null;
+var CFG={apiKey:"AIzaSyBKe_CdRRBGUrjifAkLykfasx0NBHtrwsg",authDomain:"studyletter-naeun.firebaseapp.com",projectId:"studyletter-naeun",storageBucket:"studyletter-naeun.firebasestorage.app",messagingSenderId:"139023780949",appId:"1:139023780949:web:c95e644e23385c643b98dc"};
 var SDK="https://www.gstatic.com/firebasejs/13.4.0/";
 var TEST=window.__cloudTest;if(TEST){CFG=TEST.cfg;SDK=TEST.sdk}
 var LS;try{LS=window.localStorage;LS.getItem("x")}catch(e){return}
