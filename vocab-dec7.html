@@ -118,6 +118,10 @@ body{padding-bottom:24px}
 .card .row button[aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}
 .card .row button.ng[aria-pressed=true]{background:#c8372d;border-color:#c8372d}
 .card.hide{display:none}
+.card .face .mean{display:block;font:600 15px/1.45 Nunito,"Noto Sans KR",sans-serif}
+.card .face .ko2{display:block;font:700 17px "Noto Sans KR",sans-serif;opacity:.9}
+.card .face .en2{display:block;font:800 22px Nunito,sans-serif;margin-top:2px}
+.card .face{min-height:84px}
 .how2{margin:0 0 14px;padding-left:1.3em}
 .how2 li{margin:2px 0}
 .score{font-weight:700;margin:12px 0 0}
@@ -197,7 +201,7 @@ body{padding-bottom:24px}
 
 <section class="band part" id="quizsec"><div class="wrap">
   <h2>시험 대비 단어 카드 20</h2>
-  <ol class="how2"><li>카드에 적힌 <b>우리말</b>을 보고, 영어 단어를 소리 내어 말해요.</li><li><b>카드를 누르면</b> 영어 단어가 나오고 발음도 들려요. 다시 누르면 우리말로 돌아가요.</li><li>맞혔으면 <b>알아요</b>, 틀렸거나 헷갈리면 <b>다시</b>를 눌러요.</li><li>다 하면 <b>"다시"만 다시 보기</b>로 틀린 카드만 한 번 더 연습해요.</li></ol>
+  <ol class="how2"><li>카드에 적힌 <b>영어 뜻풀이(meaning)</b>를 읽고, 우리말 뜻과 영어 단어를 말해 봐요. 스펠링도 떠올려 봐요.</li><li><b>카드를 누르면</b> 우리말 뜻과 영어 단어가 나오고 발음도 들려요. 다시 누르면 뜻풀이로 돌아가요.</li><li>맞혔으면 <b>알아요</b>, 틀렸거나 헷갈리면 <b>다시</b>를 눌러요.</li><li>다 하면 <b>"다시"만 다시 보기</b>로 틀린 카드만 한 번 더 연습해요.</li></ol>
   <div class="cards" id="cards"></div>
   <p class="score" id="score" aria-live="polite"></p>
   <div class="btns"><button class="btn alt" id="again" type="button">"다시"만 다시 보기</button><button class="btn alt" id="allc" type="button">처음부터</button></div>
@@ -292,14 +296,15 @@ document.querySelectorAll(".recbox").forEach(setup);
 const ALL=window.LETTER_DATA.flatMap(d=>d.w);
 const K="acad-cards-1";let st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 const sv=()=>{try{localStorage.setItem(K,JSON.stringify(st));localStorage.setItem("cards:"+K,JSON.stringify({known:ALL.filter((w,i)=>st[i]===1).map(w=>w[0]),again:ALL.filter((w,i)=>st[i]===0).map(w=>w[0]),total:ALL.length,at:Date.now()}))}catch(e){}};
+const FRONT=w=>`<span class="mean">${es(w[2])}</span>`,BACK=w=>`<span class="ko2">${es(w[1])}</span><span class="en2">${es(w[0])}</span>`;
 const box=document.getElementById("cards"),sc=document.getElementById("score");
 const es=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-box.innerHTML=ALL.map((w,i)=>`<div class="card" data-i="${i}"><button type="button" class="face" data-ko="${es(w[1])}" data-en="${es(w[0])}">${es(w[1])}</button><div class="row"><button type="button" class="ok" aria-pressed="false">알아요</button><button type="button" class="ng" aria-pressed="false">다시</button></div></div>`).join("");
+box.innerHTML=ALL.map((w,i)=>`<div class="card" data-i="${i}"><button type="button" class="face" data-en="${es(w[0])}">${FRONT(w)}</button><div class="row"><button type="button" class="ok" aria-pressed="false">알아요</button><button type="button" class="ng" aria-pressed="false">다시</button></div></div>`).join("");
 const draw=()=>{box.querySelectorAll(".card").forEach(c=>{const v=st[c.dataset.i];c.querySelector(".ok").setAttribute("aria-pressed",String(v===1));c.querySelector(".ng").setAttribute("aria-pressed",String(v===0))});const k=Object.values(st).filter(v=>v===1).length,n=Object.values(st).filter(v=>v===0).length;sc.textContent=`알아요 ${k}개 · 다시 ${n}개 · 남은 카드 ${ALL.length-k-n}개`};
-box.addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;const f=e.target.closest(".face");if(f){const o=f.classList.toggle("open");f.textContent=o?f.dataset.en:f.dataset.ko;if(o){try{const u=new SpeechSynthesisUtterance(f.dataset.en);u.lang="en-US";u.rate=.85;window.SP&&SP.halt();speechSynthesis.cancel();speechSynthesis.speak(u)}catch(x){}}return}
+box.addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;const f=e.target.closest(".face");if(f){const o=f.classList.toggle("open"),w=ALL[c.dataset.i];f.innerHTML=o?BACK(w):FRONT(w);if(o){try{const u=new SpeechSynthesisUtterance(f.dataset.en);u.lang="en-US";u.rate=.85;window.SP&&SP.halt();speechSynthesis.cancel();speechSynthesis.speak(u)}catch(x){}}return}
  if(e.target.closest(".ok"))st[c.dataset.i]=1;else if(e.target.closest(".ng"))st[c.dataset.i]=0;else return;sv();draw()});
 document.getElementById("again").addEventListener("click",()=>{box.querySelectorAll(".card").forEach(c=>c.classList.toggle("hide",st[c.dataset.i]!==0))});
-document.getElementById("allc").addEventListener("click",()=>{st={};sv();box.querySelectorAll(".card").forEach(c=>{c.classList.remove("hide");const f=c.querySelector(".face");f.classList.remove("open");f.textContent=f.dataset.ko});draw()});
+document.getElementById("allc").addEventListener("click",()=>{st={};sv();box.querySelectorAll(".card").forEach(c=>{c.classList.remove("hide");const f=c.querySelector(".face");f.classList.remove("open");f.innerHTML=FRONT(ALL[c.dataset.i])});draw()});
 draw();
 }
 </script>
