@@ -136,6 +136,7 @@ body{padding-bottom:24px}
 .topnav{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px}
 .topnav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;min-height:36px}
 .topnav a:hover,.topnav a:focus-visible{background:rgba(255,255,255,.28);outline:none}
+.step{margin:4px 0 8px}
 </style>
 </head>
 <body>
@@ -149,17 +150,18 @@ body{padding-bottom:24px}
 
 <main>
 <section class="band"><div class="wrap">
-  <h2>오늘의 이야기</h2>
-  <p class="lead">소리 내어 읽어 보세요. <span class="hl-demo">밑줄 단어</span>를 누르면 뜻이 나와요.</p>
-  <div class="rec"><p><b>읽기 녹음 미션:</b> 녹음 버튼을 누르고 이야기를 처음부터 끝까지 소리 내어 읽어요. 다시 들어 보고, <b>보내기</b>를 눌러 엄마·아빠 카톡으로 보내 주세요. 천천히, 또박또박 읽으면 돼요.</p><div class="recbox" data-kind="reading"></div></div>
-  <div class="passage" id="story"></div>
-  <p class="pop" id="pop" aria-live="polite"></p>
-  <div class="btns"><button class="btn alt" id="readAll" type="button">이야기 전체 듣기</button></div>
+  <h2>① 오늘의 단어</h2>
+  <div class="words" id="words"></div>
 </div></section>
 
 <section class="band part"><div class="wrap">
-  <h2>오늘의 단어</h2>
-  <div class="words" id="words"></div>
+  <h2>오늘의 이야기</h2>
+  <p class="lead">소리 내어 읽어 보세요. <span class="hl-demo">밑줄 단어</span>를 누르면 뜻이 나와요.</p>
+  <p class="step"><b>② 먼저 이야기 전체 듣기</b></p>
+  <div class="btns"><button class="btn alt" id="readAll" type="button">이야기 전체 듣기</button></div>
+  <div class="passage" id="story"></div>
+  <p class="pop" id="pop" aria-live="polite"></p>
+  <div class="rec"><p><b>③ 읽기 녹음:</b> 전체 듣기를 들은 다음, 녹음 버튼을 누르고 이야기를 처음부터 끝까지 소리 내어 읽어요. 다시 들어 보고, <b>보내기</b>를 눌러 엄마·아빠 카톡으로 보내 주세요. 천천히, 또박또박 읽으면 돼요.</p><div class="recbox" data-kind="reading"></div></div>
 </div></section>
 
 <section class="band part"><div class="wrap">
