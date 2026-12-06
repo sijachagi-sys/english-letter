@@ -25,10 +25,16 @@ main{max-width:720px;margin:0 auto;padding:20px max(5vw,16px) 48px}
 .ch:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 input{width:100%;font:800 24px/1.2 Nunito,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;color:var(--ink);background:#fff;letter-spacing:.02em}
 input:disabled{background:var(--leaf)}
+.wb{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;font:800 30px/1 Nunito,sans-serif;margin:4px 0 2px}
+.wb .lt{display:inline-block;min-width:.62em;text-align:center;padding:0 1px 6px;border-bottom:3px solid transparent}
+.wb .sp{display:inline-block;width:.5em}
+.wb .bl{width:1.25em;padding:4px 0;text-align:center;font:800 30px/1.1 Nunito,sans-serif;border:2px solid var(--sun);border-radius:10px;background:#fffbe9;letter-spacing:0}
+.wb .bl.bad{border-color:var(--red);background:#ffecec}
+.wb.fin .bl{border-color:var(--green);background:light-dark(#eaf7ee,#16301f)}
 .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .btn{font:700 17px "Noto Sans KR",sans-serif;min-height:52px;padding:0 22px;border-radius:999px;border:0;background:var(--forest);color:#fff;cursor:pointer}
 .btn.alt{background:transparent;color:var(--forest);border:2px solid var(--forest)}
-.btn[hidden]{display:none}
+.btn[hidden],.row[hidden],[hidden]{display:none!important}
 .fb{min-height:1.6em;font-weight:700;margin:10px 0 0}
 .fb.ok{color:var(--green)}.fb.no{color:var(--red)}
 .ans{font:800 22px Nunito,sans-serif}
@@ -43,31 +49,27 @@ input:disabled{background:var(--leaf)}
 .sets button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
 </style></head><body>
 <header><nav class="topnav" aria-label="레터 이동"><a href="index.html?v=12061240">← 뒤로</a><a href="start.html">오늘의 레터</a></nav>
-<h1>단어 시험 연습</h1><p>학원 시험처럼! 영어 뜻을 보고 한글 뜻을 고르고, 틀리기 쉬운 단어 4개는 스펠링도 써요.</p>
+<h1>단어 시험 연습</h1><p>학원 시험처럼! 영어 뜻을 보고 한글 뜻을 고르고, 헷갈리는 글자 빈칸을 채워요.</p>
 <div class="prog"><div class="bar"><i id="fill"></i></div><span id="cnt"></span></div></header>
 <main>
 <div class="sets" id="sets"></div>
 <div id="app"></div>
 <p class="hint">대문자·소문자는 상관없어요. 띄어쓰기는 맞춰 써요 (예: cut down).</p>
 </main>
-<script src="testwords.js"></script>
+<script src="testwords.js?v=12061310"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const es=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/\s+/g," ").trim();
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const SETS=window.TESTSETS||[];let set=SETS[0],Q=[],i=0,res=[],cur=null,SPW=new Set();
-// spelling only for 4 words: ones missed before first, then words with tricky spelling
-const NSP=4,HARD=["wilderness","passionate","believe","weigh","ambulance","impossible","dangerous","accident","chainsaw","gravity","reason","double"];
-const LSG=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},LSS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-function pickSpell(words){const have=new Set(words.map(w=>w[0])),missed=(LSG("spmiss:"+set.id)||[]).filter(x=>have.has(x));
-  const hard=shuf(words.map(w=>w[0]).filter(x=>HARD.includes(x)&&!missed.includes(x))),rest=shuf(words.map(w=>w[0]).filter(x=>!HARD.includes(x)&&!missed.includes(x)));
-  return new Set(shuf(missed).concat(hard,rest).slice(0,NSP))}
+const SETS=window.TESTSETS||[];let set=SETS[0],Q=[],i=0,res=[],cur=null;
+// spelling: fill in the tricky letters of every word (pattern from the set, else vowels)
+const pat=w=>{const b=(set.blanks||{})[w];if(b&&b.length===w.length)return b;let n=0;return w.replace(/[aeiou]/gi,(c,k)=>k>0&&n<3?(n++,"_"):c)};
 function pickSet(k){set=SETS[k];$("sets").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===k));start(set.words)}
 $("sets").innerHTML=SETS.length>1?SETS.map((s,k)=>`<button type="button" aria-pressed="${k===0}">${es(s.name)}</button>`).join(""):"";
 $("sets").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pickSet([...$("sets").children].indexOf(b))});
-function start(words,sp){Q=shuf(words);i=0;res=[];SPW=sp||pickSpell(words);ask()}
+function start(words){Q=shuf(words);i=0;res=[];ask()}
 function prog(){$("cnt").textContent=`${Math.min(i+1,Q.length)} / ${Q.length}`;$("fill").style.width=(Q.length?i/Q.length*100:0)+"%"}
 function ask(){
   if(i>=Q.length)return done();
@@ -77,34 +79,37 @@ function ask(){
   $("app").innerHTML=`<div class="card"><p class="lab">영어 뜻 (Meaning)</p><p class="mean">${es(w[2])}</p>
   <p class="step">① 한글 뜻을 골라요</p><div class="chs" id="chs">${opts.map(o=>`<button type="button" class="ch" data-o="${es(o)}">${es(o)}</button>`).join("")}</div>
   <div class="row" id="koRow"><button type="button" class="btn" id="koOk" disabled>이 뜻으로 확인</button></div>
-  <div id="sp" hidden><p class="step" id="spLab">② 틀리기 쉬운 단어! 영어 스펠링을 써요</p><input id="inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="영어 스펠링" enterkeyhint="done">
+  <div id="sp" hidden><p class="step">② 빈칸에 알맞은 글자를 채워요</p><div class="wb" id="wb">${[...pat(w[0])].map((c,k)=>c==="_"?`<input class="bl" data-k="${k}" maxlength="2" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${k+1}번째 글자">`:c===" "?'<span class="sp"></span>':`<span class="lt">${es(c)}</span>`).join("")}</div>
   <div class="row"><button type="button" class="btn" id="chk">확인</button><button type="button" class="btn alt" id="nxt" hidden>다음 문제</button></div></div>
   <p class="fb" id="fb" aria-live="polite"></p></div>`;
   let picked=null;
   $("chs").addEventListener("click",e=>{const b=e.target.closest(".ch");if(!b||b.disabled||cur.ko!==null)return;
     $("chs").querySelectorAll(".ch").forEach(x=>x.classList.toggle("sel",x===b));picked=b;$("koOk").disabled=false;fb("","골랐으면 '이 뜻으로 확인'을 눌러요. 바꾸고 싶으면 다른 뜻을 눌러요.")});
   $("koOk").addEventListener("click",()=>{const b=picked;if(!b||cur.ko!==null)return;cur.koTry++;b.classList.remove("sel");picked=null;$("koOk").disabled=true;
-    if(b.dataset.o===w[1]){cur.ko=cur.koTry===1;b.classList.add("right");$("chs").querySelectorAll(".ch").forEach(x=>x.disabled=true);$("koRow").hidden=true;if(SPW.has(w[0])){fb("ok",cur.ko?"정답! 이 단어는 스펠링도 써 봐요.":"맞았어요! 이 단어는 스펠링도 써 봐요.");$("sp").hidden=false;$("inp").focus()}else{fb("ok",cur.ko?"정답! ✓":"맞았어요! ✓");end()}}
+    if(b.dataset.o===w[1]){cur.ko=cur.koTry===1;b.classList.add("right");$("chs").querySelectorAll(".ch").forEach(x=>x.disabled=true);$("koRow").hidden=true;fb("ok",cur.ko?"정답! 이제 빈칸을 채워 봐요.":"맞았어요! 이제 빈칸을 채워 봐요.");$("sp").hidden=false;bls()[0].focus()}
     else{b.classList.add("wrong");b.disabled=true;fb("no","다시 골라 봐요.")}});
-  const chk=()=>{if(cur.sp!==null)return;const v=norm($("inp").value);if(!v){fb("no","스펠링을 써 주세요.");return}cur.spTry++;
+  const chk=()=>{if(cur.sp!==null)return;if(bls().some(x=>!x.value.trim())){fb("no","빈칸을 모두 채워 주세요.");(bls().find(x=>!x.value.trim())).focus();return}cur.spTry++;const v=norm(word());
     if(v===norm(w[0])){cur.sp=cur.spTry===1;fb("ok",cur.sp?"완벽해요! ✓":"맞았어요! ✓");end()}
-    else if(cur.spTry<2){fb("no","아쉬워요! 한 번 더 써 봐요.");$("inp").select()}
+    else if(cur.spTry<2){fb("no","아쉬워요! 빨간 칸을 다시 채워 봐요.");bls().forEach(x=>x.classList.toggle("bad",x.value.toLowerCase()!==w[0][+x.dataset.k].toLowerCase()));(bls().find(x=>x.classList.contains("bad"))||bls()[0]).select()}
     else{cur.sp=false;$("app").querySelector(".fb").innerHTML=`정답은 <span class="ans">${es(w[0])}</span> 예요. 공책에 세 번 써 봐요.`;$("fb").className="fb no";end()}};
-  $("chk").addEventListener("click",chk);$("inp").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();chk()}});
+  $("chk").addEventListener("click",chk);
+  const B=bls();B.forEach((x,j)=>{x.addEventListener("input",()=>{x.classList.remove("bad");const v=x.value.replace(/[^a-z]/gi,"");x.value=v.slice(-1).toLowerCase();if(x.value&&B[j+1])B[j+1].focus()});
+    x.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();chk()}else if(e.key==="Backspace"&&!x.value&&B[j-1]){e.preventDefault();B[j-1].focus();B[j-1].value=""}});x.addEventListener("focus",()=>x.select())});
   $("nxt").addEventListener("click",next);
 }
+function bls(){return [...document.querySelectorAll("#wb .bl")]}
+function word(){const p=pat(cur.w[0]);let j=0;const B=bls();return [...p].map(c=>c==="_"?(B[j++].value||""):c).join("")}
 function fb(c,t){const f=$("fb");f.className="fb "+c;f.textContent=t}
-function end(){$("inp").disabled=true;$("chk").hidden=true;if(!SPW.has(cur.w[0])){$("sp").hidden=false;$("inp").hidden=true;$("spLab").hidden=true}$("nxt").hidden=false;$("nxt").textContent=i+1<Q.length?"다음 문제":"결과 보기";$("nxt").focus();res.push({w:cur.w,ko:cur.ko,sp:cur.sp})}
+function end(){bls().forEach(x=>x.disabled=true);$("wb").classList.add("fin");$("chk").hidden=true;$("nxt").hidden=false;$("nxt").textContent=i+1<Q.length?"다음 문제":"결과 보기";$("nxt").focus();res.push({w:cur.w,ko:cur.ko,sp:cur.sp})}
 function next(){i++;ask()}
 function done(){
   $("fill").style.width="100%";$("cnt").textContent=`${Q.length} / ${Q.length}`;
-  const ko=res.filter(r=>r.ko).length,spr=res.filter(r=>r.sp!==null),sp=spr.filter(r=>r.sp).length,miss=res.filter(r=>!r.ko||r.sp===false);
-  {let m=LSG("spmiss:"+set.id)||[];spr.forEach(r=>{m=m.filter(x=>x!==r.w[0]);if(!r.sp)m.push(r.w[0])});LSS("spmiss:"+set.id,m)}
-  {const k="test:"+set.id,b=LSG(k);if(!b||ko+sp>(b.ko||0)+(b.sp||0))LSS(k,{sp,spn:spr.length,ko,n:res.length,at:Date.now()})}
-  $("app").innerHTML=`<div class="card res"><p class="step">결과</p><p class="big">한글 뜻 ${ko} / ${res.length}</p><p>스펠링 한 번에 정답 ${sp} / ${spr.length}${spr.length?` (${spr.map(r=>es(r.w[0])).join(", ")})`:""}</p>
+  const ko=res.filter(r=>r.ko).length,sp=res.filter(r=>r.sp).length,miss=res.filter(r=>!r.ko||!r.sp);
+  try{const k="test:"+set.id,b=JSON.parse(localStorage.getItem(k)||"null");if(!b||ko+sp>(b.ko||0)+(b.sp||0))localStorage.setItem(k,JSON.stringify({sp,spn:res.length,ko,n:res.length,at:Date.now()}))}catch(e){}
+  $("app").innerHTML=`<div class="card res"><p class="step">결과</p><p class="big">${sp} / ${res.length}</p><p>빈칸 한 번에 정답 ${sp} / ${res.length} · 한글 뜻 한 번에 정답 ${ko} / ${res.length}</p>
   ${miss.length?`<ul class="miss">${miss.map(r=>`<li><b>${es(r.w[0])}</b> · ${es(r.w[1])}<br><span class="hint">${es(r.w[2])}</span></li>`).join("")}</ul>`:"<p>모두 한 번에 맞혔어요! 시험 준비 끝!</p>"}
   <div class="row" style="justify-content:center">${miss.length?'<button type="button" class="btn" id="again">틀린 것만 다시</button>':""}<button type="button" class="btn alt" id="all">처음부터 다시</button></div><p class="fb" id="fb" aria-live="polite"></p></div>`;
-  if(miss.length)$("again").addEventListener("click",()=>start(miss.map(r=>r.w),new Set(miss.filter(r=>r.sp===false).map(r=>r.w[0]))));
+  if(miss.length)$("again").addEventListener("click",()=>start(miss.map(r=>r.w)));
   $("all").addEventListener("click",()=>start(set.words));
 
 }
