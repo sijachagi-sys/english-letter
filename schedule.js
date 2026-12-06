@@ -1,4 +1,4 @@
-window.ASSET_V="12061320";
+window.ASSET_V="12061330";
 // Letter schedule: one entry per day. Dates are local (Korea) dates.
 window.LETTERS=[
  {date:"2026-12-05",href:"week1.html#day1",title:"Every Animal Has a Home",topic:"동물과 서식지"},
