@@ -69,10 +69,15 @@ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v
 const S=window.WORDSETS||[],sel=document.getElementById("set");
 sel.innerHTML=S.map((s,i)=>`<option value="${i}">${es(s.name)} (${s.words.length}개)</option>`).join("");
 const W=()=>S[+sel.value||0].words;
+// deck: every word of the set comes out once before any word repeats (kept per set, also across visits)
+const draw=(g,n)=>{const ws=W(),k="deck:"+g+":"+(+sel.value||0)+":"+ws.length;let d;try{d=JSON.parse(get(k))}catch(e){}
+  if(!Array.isArray(d)||d.some(i=>!(i>=0&&i<ws.length)))d=[];const out=[];
+  while(out.length<n){if(!d.length){const f=shuf(ws.map((_,i)=>i));d=f.filter(i=>!out.includes(i)).concat(f.filter(i=>out.includes(i)));if(out.length>=ws.length)break}out.push(d.shift())}
+  put(k,JSON.stringify(d));return out.map(i=>ws[i])};
 // ---- match game: 6 pairs per round ----
 const M=document.getElementById("match");let pick=null,left=0,miss=0,t0=0;
 function newMatch(){
-  const pairs=shuf(W()).slice(0,6);left=pairs.length;miss=0;pick=null;t0=Date.now();
+  const pairs=draw("match",6);left=pairs.length;miss=0;pick=null;t0=Date.now();
   const tiles=shuf(pairs.flatMap((p,i)=>[{t:p[0],k:i,en:1},{t:p[1],k:i,en:0}]));
   M.innerHTML=`<div class="top"><span>영어 단어와 우리말 뜻을 짝 지어요</span><b id="mLeft">${left}쌍 남음</b></div><div class="grid">${tiles.map(x=>`<button type="button" class="tile${x.en?" en":""}" data-k="${x.k}" data-en="${x.en}" data-t="${es(x.t)}">${es(x.t)}</button>`).join("")}</div>`;
 }
@@ -95,7 +100,7 @@ function quizStart(){
   Q.innerHTML=`<div class="res"><p>우리말 뜻을 보고 맞는 영어 단어를 골라요.<br>30초 안에 몇 개 맞힐 수 있을까?</p><p class="best">최고 기록 ${+get(k)||0}개</p><button type="button" class="go" id="qGo">시작!</button></div>`;
 }
 function nextQ(){
-  const ws=W();cur=ws[Math.floor(Math.random()*ws.length)];
+  const ws=W();cur=draw("quiz",1)[0];
   const opts=shuf([cur,...shuf(ws.filter(w=>w!==cur)).slice(0,3)]);
   document.getElementById("qWord").textContent=cur[1];
   document.getElementById("qOpts").innerHTML=opts.map(o=>`<button type="button" class="opt" data-e="${es(o[0])}">${es(o[0])}</button>`).join("");
