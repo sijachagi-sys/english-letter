@@ -79,6 +79,12 @@ function pumpRec(){if(!base||recBusy||!recQ.length)return;recBusy=1;setState("sa
 function downRec(m){var doc=base.rec.doc(id(m.k)),ps=[];for(var i=0;i<m.n;i++)ps.push(doc.collection("c").doc(String(i)).get());
   return Promise.all(ps).then(function(ds){var parts=[];for(var i=0;i<ds.length;i++){var x=ds[i].data();if(!x||!x.d||x.at!==m.at)return;parts.push(x.d.toUint8Array())}
     return recSet(m.k,{blob:new Blob(parts,{type:m.type}),sec:m.sec,at:m.at}).then(function(){changed=1})})}
+// 녹음한 지 90일이 지난 녹음은 이 기기에서도 지워요(Firebase 쪽은 매일 저녁 작업이 지워요). 분석 결과는 남아요.
+var KEEP=90*864e5;
+function purgeOld(){var cut=Date.now()-KEEP;recDb().then(function(db){var t=db.transaction(REC_ST,"readwrite"),st=t.objectStore(REC_ST),q=st.openCursor();
+  q.onsuccess=function(){var c=q.result;if(!c)return;var v=c.value;if(v&&v.at&&+v.at<cut){c.delete();recQ=recQ.filter(function(x){return x!==c.key})}c.continue()};
+  t.oncomplete=function(){saveQ()}}).catch(function(){})}
+setTimeout(purgeOld,3000);
 var recFirst=1;
 function onRec(snap){if(snap.metadata.fromCache)return;var metas=[];
   // n이 0인 문서는 오래돼서 지운 녹음 표시예요. 기기에 남은 같은 녹음을 다시 올리지 않게 기억만 해요.
