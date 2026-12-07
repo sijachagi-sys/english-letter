@@ -14,6 +14,7 @@ h1{font:400 clamp(32px,6vw,46px)/1.1 Jua,sans-serif;margin:0 0 6px}header p{marg
 main{max-width:720px;margin:0 auto;padding:20px max(5vw,16px) 40px}
 h2{font:400 24px Jua,sans-serif;margin:22px 0 8px}
 .today{display:block;background:var(--sun);color:#2a1e00;border-radius:18px;padding:18px 20px;text-decoration:none}
+.peek{display:block;margin:10px 0 0;padding:12px 16px;border-radius:14px;border:2px dashed var(--sun);color:inherit;text-decoration:none;font-weight:700}
 .today small{font-weight:700}.today b{display:block;font:400 clamp(22px,4vw,28px)/1.2 Jua,sans-serif;margin:4px 0}.today span{font-weight:700}
 .list{list-style:none;margin:0;padding:0}
 .list a{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:12px 4px;color:inherit;text-decoration:none;min-height:56px}
@@ -50,6 +51,8 @@ const L=MATH_LETTERS;
 const row=(l,cls)=>{const d=MLT.isDone(l.date);const st=d?`<span class="st done">완료 ${MLT.stars(l.date)}★</span>`:l.date<t?'<span class="st miss">아직 안 했어요</span>':l.date===t?'<span class="st now">오늘</span>':'<span class="st todo">예정</span>';return `<li><a class="${cls}" href="${es(MLT.url(l.href))}"><span class="d">${MLT.label(l.date)}</span><span class="t">${es(l.title)}<small>${es(l.topic)}</small></span>${st}</a></li>`};
 const today=L.find(l=>l.date===t);
 $("today").innerHTML=today?`<a class="today" href="${es(MLT.url(today.href))}"><small>${MLT.label(today.date)} · ${es(today.topic)}</small><b>${es(today.title)}</b><span>${MLT.isDone(today.date)?"완료했어요! 잘했어요":"지금 시작하기"}</span></a>`:(L.length&&t<L[0].date?`<a class="today" href="${es(MLT.url(L[0].href))}"><small>${MLT.label(L[0].date)}에 시작해요 · 미리 보기</small><b>${es(L[0].title)}</b><span>먼저 구경하기</span></a>`:'<p class="empty">오늘은 쉬는 날이에요. 지난 레터 중 안 한 게 있으면 해 봐요!</p>');
+// finished today early? offer tomorrow's letter as a preview
+{const nx=L.find(l=>l.date>t);if(today&&MLT.isDone(today.date)&&nx)$("today").insertAdjacentHTML("beforeend",`<a class="peek" href="${es(MLT.url(nx.href))}">오늘 레터 끝! 내일 레터 미리 보기 → ${es(nx.title)}</a>`)}
 const past=L.filter(l=>l.date<t).reverse(),next=L.filter(l=>l.date>t);
 $("past").innerHTML=past.map(l=>row(l,"")).join("")||'<li class="empty">아직 없어요.</li>';
 $("next").innerHTML=next.map(l=>row(l,"future")).join("")||'<li class="empty">곧 새 레터가 올라와요.</li>';

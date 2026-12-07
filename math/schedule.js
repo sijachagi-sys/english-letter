@@ -6,7 +6,14 @@ window.MATH_LETTERS=[
  {date:"2026-12-10",href:"week1.html#day4",title:"평행한 변이 한 쌍이라도, 사다리꼴",topic:"사각형 · 사다리꼴",st:["🍿","팝콘 통"]},
  {date:"2026-12-11",href:"week1.html#day5",title:"두 쌍이 평행한 평행사변형",topic:"사각형 · 평행사변형",st:["🧈","버터"]},
  {date:"2026-12-12",href:"week1.html#day6",title:"네 변이 모두 같은 마름모",topic:"사각형 · 마름모",st:["🪁","연"]},
- {date:"2026-12-13",href:"week1.html#day7",title:"사각형 탐정, 이번 주 정리",topic:"사각형 · 정리",st:["🕵️","탐정"]}
+ {date:"2026-12-13",href:"week1.html#day7",title:"사각형 탐정, 이번 주 정리",topic:"사각형 · 정리",st:["🕵️","탐정"]},
+ {date:"2026-12-14",href:"week2.html#day1",title:"네 각이 모두 직각, 직사각형",topic:"사각형 · 직사각형",st:["📓","공책"]},
+ {date:"2026-12-15",href:"week2.html#day2",title:"네 변도 네 각도 같은 정사각형",topic:"사각형 · 정사각형",st:["🟨","색종이"]},
+ {date:"2026-12-16",href:"week2.html#day3",title:"사각형 가족 관계도",topic:"사각형 · 사각형 사이의 관계",st:["👪","가족"]},
+ {date:"2026-12-17",href:"week2.html#day4",title:"사각형 각도 탐정",topic:"사각형 · 단원 복습",st:["🔍","돋보기"]},
+ {date:"2026-12-18",href:"week2.html#day5",title:"변화가 한눈에, 꺾은선그래프",topic:"꺾은선그래프 · 꺾은선그래프란",st:["📈","그래프"]},
+ {date:"2026-12-19",href:"week2.html#day6",title:"물결선으로 쏙, 작은 변화 크게 보기",topic:"꺾은선그래프 · 물결선",st:["🌊","물결"]},
+ {date:"2026-12-20",href:"week2.html#day7",title:"내가 그리는 꺾은선그래프",topic:"꺾은선그래프 · 그래프 그리기",st:["🪢","줄넘기"]}
 ];
 window.MLT={
  ymd(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`},

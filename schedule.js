@@ -1,4 +1,4 @@
-window.ASSET_V="12071950";
+window.ASSET_V="12072030";
 // Letter schedule: one entry per day. Dates are local (Korea) dates.
 // Weekly rule (from 12월 2주차): 학원 단어 목록이 오면 vocab-<시험일>.html 하나에 4일치를 만든다.
 //   화·목·토 = 단어 레터(20개면 7/7/6개씩 나눔), 일 = 20개 전체 복습(시험 전날), 월·수·금 = 자유 주제 레터.
