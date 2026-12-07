@@ -2,6 +2,7 @@ window.ASSET_V="12071950";
 // Letter schedule: one entry per day. Dates are local (Korea) dates.
 // Weekly rule (from 12월 2주차): 학원 단어 목록이 오면 vocab-<시험일>.html 하나에 4일치를 만든다.
 //   화·목·토 = 단어 레터(20개면 7/7/6개씩 나눔), 일 = 20개 전체 복습(시험 전날), 월·수·금 = 자유 주제 레터.
+//   시험 날(보통 월) 레터는 짧게: 자유 주제, 새 단어 3개, 짧은 이야기 + 미션 한 문장.
 //   새 단어 세트는 words.js(WORDSETS)와 testwords.js(TESTSETS) 맨 위에도 추가한다.
 window.LETTERS=[
  {date:"2026-12-05",href:"week1.html#day1",title:"Every Animal Has a Home",topic:"동물과 서식지"},
