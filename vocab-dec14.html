@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학원 단어 레터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@600;800&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm: a daily nature letter a 10-year-old opens from KakaoTalk on a phone
+   IDEA a page from a nature explorer's field notebook, one creature per day
+   PICTURE an illustrated scene of the day's animal across the top
+   COLOUR forest green ground, leaf green panels, sun yellow for the mission, pond blue links
+   TYPE Jua for Korean titles, Nunito for English text, Noto Sans KR body
+   LAYOUT day tabs, title, scene, then story, words, phrase, questions, mission in one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#14281d,#e8f1ea);--soft:light-dark(#4a6152,#a9bfb0);--forest:#1f5a3a;--leaf:light-dark(#e6f2e3,#1a2e22);--line:light-dark(#cfe0cf,#2b4434);--sun:#ffc83d;--pond:#2f8fc6;--card:light-dark(#ffffff,#13231a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+header{background:var(--forest);color:#fff}
+header h1{font:400 clamp(32px,6vw,48px)/1.1 Jua,sans-serif;margin:0 0 8px;letter-spacing:-.01em}
+header p{margin:0;max-width:62ch;color:#d9ecdf}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:15px;color:#ffe9a8}
+.scene{background:var(--forest);padding:0 max(5vw,16px) 0}
+.scene svg{display:block;width:100%;max-width:860px;height:clamp(240px,42vw,400px);margin:0 auto;border-radius:18px 18px 0 0}
+.how{background:var(--leaf)}
+.how ol{margin:8px 0 0;padding-left:1.3em}
+.how li{margin:4px 0}
+h2{font:400 clamp(26px,4vw,34px)/1.15 Jua,sans-serif;margin:0 0 6px;color:var(--forest)}
+:root[data-theme=dark] h2{color:#9fd8b0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#9fd8b0}}
+.part{border-top:1px solid var(--line)}
+.lead{color:var(--soft);margin:0 0 18px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.en{font:800 clamp(19px,2.6vw,22px)/1.45 Nunito,sans-serif;margin:0}
+.ko{color:var(--soft);font-size:14px;margin:2px 0 0}
+.passage{font:600 clamp(19px,2.6vw,22px)/1.7 Nunito,sans-serif;background:light-dark(#fff8e1,#2a2410);border-radius:12px;padding:14px 16px;margin:8px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--sun);color:#3a2a00;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.rate button{font:inherit;font-size:14px;line-height:1.25;min-height:48px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 4px;cursor:pointer}
+.rate button b{display:block;font-size:17px}
+.rate button:hover{border-color:var(--forest)}
+.rate button:focus-visible{outline:3px solid var(--pond);outline-offset:2px}
+.rate button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.hint{font-size:14px;color:var(--soft);margin:8px 0 0}
+details{margin-top:8px;font-size:14px}
+summary{cursor:pointer;color:var(--pond);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.result{background:var(--leaf)}
+.levels{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin:14px 0}
+.lv{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px}
+.lv.on{border-color:var(--forest);box-shadow:0 0 0 2px var(--forest)}
+.lv h3{font:400 20px/1.2 Jua,sans-serif;margin:0 0 4px}
+.lv p{margin:0;font-size:14px;color:var(--soft)}
+textarea{width:100%;font:16px/1.5 "Noto Sans KR",sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink);min-height:96px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{font:700 16px "Noto Sans KR",sans-serif;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--forest);color:#fff;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--pond);outline-offset:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--forest);color:#fff;padding:10px max(5vw,16px);z-index:5}
+.bar .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.meter{flex:1 1 160px;height:10px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+.bar span{white-space:nowrap;font-size:15px}
+#copied{color:var(--forest);font-weight:700;margin-left:6px}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+@media(max-width:600px){.rate{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.days a{color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;min-height:40px}
+.days a[aria-current]{background:var(--sun);border-color:var(--sun);color:#3a2a00}
+.kick{margin:0 0 6px;color:#ffe9a8;font-weight:700}
+header h1{font:800 clamp(32px,6vw,48px)/1.1 Nunito,sans-serif}
+.scene svg{height:clamp(200px,34vw,300px)}
+body{padding-bottom:24px}
+.hl{font:inherit;background:none;border:0;padding:0;color:inherit;text-decoration:underline 3px var(--sun);text-underline-offset:4px;cursor:pointer;font-weight:800}
+.hl-demo{text-decoration:underline 3px var(--sun);text-underline-offset:4px}
+.pop{min-height:1.6em;font-weight:700;color:var(--forest);margin:4px 0}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.word{margin:0}
+.def{margin:6px 0 0;font:600 16px/1.5 Nunito,sans-serif}
+.exs{margin:6px 0 0;font:600 15px/1.5 Nunito,sans-serif;color:var(--soft);font-style:italic}
+.say{font:700 13px "Noto Sans KR",sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 10px;vertical-align:middle;cursor:pointer;min-height:32px}
+.ex{margin:8px 0 0;padding-left:1.2em;font:600 16px/1.6 Nunito,sans-serif}
+.mission{background:var(--sun);color:#2a1e00}
+.mission h2{color:#2a1e00!important}
+.mission .ko{color:#4a3a10}
+.mission summary{color:#1f5a3a}
+.ex1{margin-top:8px}
+.send{margin:16px 0 0;font-weight:700}
+.rec{background:var(--leaf);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.tip summary{font-size:16px}
+.rec p{margin:0}
+.recbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.rb{font:700 16px "Noto Sans KR",sans-serif;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--forest);color:#fff;cursor:pointer}
+.rb.stop{background:#c8372d}
+.rb.alt{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.rb:disabled{opacity:.45;cursor:default}
+.rb:focus-visible{outline:3px solid var(--pond);outline-offset:2px}
+.rt{font:800 18px Nunito,sans-serif;min-width:3.5em;white-space:nowrap}
+.recbox audio{width:100%;max-width:420px}
+.rmsg{flex-basis:100%;font-size:14px;margin:0;color:var(--soft)}
+.mission .rmsg{color:#4a3a10}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;margin-right:8px;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.card{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--card)}
+.card .face{font:inherit;width:100%;min-height:64px;border:0;background:var(--leaf);color:var(--ink);border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;padding:8px}
+.card .face.open{font:800 20px Nunito,sans-serif;background:var(--forest);color:#fff}
+.card .row{display:flex;gap:6px;margin-top:8px}
+.card .row button{flex:1;font:700 14px "Noto Sans KR",sans-serif;min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.card .row button[aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}
+.card .row button.ng[aria-pressed=true]{background:#c8372d;border-color:#c8372d}
+.card.hide{display:none}
+.card .tools{display:flex;gap:6px;margin-top:8px}.card .tools .hear{flex:1;margin-top:0}
+.card .star{flex:0 0 48px;min-height:40px;font-size:22px;line-height:1;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:#b8860b;cursor:pointer}
+.card .star[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#5a3d00}
+.card.starred{border-color:var(--sun);box-shadow:0 0 0 2px var(--sun) inset}
+.card .hear{display:block;width:100%;margin-top:8px;font:700 14px "Noto Sans KR",sans-serif;min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--leaf);color:var(--ink);cursor:pointer}
+.card .face .mean{display:block;font:600 15px/1.45 Nunito,"Noto Sans KR",sans-serif}
+.card .face .ko2{display:block;font:700 17px "Noto Sans KR",sans-serif;opacity:.9}
+.card .face .en2{display:block;font:800 22px Nunito,sans-serif;margin-top:2px}
+.card .face{min-height:84px}
+.how2{margin:0 0 14px;padding-left:1.3em}
+.how2 li{margin:2px 0}
+.score{font-weight:700;margin:12px 0 0}
+.datechip{display:inline-block;background:#fff;color:#1f5a3a;font-weight:700;border-radius:999px;padding:4px 12px;margin:0 0 8px;font-size:15px}
+.donebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.donebtn{font:700 17px "Noto Sans KR",sans-serif;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--forest);color:#fff;cursor:pointer}
+.donebtn.on{background:#2fae55}
+.readprog{font-size:14px;color:var(--soft);align-self:center}
+.homebtn{color:var(--pond);font-weight:700;padding:12px 4px}
+.gamebtn{display:inline-block;margin-top:10px;color:var(--pond);font-weight:700}
+.gotst{font-size:40px;line-height:1}
+.undo{font:inherit;font-size:14px;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px}
+.cel{position:fixed;inset:0;background:rgba(10,30,20,.72);z-index:20;display:grid;place-items:center;padding:16px}
+.cel[hidden]{display:none}
+.cel-in{background:var(--bg);color:var(--ink);border-radius:24px;padding:28px 22px;max-width:420px;width:100%;text-align:center;max-height:92vh;overflow:auto}
+.cel-k{margin:0;font:400 24px Jua,sans-serif;color:var(--forest)}
+.cel-st{font-size:min(30vw,120px);line-height:1.15;margin:8px 0 0;animation:pop .6s ease-out}
+.cel-n{margin:0;font-weight:700}
+.cel-s{margin:6px 0 14px;font:400 22px Jua,sans-serif;color:#c25a00}
+.cel-w{background:var(--leaf);border-radius:14px;padding:10px 12px;margin:0 0 16px;text-align:left}
+.cel-w p{margin:0 0 4px;font-weight:700;font-size:14px;color:var(--soft)}
+.cel-w span{display:block;font-size:16px}.cel-w b{font-family:Nunito,sans-serif}
+.cel-m{min-height:1.4em;margin:8px 0 0;font-size:14px;font-weight:700;color:var(--forest)}
+.cel-x{font:inherit;background:none;border:0;color:var(--soft);text-decoration:underline;min-height:44px;cursor:pointer;margin-top:4px}
+.noscroll{overflow:hidden}
+@keyframes pop{0%{transform:scale(.2) rotate(-20deg);opacity:0}70%{transform:scale(1.15) rotate(6deg);opacity:1}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.cel-st{animation:none}}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px}
+.topnav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;min-height:36px}
+.topnav a:hover,.topnav a:focus-visible{background:rgba(255,255,255,.28);outline:none}
+.step{margin:4px 0 8px}
+</style>
+<script src="cloud.js?v=12061505"></script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<nav class="topnav" aria-label="레터 이동"><a href="index.html?v=12061240">← 뒤로</a><a href="start.html">오늘의 레터</a></nav>  <nav class="days" id="days"></nav>
+  <p class="kick" id="kick"></p>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+</div></header>
+<div class="scene" id="scene"></div>
+
+<main>
+<section class="band"><div class="wrap">
+  <h2>① 오늘의 단어</h2>
+  <div class="words" id="words"></div>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2>오늘의 이야기</h2>
+  <p class="lead">소리 내어 읽어 보세요. <span class="hl-demo">밑줄 단어</span>를 누르면 뜻이 나와요.</p>
+  <p class="step"><b>② 먼저 이야기 전체 듣기</b></p>
+  <div class="btns"><button class="btn alt" id="readAll" type="button">이야기 전체 듣기</button></div>
+  <div class="passage" id="story"></div>
+  <p class="pop" id="pop" aria-live="polite"></p>
+  <div class="rec"><p><b>③ 읽기 녹음:</b> 전체 듣기를 들은 다음, 녹음 버튼을 누르고 이야기를 처음부터 끝까지 소리 내어 읽어요. 녹음은 최대 3분이고, 저장돼서 엄마·아빠가 나중에 들어 볼 수 있어요. 천천히, 또박또박 읽으면 돼요.</p><div class="recbox" data-kind="reading"></div></div>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2>오늘의 표현</h2>
+  <div class="item"><p class="en" id="expr"></p><p class="ko" id="exprKo"></p><ul class="ex" id="exprEx"></ul></div>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2>읽고 생각하기</h2>
+  <div id="qs"></div>
+</div></section>
+
+<section class="band mission"><div class="wrap">
+  <h2>오늘의 말하기 미션</h2>
+  <p class="en" id="mission"></p>
+  <p class="ko" id="missionKo"></p>
+  <details><summary>막히면 예시를 봐요</summary><p class="en ex1" id="missionEx"></p></details>
+  <div class="recbox" data-kind="mission"></div>
+  <p class="send">녹음하면 저장돼요(최대 3분). 틀려도 괜찮아요, 말해 본 것 자체가 최고예요!</p>
+</div></section>
+
+<section class="band part" id="quizsec"><div class="wrap">
+  <h2>시험 대비 단어 카드 20</h2>
+  <ol class="how2"><li>카드에 적힌 <b>영어 뜻풀이(meaning)</b>를 읽고, 우리말 뜻과 영어 단어를 말해 봐요. 스펠링도 떠올려 봐요.</li><li>잘 안 외워지는 단어는 카드의 <b>☆</b>를 눌러 <b>★ 어려운 단어</b>로 표시해요. ★는 "처음부터"를 눌러도 지워지지 않고, 외워지면 다시 눌러서 끄면 돼요.</li><li><b>🔊 뜻풀이 듣기</b>를 누르면 영어 뜻풀이를 읽어 줘요.</li><li><b>카드를 누르면</b> 우리말 뜻과 영어 단어가 나오고 발음도 들려요. 다시 누르면 뜻풀이로 돌아가요.</li><li>맞혔으면 <b>알아요</b>, 틀렸거나 헷갈리면 <b>다시</b>를 눌러요.</li><li>다 하면 <b>"다시"만 다시 보기</b>로 틀린 카드만 한 번 더 연습해요.</li></ol>
+  <div class="cards" id="cards"></div>
+  <p class="score" id="score" aria-live="polite"></p>
+  <div class="btns"><button class="btn alt" id="again" type="button">"다시"만 다시 보기</button><button class="btn alt" id="starc" type="button">★ 어려운 단어만 보기</button><button class="btn alt" id="allc" type="button">처음부터</button></div>
+</div></section>
+
+<section class="band part"><div class="wrap"><div class="donebox" id="doneBox"></div></div></section>
+<section class="band part"><div class="wrap">
+  <details class="tip"><summary>부모님께</summary><p id="tip"></p></details>
+  <p class="hint">녹음은 날짜·종류별로 마지막 1개만 저장되고, 한 번에 최대 3분이에요. 오른쪽 위에서 로그인하면 계정에도 저장돼 다른 기기에서도 들을 수 있어요. 해당 레터를 열면 녹음 아래에서 다시 들을 수 있어요.</p>
+  <p class="hint">학원 단어장(Summit 12월 2주차, 12월 14일 시험)의 20단어로 새로 쓴 이야기예요. 뜻풀이는 단어장 내용을 따랐어요.</p>
+</div></section>
+</main>
+
+<script>
+{
+const D=[{"k": "학원 단어 1 · 화요일 (12월 8일)", "t": "The Museum Trip", "i": "12월 14일(월) 단어 시험 준비 시작! 박물관 견학 이야기에 단어 7개가 숨어 있어요.", "scene": "museum", "s": "Tomorrow, Jun's class is going to the museum. Ms. Park tells everyone to wear [appropriate] shoes for walking. \"Please [behave] well,\" she says, \"and [avoid] touching the paintings.\" Jun is excited, but his friend Leo looks worried. \"What is your [concern]?\" Jun asks. \"I get lost easily,\" says Leo. Jun stays [calm] and says, \"Just stay next to me.\" At the museum, they [expect] to see only old paintings. But there is also a room full of dinosaur bones! Leo is so happy. On the bus home, the two boys are tired but [content].", "w": [["appropriate", "적절한", "it is right or normal", "Shorts are not appropriate for a cold day."], ["avoid", "피하다", "to stay away from it", "I avoid sweet snacks before dinner."], ["behave", "행동하다", "to act in a particular way, especially to be good", "Please behave nicely at Grandma's house."], ["calm", "침착한, 차분한", "they do not get excited or upset", "Take a deep breath and stay calm."], ["concern", "우려, 걱정", "a feeling of worry", "Mom's biggest concern is my safety."], ["content", "만족하는", "to be happy and not want more", "The cat is content in the warm sun."], ["expect", "예상하다, 기대하다", "to happen, you believe it will happen", "I expect it will snow tomorrow."]], "e": ["Please avoid ~ing.", "~하는 건 피해 주세요.", ["Please avoid running in the hall.", "Please avoid touching the paintings."]], "q": [["Why did Leo look worried?", "Because he gets lost easily."], ["What did they see at the museum that they did not expect?", "A room full of dinosaur bones."]], "m": ["What do you do to stay calm when you are worried?", "걱정될 때 차분해지려면 어떻게 해? calm, avoid를 써서 말해 봐요.", "When I am worried, I take a deep breath and stay calm. I avoid thinking about bad things."], "tip": "appropriate, behave, concern은 철자가 헷갈리기 쉬워요. content는 '내용'이라는 뜻도 있지만 이번 단어장에서는 '만족하는'이에요(뒤쪽에 강세, con-TENT). 맨 아래 카드로 영어 뜻풀이를 보고 단어를 말해 보게 해 주세요."}, {"k": "학원 단어 2 · 목요일 (12월 10일)", "t": "Teaching Coco", "i": "강아지 코코를 가르치는 이야기예요. 새 단어 7개가 나와요.", "scene": "puppy", "s": "Mia's new puppy, Coco, chews shoes [frequently]. \"What should I do?\" Mia asks her uncle. He is a dog trainer, and he loves to [instruct] people about dogs. \"This is a common [issue],\" he says. \"First, you must be [patient]. Coco is only a baby.\" Mia asks, \"Should I [punish] her?\" \"No,\" says her uncle. \"Use [positive] words, and give her a treat when she does something right.\" Mia practices with Coco every day. After two weeks, [none] of her shoes are chewed! Now Coco chews her toy bone instead.", "w": [["frequently", "자주, 흔히", "it happens often", "It rains frequently in summer."], ["instruct", "가르치다", "to teach", "The coach will instruct us on how to kick the ball."], ["issue", "쟁점, 사안", "an important topic", "Trash in the ocean is a big issue."], ["none", "아무도 (~않다)", "not any of something", "None of my friends were late."], ["patient", "참을성 있는", "they don't become angry or upset easily", "Be patient. The cookies are still in the oven."], ["positive", "긍정적인", "it is good", "She always has a positive attitude."], ["punish", "처벌하다, 벌주다", "to make someone suffer for breaking the rules or laws", "The referee will punish players who push."]], "e": ["Should I ~?", "내가 ~해야 할까?", ["Should I punish her?", "Should I bring an umbrella?"]], "q": [["Why does Mia's uncle say she must be patient?", "Because Coco is only a baby."], ["What does the uncle tell Mia to do instead of punishing Coco?", "Use positive words and give her a treat when she does something right."]], "m": ["Are you a patient person? Tell about a time you had to be patient.", "너는 참을성이 있는 편이야? 참아야 했던 때를 말해 봐요. patient, frequently를 써 보기!", "I am patient when I build LEGO. It frequently falls down, but I try again."], "tip": "frequently, patient는 철자 시험에 잘 나와요. none은 '넌'처럼 읽고(nun과 같은 소리), None of ~ 형태로 자주 써요. 화요일 단어 7개도 카드에 같이 있으니 이어서 복습하면 좋아요."}, {"k": "학원 단어 3 · 토요일 (12월 12일)", "t": "Ben's Volcano", "i": "과학 박람회 이야기예요. 마지막 단어 6개가 나와요.", "scene": "lab", "s": "On a [typical] Saturday, Ben likes to [stroll] in the park with his dad. But today is different. Ben will [represent] his class at the science fair! His [experiment] is a paper volcano. He will mix two [chemicals|chemical]: baking soda and vinegar. When the judges [approach] his table, Ben feels nervous. He takes a deep breath and pours in the vinegar. Pink foam bubbles out of the volcano! The judges smile and clap. After the fair, Ben and his dad walk slowly through the park again, with a blue ribbon in Ben's hand.", "w": [["represent", "대표하다, 대신하다", "to speak or act for a person or group", "Two students will represent our school."], ["stroll", "거닐다, 산책하다", "to walk slowly and calmly", "We like to stroll along the beach."], ["approach", "다가가다", "to move close to it", "Do not approach a wild animal."], ["chemical", "화학 물질", "something that scientists use in chemistry", "Wear gloves when you use that chemical."], ["experiment", "(과학적인) 실험", "a test that you do to see what will happen", "Our experiment showed that plants need light."], ["typical", "전형적인, 대표적인", "it is normal, or something that usually happens", "Rice is a typical Korean food."]], "e": ["On a typical ~, I ~.", "평소 ~에 나는 ~해.", ["On a typical Saturday, I stroll in the park.", "On a typical morning, I eat toast."]], "q": [["Why is today different for Ben?", "Because he will represent his class at the science fair."], ["What happened when Ben poured in the vinegar?", "Pink foam bubbled out of the volcano."]], "m": ["Tell me about a typical Saturday for you.", "너의 평소 토요일은 어때? typical을 꼭 넣고, 단어 2개 이상 써서 말해 봐요.", "On a typical Saturday, I stroll in the park with my mom. Then I do a fun experiment at home."], "tip": "chemical의 ch는 '크' 소리예요. experiment, represent는 e가 여러 번 나와 철자가 헷갈려요. 내일은 20단어 전체 복습이에요."}, {"review": true, "k": "전체 복습 · 일요일 (12월 13일, 시험 전날)", "t": "Yuna's Test Day Plan", "i": "내일이 시험! 이번 주 20단어가 이야기 하나에 다 나와요.", "scene": "review", "s": "On a [typical] Sunday, Yuna likes to [stroll] to the library. But today she has a [concern]: tomorrow is her English test! She tries to stay [calm]. \"I [expect] to do well if I study,\" she thinks. Her big brother offers to [instruct] her. He is very [patient], and he uses [positive] words. \"Let's [avoid] boring lists,\" he says. \"Let's do an [experiment]!\" They drop food coloring into milk and add one drop of soap, a [chemical] that makes the colors spin. For each color, Yuna says a word in a sentence. \"Is my sentence [appropriate]?\" she asks [frequently]. \"Yes!\" says her brother. Then their dog, Max, starts to [approach] the milk. \"Max, [behave]!\" Yuna laughs. She would never [punish] him. The only [issue] is Max's new rainbow nose! By dinner, [none] of Yuna's spellings are wrong. Her class will choose one student to [represent] them at the spelling contest, and Yuna wants to try. Tonight she feels [content].", "w": [["appropriate", "적절한", "it is right or normal", "Shorts are not appropriate for a cold day."], ["avoid", "피하다", "to stay away from it", "I avoid sweet snacks before dinner."], ["behave", "행동하다", "to act in a particular way, especially to be good", "Please behave nicely at Grandma's house."], ["calm", "침착한, 차분한", "they do not get excited or upset", "Take a deep breath and stay calm."], ["concern", "우려, 걱정", "a feeling of worry", "Mom's biggest concern is my safety."], ["content", "만족하는", "to be happy and not want more", "The cat is content in the warm sun."], ["expect", "예상하다, 기대하다", "to happen, you believe it will happen", "I expect it will snow tomorrow."], ["frequently", "자주, 흔히", "it happens often", "It rains frequently in summer."], ["instruct", "가르치다", "to teach", "The coach will instruct us on how to kick the ball."], ["issue", "쟁점, 사안", "an important topic", "Trash in the ocean is a big issue."], ["none", "아무도 (~않다)", "not any of something", "None of my friends were late."], ["patient", "참을성 있는", "they don't become angry or upset easily", "Be patient. The cookies are still in the oven."], ["positive", "긍정적인", "it is good", "She always has a positive attitude."], ["punish", "처벌하다, 벌주다", "to make someone suffer for breaking the rules or laws", "The referee will punish players who push."], ["represent", "대표하다, 대신하다", "to speak or act for a person or group", "Two students will represent our school."], ["stroll", "거닐다, 산책하다", "to walk slowly and calmly", "We like to stroll along the beach."], ["approach", "다가가다", "to move close to it", "Do not approach a wild animal."], ["chemical", "화학 물질", "something that scientists use in chemistry", "Wear gloves when you use that chemical."], ["experiment", "(과학적인) 실험", "a test that you do to see what will happen", "Our experiment showed that plants need light."], ["typical", "전형적인, 대표적인", "it is normal, or something that usually happens", "Rice is a typical Korean food."]], "e": ["I expect to ~.", "나는 ~할 거라고 예상해(기대해).", ["I expect to do well on the test.", "I expect to finish my homework soon."]], "q": [["What was Yuna's concern?", "Her English test is tomorrow."], ["How did Yuna's brother help her study?", "He was patient, used positive words, and did a fun experiment with her."]], "m": ["How do you feel about tomorrow's test? What will you do to get ready?", "내일 시험 기분이 어때? 어떻게 준비할 거야? 이번 주 단어 3개 이상 써서 말해 봐요.", "I have a little concern, but I will stay calm. I expect to do well because I practiced frequently."], "tip": "오늘은 이야기 한 번 읽기와 아래 단어 카드 20개가 핵심이에요. ★ 표시한 어려운 단어만 따로 보고, '단어 시험 연습'에서 철자도 한 번 써 보면 좋아요."}];
+window.LETTER_DATA=D;
+const SC={
+ museum:`<rect width="860" height="300" fill="#f3e6cf"/><rect y="250" width="860" height="50" fill="#b98a5a"/>${[90,250,610,770].map((x,i)=>`<g><rect x="${x-50}" y="60" width="100" height="80" rx="4" fill="#8a5a2b"/><rect x="${x-42}" y="68" width="84" height="64" fill="${["#8fd3f4","#ffc83d","#9fd8b0","#f7a6a6"][i]}"/><circle cx="${x}" cy="100" r="14" fill="#fff" opacity=".7"/></g>`).join("")}<g fill="#fffdf6" stroke="#6b5a45" stroke-width="5" stroke-linecap="round"><path d="M330 240 Q350 170 420 160 Q500 150 540 120 Q560 100 590 105" fill="none"/>${[360,390,420,450,480].map(x=>`<path d="M${x} ${x<420?205:175} v40" fill="none"/>`).join("")}<circle cx="600" cy="102" r="16"/></g><g transform="translate(220 215)"><circle cx="0" cy="-22" r="12" fill="#f3c9a0"/><rect x="-12" y="-10" width="24" height="34" rx="8" fill="#2f8fc6"/></g><g transform="translate(260 218)"><circle cx="0" cy="-22" r="12" fill="#e8b48a"/><rect x="-12" y="-10" width="24" height="34" rx="8" fill="#ff7a1a"/></g>`,
+ puppy:`<rect width="860" height="300" fill="url(#sk)"/><path d="M0 220 Q430 190 860 220 V300 H0Z" fill="#7cc576"/><g transform="translate(330 200)"><ellipse cx="0" cy="20" rx="60" ry="34" fill="#d9a066"/><circle cx="62" cy="-6" r="30" fill="#d9a066"/><ellipse cx="78" cy="-34" rx="10" ry="20" fill="#8a5a2b" transform="rotate(20 78 -34)"/><ellipse cx="46" cy="-34" rx="10" ry="20" fill="#8a5a2b" transform="rotate(-20 46 -34)"/><circle cx="72" cy="-8" r="4" fill="#222"/><circle cx="90" cy="2" r="5" fill="#222"/><path d="M-58 10 q-24 -24 -10 -40" stroke="#d9a066" stroke-width="8" fill="none" stroke-linecap="round"/>${[-36,-10,20,44].map(x=>`<rect x="${x}" y="40" width="12" height="26" rx="5" fill="#c48a52"/>`).join("")}</g><g transform="translate(470 250)"><rect x="-26" y="-6" width="52" height="12" rx="6" fill="#fff"/><circle cx="-26" cy="-6" r="8" fill="#fff"/><circle cx="-26" cy="6" r="8" fill="#fff"/><circle cx="26" cy="-6" r="8" fill="#fff"/><circle cx="26" cy="6" r="8" fill="#fff"/></g><g transform="translate(580 150)"><circle cx="0" cy="-30" r="16" fill="#f3c9a0"/><path d="M-16 -34 q16 -22 32 0" fill="#3a2a1a"/><rect x="-16" y="-14" width="32" height="54" rx="10" fill="#c8372d"/><rect x="-14" y="40" width="11" height="40" fill="#2b4a7a"/><rect x="3" y="40" width="11" height="40" fill="#2b4a7a"/></g>`,
+ lab:`<rect width="860" height="300" fill="#e7f0fb"/><rect y="220" width="860" height="80" fill="#9aa9bf"/><rect x="200" y="200" width="460" height="24" rx="6" fill="#6b7a90"/><path d="M360 200 L430 110 L500 200Z" fill="#a46a3c"/><path d="M415 128 L445 128 L430 110Z" fill="#7a4a24"/><g fill="#ff8fc7">${[[420,100,16],[440,86,20],[425,70,14],[452,62,12],[410,84,12],[436,48,10]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g><g transform="translate(270 170)"><rect x="-14" y="-30" width="28" height="60" rx="4" fill="#fff" opacity=".8" stroke="#6b7a90" stroke-width="2"/><rect x="-12" y="0" width="24" height="28" fill="#8fd3f4"/></g><g transform="translate(590 175)"><path d="M-10 -40 h20 v20 l20 40 h-60 l20 -40z" fill="#fff" opacity=".85" stroke="#6b7a90" stroke-width="2"/><path d="M-24 6 h48 l6 14 h-60z" fill="#ffc83d"/></g><g transform="translate(720 150)"><circle cx="0" cy="-10" r="8" fill="#2f8fc6"/><path d="M-6 -2 l-8 30 h28 l-8 -30z" fill="#2f8fc6"/><path d="M-4 -4 l-10 -12 M4 -4 l10 -12" stroke="#2f8fc6" stroke-width="4"/></g>`,
+ review:`<rect width="860" height="300" fill="#1f5a3a"/>${Array.from({length:20},(_,i)=>`<g transform="translate(${70+(i%10)*80} ${70+Math.floor(i/10)*110}) rotate(${(i*37)%20-10})"><rect x="-32" y="-24" width="64" height="48" rx="8" fill="${["#ffc83d","#ffffff","#8fd3f4","#9fd8b0"][i%4]}"/><text x="0" y="8" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="20" fill="#14281d">${i+1}</text></g>`).join("")}<text x="430" y="290" text-anchor="middle" font-family="Jua,sans-serif" font-size="26" fill="#ffe9a8">20 words · Test on Monday!</text>`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;window.SP&&SP.halt();speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const canSay="speechSynthesis" in window;
+function show(){
+  let n=parseInt((location.hash.match(/day(\d)/)||[])[1]||"1",10)-1;if(!(n>=0&&n<D.length))n=0;const d=D[n];
+  document.getElementById("days").innerHTML=D.map((x,i)=>`<a href="#day${i+1}" ${i===n?'aria-current="page"':""}>${["화요일","목요일","토요일","일요일 복습"][i]}</a>`).join("");
+  document.getElementById("kick").textContent=d.k;document.getElementById("title").textContent=d.t;document.getElementById("intro").textContent=d.i;
+  document.getElementById("scene").innerHTML=`<svg viewBox="0 0 860 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${esc(d.t)} 그림"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3f4"/><stop offset="1" stop-color="#e2f5ff"/></linearGradient></defs>${SC[d.scene]}</svg>`;
+  const W=Object.fromEntries(d.w.map(w=>[w[0].toLowerCase(),w]));
+  document.getElementById("story").innerHTML=esc(d.s).replace(/\[(.+?)\]/g,(m,w)=>{const [shown,key]=w.split("|");return `<button type="button" class="hl" data-w="${esc((key||shown).toLowerCase())}">${shown}</button>`});
+  const pop=document.getElementById("pop");pop.textContent="";
+  document.getElementById("story").onclick=e=>{const b=e.target.closest(".hl");if(!b)return;const w=W[b.dataset.w];pop.textContent=`${w[0]}: ${w[1]}`;if(canSay)say(w[0])};
+  window.STORY_TEXT=(d.s.replace(/\|[^\]]*/g,"").replace(/[\[\]]/g,""));window.SP&&SP.load(window.STORY_TEXT);
+  document.getElementById("readAll").hidden=!canSay;
+  document.getElementById("words").innerHTML=d.w.map((w,i)=>`<div class="item word"><p class="en">${esc(w[0])} ${canSay?`<button type="button" class="say" data-t="${esc(w[0])}">듣기</button>`:""}</p><p class="ko"><b>${esc(w[1])}</b></p><p class="def">${esc(w[2])}</p><p class="exs">${esc(w[3])}</p></div>`).join("");
+  document.getElementById("words").onclick=e=>{const b=e.target.closest(".say");if(b)say(b.dataset.t)};
+  document.getElementById("expr").textContent=d.e[0];document.getElementById("exprKo").textContent=d.e[1];
+  document.getElementById("exprEx").innerHTML=d.e[2].map(x=>`<li>${esc(x)}</li>`).join("");
+  document.getElementById("qs").innerHTML=d.q.map(q=>`<div class="item"><p class="en">${esc(q[0])}</p><details><summary>생각해 보고 답 확인하기</summary><p class="def">${esc(q[1])}</p></details></div>`).join("");
+  document.getElementById("mission").textContent=d.m[0];document.getElementById("missionKo").textContent=d.m[1];document.getElementById("missionEx").textContent=d.m[2];
+  document.getElementById("tip").textContent=d.tip;
+  document.title=`학원 단어 레터 ${n+1}`;
+}
+addEventListener("hashchange",()=>{show();scrollTo(0,0)});
+show();
+}
+
+{
+const DAYN=()=>parseInt((location.hash.match(/day(\d)/)||[])[1]||"1",10);
+const pickType=()=>{if(!window.MediaRecorder)return null;for(const t of["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg"])if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))return t;return ""};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const RDB=(()=>{let p=null;const open=()=>p||(p=new Promise((ok,no)=>{try{const r=indexedDB.open("letter-rec",1);r.onupgradeneeded=()=>r.result.createObjectStore("r");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}));
+  const tx=(m,f)=>open().then(db=>new Promise((ok,no)=>{const t=db.transaction("r",m),q=f(t.objectStore("r"));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)}));
+  return{put:(k,v)=>tx("readwrite",s=>s.put(v,k)),get:k=>tx("readonly",s=>s.get(k))}})();
+function setup(box){
+  const kind=box.dataset.kind;
+  box.innerHTML=`<button type="button" class="rb rec-go">녹음 시작</button><span class="rt" aria-live="off">0:00 / 3:00</span><audio controls hidden></audio><p class="rmsg" aria-live="polite"></p>`;
+  const go=box.querySelector(".rec-go"),au=box.querySelector("audio"),t=box.querySelector(".rt"),msg=box.querySelector(".rmsg");
+  let mr=null,chunks=[],timer=null,sec=0,stream=null,url=null;
+  const key=()=>(location.pathname.split("/").pop()||"index.html")+(location.hash||"#day1")+":"+kind;
+  const show=(blob,txt)=>{if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);au.src=url;au.hidden=false;msg.textContent=txt};
+  const load=()=>{const k=key();RDB.get(k).then(v=>{if(v&&v.blob&&k===key()&&!(mr&&mr.state==="recording")){const d=new Date(v.at);show(v.blob,`저장된 녹음 (${d.getMonth()+1}월 ${d.getDate()}일 ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}, ${fmt(v.sec||0)}). 다시 녹음하면 바뀌어요.`);go.innerHTML="다시 녹음"}}).catch(()=>{})};
+  const type=pickType();
+  if(type===null||!navigator.mediaDevices){go.disabled=true;msg.textContent="이 브라우저에서는 녹음이 안 돼요. 엄마·아빠 앞에서 소리 내어 읽어 주세요.";return}
+  const reset=()=>{clearInterval(timer);go.innerHTML="다시 녹음";go.classList.remove("stop")};
+  go.addEventListener("click",async()=>{
+    if(mr&&mr.state==="recording"){mr.stop();return}
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){msg.textContent="마이크 사용을 허용해 주세요. 주소창 옆 설정에서 바꿀 수 있어요.";return}
+    chunks=[];au.hidden=true;msg.textContent="";
+    {const o={audioBitsPerSecond:48000};if(type)o.mimeType=type;try{mr=new MediaRecorder(stream,o)}catch(x){mr=type?new MediaRecorder(stream,{mimeType:type}):new MediaRecorder(stream)}}
+    mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    const k=key();
+    mr.onstop=()=>{stream.getTracks().forEach(x=>x.stop());reset();
+      const mt=(mr.mimeType||type||"audio/webm").split(";")[0];
+      const blob=new Blob(chunks,{type:mt});
+      const here=k===key();if(here)show(blob,`${fmt(sec)} 녹음했어요. 저장하는 중…`);
+      RDB.put(k,{blob,sec,at:Date.now()}).then(()=>{if(here)msg.textContent=`${sec>=180?"3분이 다 돼서 멈췄어요. ":""}${fmt(sec)} 녹음을 저장했어요! 정말 잘했어요. 들어 보고 마음에 안 들면 다시 녹음해요.`}).catch(()=>{if(here)msg.textContent=`${fmt(sec)} 녹음했어요. (저장 공간이 부족해서 저장은 못 했어요.)`});
+      try{localStorage.setItem("rec:"+k,String(Date.now()))}catch(x){}};
+    mr.start(1000);sec=0;t.textContent="0:00 / 3:00";
+    go.innerHTML='<span class="dot"></span>녹음 끝내기';go.classList.add("stop");
+    timer=setInterval(()=>{sec++;t.textContent=fmt(sec)+" / 3:00";if(sec>=180)mr.stop()},1000);
+  });
+  addEventListener("hashchange",()=>{if(mr&&mr.state==="recording")mr.stop();au.hidden=true;au.removeAttribute("src");t.textContent="0:00 / 3:00";msg.textContent="";go.innerHTML="녹음 시작";load()});
+  load();
+}
+document.querySelectorAll(".recbox").forEach(setup);
+}
+
+{
+const ALL=window.LETTER_DATA.filter(d=>!d.review).flatMap(d=>d.w);
+const K="acad-cards-dec14";let st={},star=[];try{st=JSON.parse(localStorage.getItem(K)||"{}");star=JSON.parse(localStorage.getItem("star:"+K)||"[]")}catch(e){}
+const svStar=()=>{try{localStorage.setItem("star:"+K,JSON.stringify(star))}catch(e){};sv()};
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(st));localStorage.setItem("cards:"+K,JSON.stringify({known:ALL.filter((w,i)=>st[i]===1).map(w=>w[0]),again:ALL.filter((w,i)=>st[i]===0).map(w=>w[0]),star:star.slice(),total:ALL.length,at:Date.now()}))}catch(e){}};
+const FRONT=w=>`<span class="mean">${es(w[2])}</span>`,BACK=w=>`<span class="ko2">${es(w[1])}</span><span class="en2">${es(w[0])}</span>`;
+const box=document.getElementById("cards"),sc=document.getElementById("score");
+const es=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+box.innerHTML=ALL.map((w,i)=>`<div class="card" data-i="${i}"><button type="button" class="face" data-en="${es(w[0])}">${FRONT(w)}</button><div class="tools"><button type="button" class="hear">🔊 뜻풀이 듣기</button><button type="button" class="star" aria-pressed="false" aria-label="어려운 단어 표시">☆</button></div><div class="row"><button type="button" class="ok" aria-pressed="false">알아요</button><button type="button" class="ng" aria-pressed="false">다시</button></div></div>`).join("");
+const draw=()=>{box.querySelectorAll(".card").forEach(c=>{const v=st[c.dataset.i],on=star.includes(ALL[c.dataset.i][0]),sb=c.querySelector(".star");sb.setAttribute("aria-pressed",String(on));sb.textContent=on?"★":"☆";c.classList.toggle("starred",on);c.querySelector(".ok").setAttribute("aria-pressed",String(v===1));c.querySelector(".ng").setAttribute("aria-pressed",String(v===0))});const k=Object.values(st).filter(v=>v===1).length,n=Object.values(st).filter(v=>v===0).length;sc.textContent=`알아요 ${k}개 · 다시 ${n}개 · 남은 카드 ${ALL.length-k-n}개 · ★ 어려운 단어 ${star.length}개`;document.getElementById("starc").textContent=`★ 어려운 단어만 보기 (${star.length})`};
+box.addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;if(e.target.closest(".star")){const en=ALL[c.dataset.i][0];star=star.includes(en)?star.filter(x=>x!==en):star.concat(en);svStar();draw();return}if(e.target.closest(".hear")){try{const u=new SpeechSynthesisUtterance(ALL[c.dataset.i][2]);u.lang="en-US";u.rate=.8;window.SP&&SP.halt();speechSynthesis.cancel();speechSynthesis.speak(u)}catch(x){}return}const f=e.target.closest(".face");if(f){const o=f.classList.toggle("open"),w=ALL[c.dataset.i];f.innerHTML=o?BACK(w):FRONT(w);if(o){try{const u=new SpeechSynthesisUtterance(f.dataset.en);u.lang="en-US";u.rate=.85;window.SP&&SP.halt();speechSynthesis.cancel();speechSynthesis.speak(u)}catch(x){}}return}
+ if(e.target.closest(".ok"))st[c.dataset.i]=1;else if(e.target.closest(".ng"))st[c.dataset.i]=0;else return;sv();draw()});
+document.getElementById("again").addEventListener("click",()=>{box.querySelectorAll(".card").forEach(c=>c.classList.toggle("hide",st[c.dataset.i]!==0))});
+document.getElementById("starc").addEventListener("click",()=>{if(!star.length){sc.textContent="아직 ★ 표시한 단어가 없어요. 잘 안 외워지는 카드의 ☆를 눌러 보세요.";return}box.querySelectorAll(".card").forEach(c=>c.classList.toggle("hide",!star.includes(ALL[c.dataset.i][0])))});
+document.getElementById("allc").addEventListener("click",()=>{st={};sv();box.querySelectorAll(".card").forEach(c=>{c.classList.remove("hide");const f=c.querySelector(".face");f.classList.remove("open");f.innerHTML=FRONT(ALL[c.dataset.i])});draw()});
+draw();
+}
+</script>
+<script>document.write('<script src="schedule.js?t='+Date.now()+'"><\/script>')</script>
+<script src="done.js?v=12051407"></script>
+<script src="player.js?v=12051407"></script>
+</body>
+</html>
