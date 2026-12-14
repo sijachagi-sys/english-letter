@@ -13,7 +13,14 @@ window.MATH_LETTERS=[
  {date:"2026-12-17",href:"week2.html#day4",title:"사각형 각도 탐정",topic:"사각형 · 단원 복습",st:["🔍","돋보기"]},
  {date:"2026-12-18",href:"week2.html#day5",title:"변화가 한눈에, 꺾은선그래프",topic:"꺾은선그래프 · 꺾은선그래프란",st:["📈","그래프"]},
  {date:"2026-12-19",href:"week2.html#day6",title:"물결선으로 쏙, 작은 변화 크게 보기",topic:"꺾은선그래프 · 물결선",st:["🌊","물결"]},
- {date:"2026-12-20",href:"week2.html#day7",title:"내가 그리는 꺾은선그래프",topic:"꺾은선그래프 · 그래프 그리기",st:["🪢","줄넘기"]}
+ {date:"2026-12-20",href:"week2.html#day7",title:"내가 그리는 꺾은선그래프",topic:"꺾은선그래프 · 그래프 그리기",st:["🪢","줄넘기"]},
+ {date:"2026-12-21",href:"week3.html#day1",title:"막대그래프와 꺾은선그래프, 언제 쓸까?",topic:"꺾은선그래프 · 정리",st:["🌱","강낭콩"]},
+ {date:"2026-12-22",href:"week3.html#day2",title:"다각형, 정다각형, 대각선",topic:"다각형 · 다각형과 대각선",st:["🔷","육각형"]},
+ {date:"2026-12-23",href:"week3.html#day3",title:"조각으로 모양 채우기",topic:"다각형 · 모양 만들기와 채우기",st:["🧩","퍼즐"]},
+ {date:"2026-12-24",href:"week3.html#day4",title:"만부터 천만까지",topic:"큰 수 · 만과 천만",st:["💵","지폐"]},
+ {date:"2026-12-25",href:"week3.html#day5",title:"억과 조, 아주 큰 수",topic:"큰 수 · 억과 조",st:["🌏","지구"]},
+ {date:"2026-12-26",href:"week3.html#day6",title:"뛰어 세기와 자릿값",topic:"큰 수 · 뛰어 세기",st:["🐸","개구리"]},
+ {date:"2026-12-27",href:"week3.html#day7",title:"큰 수 크기 비교",topic:"큰 수 · 크기 비교",st:["⚖️","저울"]}
 ];
 window.MLT={
  ymd(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`},
