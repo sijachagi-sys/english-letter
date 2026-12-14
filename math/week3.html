@@ -355,7 +355,9 @@ const clean=x=>({star:x.star?1:0,q:[0,1,2].map(i=>num(Array.isArray(x.q)?x.q[i]:
 try{const o=JSON.parse(localStorage.getItem(LK)||"{}")||{};for(const k of DATES)if(o[k])ST[k]=clean(o[k])}catch(e){}
 const S=k=>ST[k]||(ST[k]={star:0,q:[0,0,0],wrong:[0,0,0],mission:0,ans:"",done:0,doneAt:0,t:0});
 const writing={};
-async function save(k){ST[k].t=Date.now();try{localStorage.setItem(LK,JSON.stringify(ST))}catch(e){}
+async function save(k){ST[k].t=Date.now();try{let o={};try{o=JSON.parse(localStorage.getItem(LK)||"{}")||{}}catch(x){}
+  // keep the other weeks: this page only holds its own 7 days
+  if(typeof o!=="object"||Array.isArray(o))o={};Object.assign(o,ST);localStorage.setItem(LK,JSON.stringify(o))}catch(e){}
   if(!dbRef)return;if(writing[k]){writing[k]=2;return}
   try{do{writing[k]=1;await dbRef.doc(k).set(clean(ST[k]))}while(writing[k]===2);dbOn=true}catch(e){if(e&&e.code==="unavailable"){}else{dbRef=null}dbOn=false}
   writing[k]=0;renderLog()}
