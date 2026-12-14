@@ -1,4 +1,4 @@
-window.ASSET_V="12142200";
+window.ASSET_V="12142215";
 // Letter schedule: one entry per day. Dates are local (Korea) dates.
 // Weekly rule (from 12월 2주차): 학원 단어 목록이 오면 vocab-<시험일>.html 하나에 4일치를 만든다.
 //   화·목·토 = 단어 레터(20개면 7/7/6개씩 나눔), 일 = 20개 전체 복습(시험 전날), 월·수·금 = 자유 주제 레터.
@@ -16,7 +16,9 @@ window.LETTERS=[
  {date:"2026-12-13",href:"vocab-dec14.html#day4",title:"Yuna's Test Day Plan",topic:"학원 단어 전체 복습 · 시험 전날"},
  {date:"2026-12-14",href:"week1.html#day4",title:"How Animals Get Through Winter",topic:"동물과 서식지 · 단어 시험 날"},
  {date:"2026-12-15",href:"vocab-dec21.html#day1",title:"The Robot Bakery",topic:"학원 단어 1"},
+ {date:"2026-12-16",href:"week1.html#day5",title:"Animals Work Together",topic:"동물과 서식지"},
  {date:"2026-12-17",href:"vocab-dec21.html#day2",title:"Aunt's Cookie Business",topic:"학원 단어 2"},
+ {date:"2026-12-18",href:"week1.html#day6",title:"Animals of the Night",topic:"동물과 서식지"},
  {date:"2026-12-19",href:"vocab-dec21.html#day3",title:"The Smart Greenhouse",topic:"학원 단어 3"},
  {date:"2026-12-20",href:"vocab-dec21.html#day4",title:"Robot Day at School",topic:"학원 단어 전체 복습 · 시험 전날"}
 ];
