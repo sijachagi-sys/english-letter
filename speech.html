@@ -83,7 +83,7 @@ function card(x,open){const c=x.compare||{},pct=pctOf(x);
   const sounds=(x.sounds||[]).map(s=>{const m=hd.find(h=>(h.expected||"").toLowerCase()===String(s.word||"").toLowerCase()),t=m&&m.t;
     return `<li><span class="w">${esc(s.word)}</span>${s.heard?` → <span class="h">${esc(s.heard)}</span>로 들렸어요`:""}<br>${esc(s.tip)}
     <span class="plays"><button type="button" class="pb say" data-w="${esc(s.word)}">🔊 바른 발음</button>${t?`<button type="button" class="pb kid" data-s="${t[0]}" data-e="${t[1]}" hidden>▶ 녹음에서 듣기</button>`:""}</span></li>`}).join("");
-  const missed=(c.missed||[]).length?`<p>빠뜨린 부분: ${c.missed.map(esc).join(" / ")}</p>`:"";
+  const missed=((c.missed||[]).length?`<p>빠뜨린 부분: ${c.missed.map(esc).join(" / ")}</p>`:"")+((c.maybe_skipped||[]).length?`<p>건너뛰었을 수 있는 부분: ${c.maybe_skipped.map(m=>"“"+esc(m)+"”").join(" / ")}</p>`:"");
   return `<details class="card"${open?" open":""} data-key="${esc(x.key)}"><summary class="ch"><span class="ct">${esc(x.title||x.key)}</span>
   <span class="meta">${KIND[x.kind]||esc(x.kind)} · ${when} · ${Math.round(x.seconds||0)}초${pct!=null?` · <b>${pct}%</b>`:""}</span></summary>
   <audio controls hidden></audio>
