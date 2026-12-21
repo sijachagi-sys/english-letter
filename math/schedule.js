@@ -17,10 +17,10 @@ window.MATH_LETTERS=[
  {date:"2026-12-21",href:"week3.html#day1",title:"막대그래프와 꺾은선그래프, 언제 쓸까?",topic:"꺾은선그래프 · 정리",st:["🌱","강낭콩"]},
  {date:"2026-12-22",href:"week3.html#day2",title:"다각형, 정다각형, 대각선",topic:"다각형 · 다각형과 대각선",st:["🔷","육각형"]},
  {date:"2026-12-23",href:"week3.html#day3",title:"조각으로 모양 채우기",topic:"다각형 · 모양 만들기와 채우기",st:["🧩","퍼즐"]},
- {date:"2026-12-24",href:"week3.html#day4",title:"만부터 천만까지",topic:"큰 수 · 만과 천만",st:["💵","지폐"]},
- {date:"2026-12-25",href:"week3.html#day5",title:"억과 조, 아주 큰 수",topic:"큰 수 · 억과 조",st:["🌏","지구"]},
- {date:"2026-12-26",href:"week3.html#day6",title:"뛰어 세기와 자릿값",topic:"큰 수 · 뛰어 세기",st:["🐸","개구리"]},
- {date:"2026-12-27",href:"week3.html#day7",title:"큰 수 크기 비교",topic:"큰 수 · 크기 비교",st:["⚖️","저울"]}
+ {date:"2026-12-24",href:"week3.html#day4",title:"만, 억, 조 한 번에 읽기",topic:"큰 수 · 만과 억과 조",st:["🌏","지구"]},
+ {date:"2026-12-25",href:"week3.html#day5",title:"뛰어 세기와 크기 비교",topic:"큰 수 · 뛰어 세기와 비교",st:["🐸","개구리"]},
+ {date:"2026-12-26",href:"week3.html#day6",title:"분모가 같은 분수의 덧셈과 뺄셈",topic:"분수 · 진분수의 덧셈과 뺄셈",st:["🍕","피자"]},
+ {date:"2026-12-27",href:"week3.html#day7",title:"대분수의 덧셈과 받아올림",topic:"분수 · 대분수의 덧셈",st:["🍫","초콜릿"]}
 ];
 window.MLT={
  ymd(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`},
