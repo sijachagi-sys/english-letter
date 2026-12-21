@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수학 레터 4주차</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm: a daily math letter a 10-year-old opens from KakaoTalk on a phone at 8 pm
+   IDEA a page of a grid-paper math notebook with a set square, one shape idea per day
+   PICTURE a live drawing on graph paper that the child bends with a slider until the idea "clicks"
+   COLOUR set-square blue ground, graph-paper white, coral for the key line, sun yellow for the mission
+   TYPE Jua for titles and numbers, Noto Sans KR body
+   LAYOUT day tabs, title, live drawing, then story, one sentence, try it, problems, mission in one column */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14213d;--soft:#4b5a7a;--blue:#1f4fb4;--paper:#f4f7ff;--grid:#dce5fb;--line:#d3dcf2;--coral:#ff5a3c;--sun:#ffc83d;--card:#ffffff}
+@supports (color:light-dark(#000,#fff)){:root{--bg:light-dark(#ffffff,#0e1526);--ink:light-dark(#14213d,#e6ecfa);--soft:light-dark(#4b5a7a,#a8b5d4);--paper:light-dark(#f4f7ff,#121c33);--grid:light-dark(#dce5fb,#1d2b4d);--line:light-dark(#d3dcf2,#2a3a60);--card:light-dark(#ffffff,#141f38)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,44px);padding-inline:max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+header{background:var(--blue);color:#fff;padding-bottom:20px}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.days a{color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 14px;font-weight:700;font-size:15px;min-height:40px;line-height:24px}
+.days a[aria-current]{background:var(--sun);border-color:var(--sun);color:#2a1e00}
+.days a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.kick{margin:0 0 6px;color:#ffe39a;font-weight:700}
+h1{font:400 clamp(32px,6vw,48px)/1.1 Jua,sans-serif;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;max-width:60ch;color:#dbe5ff}
+.scene{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid var(--line)}
+.scene .wrap{padding:18px 0 22px}
+.fig{position:relative;width:100%;aspect-ratio:860/300;min-height:200px}
+.fig svg{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible}
+.ln{stroke:var(--ink);stroke-width:4;stroke-linecap:round;fill:none}
+.hot{stroke:var(--coral);stroke-width:5;stroke-linecap:round;fill:none}
+.dash{stroke:var(--soft);stroke-width:2.5;stroke-dasharray:7 7;fill:none}
+.mk{stroke:var(--coral);stroke-width:3;fill:none}
+.sh{fill:rgba(31,79,180,.12);fill:light-dark(rgba(31,79,180,.12),rgba(120,160,255,.16));stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.dot{fill:var(--coral)}
+.grid{stroke:light-dark(#e3e8f0,#2a3446);stroke-width:1.5}
+.box{fill:none;stroke:var(--soft);stroke-width:2.5;stroke-dasharray:6 6}.box.on{stroke:var(--coral);stroke-width:4;stroke-dasharray:none;fill:rgba(255,120,90,.06)}
+.ov{fill:rgba(31,79,180,.10);stroke:none}
+.hotfill{fill:rgba(255,120,90,.15)}
+.lb{fill:var(--ink);font:400 24px Jua,sans-serif}
+.lbs{fill:var(--soft);font:700 17px "Noto Sans KR",sans-serif}
+.lbh{fill:var(--coral);font:400 26px Jua,sans-serif}
+.ctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
+.ctl label{font-weight:700;white-space:nowrap}
+input[type=range]{flex:1 1 220px;height:44px;accent-color:var(--coral);cursor:pointer}
+input[type=range]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cap{margin:8px 0 0;font:400 clamp(19px,2.6vw,22px)/1.45 Jua,sans-serif;min-height:2.9em;color:var(--ink)}
+.cap ul{list-style:none;padding:0;margin:4px 0 0;font:15px/1.6 "Noto Sans KR",sans-serif}
+.cap li b{display:inline-block;width:1.6em;color:var(--coral)}
+.cap li.no{color:var(--soft)}
+.cap li.no b{color:var(--soft)}
+h2{font:400 clamp(25px,4vw,32px)/1.15 Jua,sans-serif;margin:0 0 10px;color:var(--blue)}
+:root[data-theme=dark] h2{color:#9db8ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#9db8ff}}
+.part{border-top:1px solid var(--line)}
+.story{font-size:17px;max-width:64ch;margin:0}
+.story p{margin:0 0 12px}
+.key{background:linear-gradient(transparent 58%,#ffe08a 58%);background:linear-gradient(transparent 58%,light-dark(#ffe08a,#6b5410) 58%);font-weight:700;padding:0 2px}
+.rule{background:var(--paper);border-left:6px solid var(--blue);border-radius:0 14px 14px 0;padding:16px 18px;font-size:18px;font-weight:700;margin:0}
+.do{margin:0;padding-left:1.4em}
+.do li{margin:6px 0}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.item p{margin:0;font-size:17px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:6px;background:var(--paper);color:var(--blue);border:1px solid var(--line)}
+.tag.t3{background:var(--coral);color:#fff;border-color:var(--coral)}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--blue);font-weight:700;min-height:32px}
+:root[data-theme=dark] summary{color:#9db8ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) summary{color:#9db8ff}}
+summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.ans{margin:6px 0 0!important;color:var(--soft)}
+.mission{background:var(--sun);color:#2a1e00}
+.mission h2{color:#2a1e00!important}
+.mission p{margin:0 0 10px;font-size:17px;max-width:64ch}
+.mission .send{font-weight:700;margin:0}
+.hint{font-size:14px;color:var(--soft);margin:10px 0 0}
+@media(prefers-reduced-motion:no-preference){.fig svg .hot{transition:stroke .2s}}
+@media(max-width:600px){.lb{font-size:28px}.lbs{font-size:20px}}
+.done{background:var(--blue);color:#fff;text-align:center}
+.done h2{color:#fff!important}
+.done p{margin:0 auto 14px;max-width:52ch}
+.chal{margin:0 0 4px;font-weight:700;color:var(--blue)}
+.chal.won{color:var(--coral)}
+.chs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ch{font:700 16px "Noto Sans KR",sans-serif;min-height:44px;padding:6px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ch:hover:not(:disabled){border-color:var(--blue)}
+.ch:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.ch.right{background:#1f9d55;border-color:#1f9d55;color:#fff;opacity:1}
+.ch.wrong{opacity:.45;text-decoration:line-through}
+.ch:disabled{cursor:default}
+.fb{min-height:1.5em;font-weight:700;margin:8px 0 0!important}
+.fb.ok{color:#1f9d55}.fb.no{color:var(--coral)}
+.mission textarea{display:block;width:100%;margin:10px 0 0;font:17px/1.55 "Noto Sans KR",sans-serif;border:2px solid #2a1e00;border-radius:14px;padding:12px;background:#fffdf3;color:#2a1e00;min-height:110px;resize:vertical}
+.mission textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+#mMsg{font-weight:700}
+.answers{margin:14px 0 0}
+.answers p{margin:0 0 10px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mbtn{font:700 17px "Noto Sans KR",sans-serif;min-height:52px;padding:0 22px;border-radius:999px;border:2px solid #2a1e00;background:transparent;color:#2a1e00;cursor:pointer;margin-top:6px}
+.mbtn[aria-pressed=true]{background:#2a1e00;color:var(--sun)}
+.mbtn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.big:disabled{opacity:.55;cursor:not-allowed}
+.left{font-size:15px;color:#dbe5ff;margin:10px auto 0!important}
+.stamps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:520px;margin:18px auto 0}
+.st{aspect-ratio:1;min-height:38px;border-radius:50%;border:2px dashed rgba(255,255,255,.5);display:grid;place-items:center;font:400 clamp(13px,2.4vw,16px)/1.1 Jua,sans-serif;color:rgba(255,255,255,.8)}
+.st.on{background:var(--sun);border:2px solid var(--sun);color:#2a1e00}
+.st.now{box-shadow:0 0 0 3px #fff}
+.streak{margin:10px auto 0!important;font-weight:700;color:#ffe39a}
+.bar{position:sticky;bottom:0;background:var(--blue);color:#fff;padding:8px max(5vw,16px);z-index:5;border-top:1px solid rgba(255,255,255,.2)}
+.bar .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:700}
+.bar i{font-style:normal;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.15);white-space:nowrap}
+.bar i.ok{background:var(--sun);color:#2a1e00}
+.log{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px;min-width:420px}
+.log th,.log td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.log td.n{text-align:right}
+.src{font-size:13px;color:var(--soft);margin:8px 0 0}
+.big{font:400 clamp(22px,4vw,28px)/1 Jua,sans-serif;min-height:60px;padding:0 32px;border-radius:999px;border:0;background:var(--sun);color:#2a1e00;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.big:focus-visible,.alt:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.big[aria-pressed=true]{background:#fff;color:var(--blue)}
+.scroll{overflow-x:auto}
+.alt{font:700 16px "Noto Sans KR",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer;margin-top:12px}
+.yay{font:400 clamp(20px,3vw,24px)/1.4 Jua,sans-serif;min-height:1.4em;margin:14px 0 0!important}
+.days a.ok::after{content:" ✓"}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px}
+.topnav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;min-height:36px}
+.topnav a:hover,.topnav a:focus-visible{background:rgba(255,255,255,.28);outline:none}
+@media(prefers-reduced-motion:no-preference){.big[aria-pressed=true]{animation:pop .4s}@keyframes pop{50%{transform:scale(1.08)}}}
+</style>
+<script src="../cloud.js?v=12061505"></script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <nav class="topnav" aria-label="레터 이동"><a href="index.html?v=12061240">← 뒤로</a><a href="../start.html">오늘의 레터</a></nav>
+  <nav class="days" id="days" aria-label="요일"></nav>
+  <p class="kick" id="kick"></p>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+</div></header>
+
+<section class="scene band" aria-label="움직이는 그림"><div class="wrap">
+  <div class="fig"><svg id="svg" viewBox="0 0 860 300" role="img" aria-labelledby="cap"></svg></div>
+  <p class="chal" id="chal"></p>
+  <div class="ctl"><label for="sl" id="slLabel"></label><input type="range" id="sl"></div>
+  <div class="cap" id="cap" aria-live="polite"></div>
+</div></section>
+
+<main>
+<section class="band"><div class="wrap">
+  <h2>오늘의 이야기</h2>
+  <div class="story" id="story"></div>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2>오늘의 한 문장</h2>
+  <p class="rule" id="rule"></p>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2>직접 해 보기</h2>
+  <ol class="do" id="do"></ol>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2>문제 3개</h2>
+  <div id="qs"></div>
+</div></section>
+
+<section class="band mission"><div class="wrap">
+  <h2>오늘의 미션</h2>
+  <p id="mission"></p>
+  <label class="send" for="mAns">미션을 하고, 찾은 것과 알게 된 것을 아래에 적어요. 엄마·아빠가 꼭 읽어 볼 거예요!</label>
+  <textarea id="mAns" maxlength="1000" rows="4" placeholder="예: 찾은 것, 잰 값, 알게 된 점을 적어요."></textarea>
+  <div class="mrow"><button type="button" class="mbtn" id="mBtn" aria-pressed="false">미션 답 남기기</button><span id="mMsg" aria-live="polite"></span></div>
+</div></section>
+
+<section class="band done"><div class="wrap">
+  <h2>오늘 레터 끝!</h2>
+  <p>그림 도전, 문제 3개, 미션을 모두 하면 버튼이 열려요.</p>
+  <button type="button" class="big" id="doneBtn" aria-pressed="false" disabled>오늘 레터 다 했어요!</button>
+  <p class="left" id="left"></p>
+  <p class="yay" id="yay" aria-live="polite"></p>
+  <div class="stamps" id="stamps"></div>
+  <p class="streak" id="streak"></p>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <details><summary>부모님께</summary><p id="tip"></p>
+    <h3 style="margin:16px 0 0;font:400 20px Jua,sans-serif">이번 주 기록</h3>
+    <div class="scroll"><table class="log"><thead><tr><th>날짜</th><th>완료</th><th>그림</th><th>한 번에 정답</th><th>미션</th></tr></thead><tbody id="logB"></tbody></table></div>
+    <h3 style="margin:16px 0 0;font:400 20px Jua,sans-serif">미션 답</h3>
+    <div class="answers" id="answers"></div>
+    <p class="src" id="src">기록은 이 태블릿에만 저장돼요.</p>
+  </details>
+  <p class="hint">4주차 레터예요. 분수 덧셈·뺄셈을 마무리하고 소수를 4일 동안 다룬 뒤, 1월 3일부터 5학년 1학기를 시작해요. 학교 진도와 다르면 알려 주세요.</p>
+</div></section>
+</main>
+<div class="bar" aria-label="오늘 진행"><div class="in" id="bar"></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R=Math.PI/180,f=n=>Math.round(n*10)/10;
+const L=(a,b,c,d,k="ln")=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" class="${k}"/>`;
+const T=(x,y,t,k="lb",a="middle")=>`<text x="${x}" y="${y}" class="${k}" text-anchor="${a}" dominant-baseline="middle">${t}</text>`;
+const P=(p,k="sh")=>`<polygon points="${p.map(q=>q.join(",")).join(" ")}" class="${k}"/>`;
+const sq=(x,y,ux,uy,vx,vy,s=16)=>`<path d="M${x+ux*s} ${y+uy*s} L${x+ux*s+vx*s} ${y+uy*s+vy*s} L${x+vx*s} ${y+vy*s}" class="mk"/>`;
+const chev=(x,y,dx,n=1)=>{let o="";for(let i=0;i<n;i++){const cx=x+i*14;o+=`<path d="M${cx-7} ${y-9} L${cx+5} ${y} L${cx-7} ${y+9}" class="mk"/>`}return o};
+const cen=p=>[p.reduce((s,q)=>s+q[0],0)/p.length,p.reduce((s,q)=>s+q[1],0)/p.length];
+const inward=(q,c,d=40)=>{const dx=c[0]-q[0],dy=c[1]-q[1],l=Math.hypot(dx,dy);return[q[0]+dx/l*d,q[1]+dy/l*d]};
+
+const DATES=["2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03"];
+const WD=["월","화","수","목","금","토","일"];
+const D=[
+{u:"분수",t:"1에서 빼기와 받아내림",i:"빼는 분수가 더 크면 어떻게 할까요? 자연수에서 1을 빌려 와요.",
+ sl:["지울 조각 수",0,8,0],
+ s:["1에서 3/8을 빼 볼까요? 1은 8조각 중 8조각, 곧 [8/8]이에요. 그러니까 1 − 3/8 = 8/8 − 3/8 = [5/8]이에요.","대분수의 뺄셈은 [자연수끼리, 분수끼리] 빼요. 그런데 3 1/4 − 1 3/4처럼 분수 부분을 뺄 수 없을 때가 있어요. 1/4에서 3/4은 뺄 수 없죠.","그럴 땐 자연수에서 [1을 받아내림]해요. 3 1/4 = 2 5/4로 바꾸면 2 5/4 − 1 3/4 = [1 2/4]예요. 그림에서 1(8/8)에서 3/8을 지워 보세요."],
+ r:"1은 분모와 분자가 같은 분수로 바꿔서 빼요. 분수 부분을 뺄 수 없으면 자연수에서 1을 받아내림해요.",
+ d:["종이 띠를 8칸으로 접어 모두 색칠해요(1 = 8/8).","3칸에 X 표시를 해요(3/8 빼기).","남은 칸을 세어 5/8을 확인해요.","3 1/4 − 1 3/4도 띠 3개와 1칸으로 놓고 띠 하나를 4칸으로 나눠 풀어 봐요."],
+ q:[["쉬움","1 − 3/8 = ?","5/8이에요. 8/8 − 3/8."],["보통","3 1/4 − 1 3/4 = ?","1 2/4예요. 3 1/4 = 2 5/4로 받아내림해요."],["생각","2 − 1 2/5 = ?","3/5예요. 2 = 1 5/5로 바꾸면 1 5/5 − 1 2/5 = 3/5."]],
+ m:"띠나 그림을 이용해서 2 1/3 − 1 2/3을 계산해 보세요. 받아내림을 어떻게 했는지 식과 답을 아래 칸에 적어요.",
+ tip:"받아내림은 분수 단원에서 가장 많이 틀리는 부분이에요. '1을 빌려 오면 몇 조각이 생기지?'라고 물어보며 띠를 직접 접게 해 주세요."},
+{u:"분수",t:"분수 덧셈·뺄셈 총정리",i:"이틀 동안 배운 분수 계산을 수직선 위에서 한 번에 정리해요.",
+ sl:["수직선 위 점 옮기기",0,8,4],
+ s:["분모가 같은 분수의 덧셈과 뺄셈은 [분모는 그대로, 분자끼리] 계산해요.","대분수는 [자연수끼리, 분수끼리] 계산하고, 분수 부분이 1이 넘으면 [받아올림], 뺄 수 없으면 [받아내림]해요.","수직선에서 덧셈은 오른쪽으로, 뺄셈은 왼쪽으로 가요. 그림에서 1 1/4에 2/4를 더한 곳으로 점을 옮겨 보세요."],
+ r:"분수의 덧셈·뺄셈: 분모는 그대로, 분자끼리. 1이 넘으면 받아올림, 모자라면 받아내림.",
+ d:["공책에 0부터 2까지 수직선을 그리고 1/4 간격으로 눈금을 그어요.","1 1/4에 점을 찍어요.","2/4만큼 오른쪽으로 가서 도착한 곳을 읽어요(1 3/4).","거꾸로 1 3/4에서 3/4만큼 왼쪽으로 가 봐요(1)."],
+ q:[["쉬움","3/9 + 4/9 = ?","7/9예요."],["보통","2 4/7 + 1 5/7 = ?","4 2/7이에요. 3 9/7에서 7/7 = 1을 받아올림해요."],["생각","4 − 2 3/5 = ?","1 2/5예요. 4 = 3 5/5로 바꿔서 빼요."]],
+ m:"분수 덧셈 문제 하나와 뺄셈 문제 하나를 직접 만들어 엄마·아빠에게 내 보세요. 문제와 정답을 아래 칸에 적어요.",
+ tip:"분수 복습 마지막 날이에요. 내일부터 4일 동안 소수를 다뤄요. 틀린 문제가 있으면 띠 그림으로 다시 풀어 보게 해 주세요."},
+{u:"소수",t:"소수 두 자리, 세 자리",i:"1을 100칸으로 나누면 한 칸은 얼마일까요?",
+ sl:["색칠한 칸 수",0,40,10],
+ s:["큰 정사각형 1개를 [100칸]으로 나누면 한 칸은 [1/100 = 0.01]이에요. '영 점 영일'이라고 읽어요.","25칸을 색칠하면 0.01이 25개니까 [0.25]예요. 0.25에서 2는 [소수 첫째 자리](0.2), 5는 [소수 둘째 자리](0.05)를 나타내요.","1을 1000으로 나누면 0.001이에요. 3.746처럼 소수 셋째 자리까지 있는 수도 있어요. 그림에서 칸을 색칠해 0.25를 만들어 보세요."],
+ r:"1/100 = 0.01, 1/1000 = 0.001이에요. 소수점 오른쪽으로 소수 첫째, 둘째, 셋째 자리예요.",
+ d:["모눈종이에 10칸 × 10칸 정사각형을 그려요(전체 = 1).","25칸을 색칠하고 0.25라고 써요.","자로 135 cm를 재 보고 m로 바꿔 써요(1.35 m).","3.746을 자리별로 나눠 써 봐요: 3 + 0.7 + 0.04 + 0.006."],
+ q:[["쉬움","0.01이 25개인 수는?","0.25예요."],["보통","3.746에서 숫자 4가 나타내는 수는?","0.04예요. 소수 둘째 자리 숫자예요."],["생각","1 m = 100 cm예요. 135 cm는 몇 m일까요?","1.35 m예요."]],
+ m:"집에 있는 물건 3개의 길이를 cm로 재고, m로 바꿔서 소수로 아래 칸에 적어요(예: 책상 120 cm = 1.2 m).",
+ tip:"아이가 소수를 어려워해서 100칸 그림으로 시작해요. 0.25를 '영 점 이십오'로 읽는 실수가 많아요. '영 점 이오'로 읽게 해 주세요."},
+{u:"소수",t:"소수 크기 비교와 10배, 1/10",i:"0.7과 0.65 중 어느 것이 클까요? 자리가 많다고 큰 게 아니에요.",
+ sl:["10배·1/10 하기",0,4,2],
+ s:["소수의 크기는 [자연수 부분]부터 비교하고, 같으면 [소수 첫째 자리], 그다음 둘째 자리 순서로 비교해요. 0.7과 0.65는 소수 첫째 자리가 7 > 6이라 [0.7이 더 커요].","어떤 수를 [10배] 하면 숫자가 [한 자리씩 왼쪽]으로 가요. 0.35 × 10 = 3.5, 100배 하면 35예요.","[1/10]을 하면 숫자가 [한 자리씩 오른쪽]으로 가요. 42의 1/10은 4.2, 1/100은 0.42예요. 그림에서 0.35를 100배 해서 35를 만들어 보세요."],
+ r:"소수는 높은 자리부터 비교해요. 10배 하면 숫자가 왼쪽으로 한 자리, 1/10을 하면 오른쪽으로 한 자리 움직여요.",
+ d:["종이에 '일, 소수 첫째, 소수 둘째' 칸을 그리고 0.7과 0.65를 써요.","빈 자리에 0을 채워 0.70과 0.65로 비교해요.","0.35를 칸에 쓰고 10배 한 수를 한 칸 왼쪽으로 옮겨 써요.","42를 1/10, 1/100 하면서 한 칸씩 오른쪽으로 옮겨 써요."],
+ q:[["쉬움","0.7과 0.65 중 더 큰 수는?","0.7이에요. 소수 첫째 자리 7 > 6."],["보통","0.35의 10배는?","3.5예요."],["생각","42의 1/100은?","0.42예요."]],
+ m:"0.08, 0.8, 0.18, 0.081을 작은 수부터 차례로 나열해 보세요. 순서와 그렇게 생각한 이유를 아래 칸에 적어요.",
+ tip:"0.65가 0.7보다 크다고 생각하는 실수(자리 수가 많으면 크다)가 가장 흔해요. 0.7을 0.70으로 바꿔 보게 하면 쉽게 이해해요."},
+{u:"소수",t:"소수의 덧셈",i:"소수를 더할 때 가장 중요한 건 '소수점 맞추기'예요.",
+ sl:["0.1씩 더하기",0,10,0],
+ s:["0.8 + 0.5는 0.1이 8개와 5개, 모두 13개예요. 0.1이 13개면 [1.3]이에요. 소수 첫째 자리끼리 더해 10이 넘으면 [받아올림]해요.","세로셈으로 할 때는 [소수점끼리 줄을 맞춰] 써요. 2.45 + 1.7은 1.7을 1.70으로 생각하고 자리를 맞추면 [4.15]예요.","가장 흔한 실수는 오른쪽 끝을 맞춰서 2.45 + 0.17처럼 계산하는 거예요. 그림에서 0.8에 0.1씩 더해 1.3을 만들어 보세요."],
+ r:"소수의 덧셈은 소수점을 맞춰 세로로 쓰고, 같은 자리끼리 더해요. 10이 넘으면 받아올림해요.",
+ d:["공책에 2.45와 1.7을 소수점이 위아래로 맞게 써요.","1.7 뒤에 0을 붙여 1.70으로 만들어요.","오른쪽 자리부터 더해요: 5 + 0, 4 + 7(받아올림), 2 + 1 + 1.","답 4.15에 소수점을 내려 찍어요."],
+ q:[["쉬움","0.3 + 0.4 = ?","0.7이에요."],["보통","0.8 + 0.5 = ?","1.3이에요."],["생각","2.45 + 1.7 = ?","4.15예요. 소수점을 맞추면 2.45 + 1.70."]],
+ m:"마트 영수증이나 가격표에서 소수(예: 1.5 L, 2.4 kg)를 2개 찾아 더해 보세요. 식과 답을 아래 칸에 적어요.",
+ tip:"새해 첫날이에요! 오늘은 '소수점 맞추기' 하나만 확실히 하면 돼요. 세로셈에서 소수점을 먼저 찍고 숫자를 쓰게 하면 실수가 줄어요."},
+{u:"소수",t:"소수의 뺄셈",i:"빼는 수의 자리가 더 많으면? 빈자리에 0을 채워요.",
+ sl:["0.1씩 빼기",0,12,0],
+ s:["1.2 − 0.5는 0.1이 12개에서 5개를 빼니까 7개, [0.7]이에요. 소수 첫째 자리에서 뺄 수 없으면 일의 자리에서 [받아내림]해요.","5 − 1.35처럼 빼는 수의 자리가 더 많으면, 5를 [5.00]으로 생각해서 자리를 맞춰요. 그러면 5.00 − 1.35 = [3.65]예요.","덧셈과 마찬가지로 [소수점끼리 줄을 맞추는 것]이 가장 중요해요. 그림에서 1.2에서 0.1씩 빼서 0.7을 만들어 보세요."],
+ r:"소수의 뺄셈도 소수점을 맞춰 쓰고, 빈자리는 0으로 채워요. 뺄 수 없으면 윗자리에서 받아내림해요.",
+ d:["공책에 5와 1.35를 소수점을 맞춰 써요.","5를 5.00으로 바꿔 써요.","오른쪽 자리부터 받아내림하며 빼요.","답 3.65가 맞는지 3.65 + 1.35 = 5로 확인해요."],
+ q:[["쉬움","0.9 − 0.4 = ?","0.5예요."],["보통","1.2 − 0.5 = ?","0.7이에요."],["생각","5 − 1.35 = ?","3.65예요. 5.00 − 1.35."]],
+ m:"내 키(또는 가족의 키)를 m로 쓰고, 엄마·아빠 키와의 차이를 소수의 뺄셈으로 구해 보세요. 식과 답을 아래 칸에 적어요.",
+ tip:"소수 단원 마무리예요. 뺄셈한 뒤 덧셈으로 검산하는 습관을 들이면 좋아요. 내일부터 5학년 1학기를 시작해요."},
+{u:"5학년 · 자연수의 혼합 계산",t:"어느 것부터 계산할까?",i:"5학년 첫날! 덧셈과 뺄셈이 섞인 식은 어떤 순서로 계산할까요?",
+ sl:["괄호 넣기",0,1,0],
+ s:["20 − 8 + 5처럼 [덧셈과 뺄셈이 섞여 있는 식]은 [앞에서부터 차례로] 계산해요. 20 − 8 = 12, 12 + 5 = [17]이에요.","그런데 [괄호 ( )]가 있으면 [괄호 안을 먼저] 계산해요. 20 − (8 + 5)는 8 + 5 = 13을 먼저 하고, 20 − 13 = [7]이에요.","같은 숫자라도 괄호가 있느냐 없느냐에 따라 답이 달라져요. 그림에서 괄호를 넣어 답이 7이 되게 만들어 보세요."],
+ r:"덧셈과 뺄셈이 섞인 식은 앞에서부터 차례로 계산하고, 괄호가 있으면 괄호 안을 먼저 계산해요.",
+ d:["20 − 8 + 5를 공책에 쓰고 앞에서부터 계산해요.","20 − (8 + 5)를 쓰고 괄호 안부터 계산해요.","두 답이 왜 다른지 말로 설명해 봐요.","'사탕 20개 중 동생에게 8개, 친구에게 5개를 줬어요'를 하나의 식으로 써 봐요."],
+ q:[["쉬움","15 − 6 + 3 = ?","12예요. 15 − 6 = 9, 9 + 3 = 12."],["보통","15 − (6 + 3) = ?","6이에요. 괄호 안 6 + 3 = 9를 먼저, 15 − 9 = 6."],["생각","40 − (12 + 18) = ?","10이에요. 괄호 안 30을 먼저 계산해요."]],
+ m:"'사탕 20개 중 동생에게 8개, 친구에게 5개를 줬어요. 남은 사탕은?'을 괄호를 써서 하나의 식으로 만들고 답을 아래 칸에 적어요.",
+ tip:"5학년 1학기 첫 단원이에요(교과서 단원 순서는 확인 필요). 다음 주에는 곱셈·나눗셈이 섞인 식으로 이어가요."}];
+// line-graph helper: axes, ticks, points; vals in data units, lo..hi on the y axis
+const LG=(labels,vals,lo,hi,step,o={})=>{const x0=120,x1=800,y0=255,y1=35,X=i=>x0+40+i*((x1-x0-80)/(labels.length-1)),Y=v=>y0-(v-lo)/(hi-lo)*(y0-y1);
+  let s=L(x0,y0,x1,y0)+L(x0,y1-10,x0,y0);
+  for(let v=lo;v<=hi;v+=step)s+=L(x0-6,Y(v),x1,Y(v),"grid")+T(x0-12,Y(v),v,"lbs","end");
+  labels.forEach((t,i)=>{s+=T(X(i),y0+22,t,"lbs")});
+  if(o.wave)s+=`<path d="M${x0-12} ${y0-10} q6 -6 12 0 t12 0 M${x0-12} ${y0-18} q6 -6 12 0 t12 0" class="mk"/>`;
+  return{s,X,Y}};
+// Korean reading of a number in 만 units (e.g. 3억 2000만 50)
+const KN=x=>{const u=["","만","억","조"];let out=[],i=0;if(x===0)return"0";while(x>0){const g=x%10000;if(g)out.unshift(g+u[i]);x=Math.floor(x/10000);i++}return out.join(" ")};
+const GRP=x=>String(x).replace(/\B(?=(\d{4})+(?!\d))/g,",");
+// mixed number text, n quarters/eighths etc.
+const MX=(n,d)=>{const w=Math.floor(n/d),r=n%d;return w&&r?`${w} ${r}/${d}`:w?String(w):`${r}/${d}`};
+// number line helper: from a to b with step labels; returns X()
+const NL=(a,b,steps,lab)=>{const x0=80,x1=780,X=v=>x0+(v-a)/(b-a)*(x1-x0);let o=L(x0-20,170,x1+20,170);for(let i=0;i<=steps;i++){const v=a+(b-a)*i/steps;o+=L(X(v),158,X(v),182)+(lab(i)!==null?T(X(v),205,lab(i),"lbs"):"")}return{o,X}};
+const DRAW=[
+ v=>{const x0=150,w=70,y=110,h=70;let o="";for(let i=0;i<8;i++){const gone=i>=8-v;o+=`<rect x="${x0+i*w}" y="${y}" width="${w}" height="${h}" class="sh" style="fill:${gone?"none":"rgba(31,79,180,.35)"}"/>`;if(gone)o+=L(x0+i*w+12,y+12,x0+i*w+w-12,y+h-12,"hot")+L(x0+i*w+w-12,y+12,x0+i*w+12,y+h-12,"hot")}
+  o+=T(430,60,`1 − ${v}/8 = 8/8 − ${v}/8 = ${8-v}/8`,"lbh");
+  return[o,v===3?"정답! 1 − 3/8 = 5/8. 1을 8/8로 바꾸니 쉽게 뺄 수 있어요.":`1(8/8)에서 ${v}조각을 지웠어요. 남은 건 ${8-v}/8. 3/8을 빼 보세요.`]},
+ v=>{const {o:b,X}=NL(0,2,8,i=>i%4===0?String(i/4):`${MX(i,4)}`);let o=b;const s=5;
+  o+=`<path d="M${X(s/4)} 158 Q${(X(s/4)+X(v/4))/2} 95 ${X(v/4)} 158" class="mk"/>`+`<circle cx="${X(s/4)}" cy="170" r="8" fill="#1f4fb4"/>`+`<circle cx="${X(v/4)}" cy="170" r="11" class="dot"/>`;
+  const dlt=v-s;o+=T(430,50,`1 1/4 ${dlt>=0?"+":"−"} ${Math.abs(dlt)}/4 = ${MX(v,4)}`,"lbh");
+  return[o,v===7?"정답! 1 1/4 + 2/4 = 1 3/4. 오른쪽으로 두 칸 갔어요.":`지금 ${MX(v,4)}에 있어요. 1 1/4에 2/4를 더한 곳을 찾아보세요.`]},
+ v=>{const c=18,x0=340,y0=50;let o="";for(let i=0;i<100;i++){const r=Math.floor(i/10),q=i%10;o+=`<rect x="${x0+q*c}" y="${y0+r*c}" width="${c}" height="${c}" style="fill:${i<v?"rgba(255,120,90,.6)":"none"};stroke:#9aa9bf;stroke-width:1"/>`}
+  o+=`<rect x="${x0}" y="${y0}" width="${c*10}" height="${c*10}" class="sh" style="fill:none"/>`;const val=(v/100).toFixed(2);
+  o+=T(170,120,`${v}칸`,"lbh")+T(170,160,`= ${val}`,"lbh")+T(700,140,"전체 = 1","lbs");
+  return[o,v===25?"0.25 완성! 0.01이 25개예요. 2는 소수 첫째 자리(0.2), 5는 둘째 자리(0.05).":`0.01이 ${v}개, ${val}이에요. 0.25를 만들어 보세요.`]},
+ v=>{const k=v-2,vals=["0.0035","0.035","0.35","3.5","35"],cols=["십","일","소수 첫째","소수 둘째","소수 셋째","소수 넷째"],w=105,x0=430-3*w;let o="";
+  cols.forEach((t,i)=>{o+=`<rect x="${x0+i*w+4}" y="70" width="${w-8}" height="70" rx="8" class="sh" style="fill:${i===1?"rgba(31,79,180,.12)":"none"}"/>`+T(x0+i*w+w/2,160,t,"lbs")});
+  // digits of 0.35 * 10^k : '3' sits at col (2-k) (col 2 = tenths when k=0), '5' at col (3-k); leading zeros
+  const p3=2-k,p5=3-k;for(let i=0;i<cols.length;i++){let d=null;if(i===p3)d="3";else if(i===p5)d="5";else if(i>=1&&i<p3)d="0";if(d!==null)o+=T(x0+i*w+w/2,105,d,i===p3||i===p5?"lbh":"lb")}
+  o+=`<circle cx="${x0+2*w}" cy="140" r="6" fill="#222"/>`+T(430,40,["0.35 × 1/100","0.35 × 1/10","0.35","0.35 × 10","0.35 × 100"][v]+" = "+vals[v],"lbh");
+  return[o,v===4?"35! 100배 하니 숫자가 왼쪽으로 두 자리 움직였어요.":k>0?`${vals[v]}. 10배 할 때마다 숫자가 왼쪽으로 한 자리씩 가요.`:k<0?`${vals[v]}. 1/10을 할 때마다 오른쪽으로 한 자리씩 가요.`:"0.35에서 시작해요. 100배 해서 35를 만들어 보세요."]},
+ v=>{const {o:b,X}=NL(0,2,20,i=>i%5===0?(i/10).toFixed(1):null);let o=b,s=8,e=8+v;
+  for(let i=s;i<e;i++)o+=`<path d="M${X(i/10)} 158 Q${(X(i/10)+X((i+1)/10))/2} 120 ${X((i+1)/10)} 158" class="mk"/>`;
+  o+=`<circle cx="${X(.8)}" cy="170" r="8" fill="#1f4fb4"/><circle cx="${X(e/10)}" cy="170" r="11" class="dot"/>`+T(430,50,`0.8 + ${(v/10).toFixed(1)} = ${(e/10).toFixed(1)}`,"lbh");
+  return[o,v===5?"1.3! 0.1이 8개 + 5개 = 13개, 1을 넘어서 받아올림했어요.":`0.1을 ${v}번 더해 ${(e/10).toFixed(1)}이에요. 1.3을 만들어 보세요.`]},
+ v=>{const {o:b,X}=NL(0,1.5,15,i=>i%5===0?(i/10).toFixed(1):null);let o=b,s=12,e=12-v;
+  for(let i=s;i>e;i--)o+=`<path d="M${X(i/10)} 158 Q${(X(i/10)+X((i-1)/10))/2} 120 ${X((i-1)/10)} 158" class="mk"/>`;
+  o+=`<circle cx="${X(1.2)}" cy="170" r="8" fill="#1f4fb4"/><circle cx="${X(e/10)}" cy="170" r="11" class="dot"/>`+T(430,50,`1.2 − ${(v/10).toFixed(1)} = ${(e/10).toFixed(1)}`,"lbh");
+  return[o,v===5?"0.7! 1.2에서 0.5를 빼면 0.7이에요. 1을 지나 받아내림했어요.":`0.1을 ${v}번 빼서 ${(e/10).toFixed(1)}이에요. 0.7을 만들어 보세요.`]},
+ v=>{let o="";const ex=v?["20","−","(8 + 5)"]:["20","−","8","+","5"];
+  o+=T(430,60,v?"20 − (8 + 5)":"20 − 8 + 5","lb");
+  if(v){o+=T(430,130,"① 괄호 먼저: 8 + 5 = 13","lbs")+T(430,170,"② 20 − 13 = 7","lbs")+T(430,230,"= 7","lbh")}
+  else{o+=T(430,130,"① 앞에서부터: 20 − 8 = 12","lbs")+T(430,170,"② 12 + 5 = 17","lbs")+T(430,230,"= 17","lbh")}
+  return[o,v?"괄호를 넣었더니 7! 괄호 안을 먼저 계산했어요.":"괄호가 없으면 앞에서부터 계산해서 17이에요. 괄호를 넣어 7을 만들어 보세요."]}];
+const CH=[
+ [[["5/8","3/8","2/8"],0],[["2 2/4","1 2/4","1 3/4"],1],[["1 3/5","3/5","1 2/5"],1]],
+ [[["7/18","7/9","1/9"],1],[["3 9/14","4 2/7","3 2/7"],1],[["2 2/5","1 2/5","1 3/5"],1]],
+ [[["2.5","0.25","0.025"],1],[["0.4","0.04","0.004"],1],[["13.5 m","1.35 m","0.135 m"],1]],
+ [[["0.7","0.65"],0],[["0.035","3.5","35"],1],[["4.2","0.42","0.042"],1]],
+ [[["0.7","0.07","7"],0],[["0.13","1.3","13"],1],[["3.62","4.15","2.62"],1]],
+ [[["0.5","0.05","1.3"],0],[["0.7","1.7","0.07"],0],[["4.35","3.65","3.75"],1]],
+ [[["6","12","24"],1],[["6","12","18"],0],[["10","46","34"],0]]];
+const CHL=["1에서 3/8을 지워 봐요.","1 1/4 + 2/4의 자리로 점을 옮겨요.","칸을 색칠해 0.25를 만들어요.","0.35를 100배 해서 35를 만들어요.","0.8에 0.1씩 더해 1.3을 만들어요.","1.2에서 0.1씩 빼서 0.7을 만들어요.","괄호를 넣어 답을 7로 만들어요."];
+let seen=new Set();
+const OK=[v=>v===3,v=>v===7,v=>v===25,v=>v===4,v=>v===5,v=>v===5,v=>v===1];
+const CHEER=["받아내림 성공!","분수 계산 총정리 완료!","소수 자릿값 완벽!","소수 비교 달인!","소수 덧셈 성공!","소수 뺄셈까지 정복!","5학년 첫날, 4주차 완주!"];
+
+let n=0;
+function today(){const d=new Date(),s=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;return DATES.indexOf(s)}
+function pick(){const m=location.hash.match(/^#day([1-7])$/);if(m)return+m[1]-1;const t=today();return t>=0?t:0}
+function draw(user){const v=+$("sl").value,[svg,cap]=DRAW[n](v);$("svg").innerHTML=svg;$("cap").innerHTML=cap;
+  
+  if(user&&OK[n](v)){const st=S(DATES[n]);if(!st.star){st.star=1;save(DATES[n]);renderAll()}}}
+function show(){
+  n=pick();const d=D[n],dt=DATES[n].split("-");
+  $("days").innerHTML=D.map((x,i)=>`<a href="#day${i+1}" ${i===n?'aria-current="page"':""}>${+DATES[i].slice(8)}일 ${WD[i]}</a>`).join("");
+  $("kick").textContent=`4주차 · ${d.u} · ${+dt[1]}월 ${+dt[2]}일 ${WD[n]}요일`;$("title").textContent=d.t;$("intro").textContent=d.i;
+  const sl=$("sl");sl.min=d.sl[1];sl.max=d.sl[2];sl.step=1;sl.value=d.sl[3];$("slLabel").textContent=d.sl[0];
+  $("story").innerHTML=d.s.map(p=>`<p>${esc(p).replace(/\[(.+?)\]/g,'<span class="key">$1</span>')}</p>`).join("");
+  $("rule").textContent=d.r;
+  $("do").innerHTML=d.d.map(x=>`<li>${esc(x)}</li>`).join("");
+  $("qs").innerHTML=d.q.map((q,i)=>`<div class="item" data-q="${i}"><span class="tag ${i===2?"t3":""}">${esc(q[0])}</span><p>${esc(q[1])}</p><div class="chs">${CH[n][i][0].map((c,j)=>`<button type="button" class="ch" data-j="${j}">${esc(c)}</button>`).join("")}</div><p class="fb" aria-live="polite"></p><p class="ans" hidden>${esc(q[2])}</p></div>`).join("");
+  $("mission").textContent=d.m;$("tip").textContent=d.tip;
+  document.title=`수학 레터 ${dt[1]|0}/${dt[2]|0}`;
+  seen=new Set();{const x=ST[DATES[n]],v=x&&x.ans||"";$("mAns").value=v;$("mAns").dataset.k=DATES[n]+"|"+v}$("mMsg").textContent="";draw();renderAll();$("yay").textContent="";
+}
+const LK="mathLetterLog";let ST={},dbRef=null,dbOn=false,synced=false;
+const num=(x,a)=>{x=+x;return Number.isFinite(x)&&x>=0?Math.min(x,a):0};
+const clean=x=>({star:x.star?1:0,q:[0,1,2].map(i=>num(Array.isArray(x.q)?x.q[i]:0,2)|0),wrong:[0,1,2].map(i=>num(Array.isArray(x.wrong)?x.wrong[i]:0,99)|0),mission:x.mission?1:0,ans:typeof x.ans==="string"?x.ans.slice(0,1000):"",done:x.done?1:0,doneAt:num(x.doneAt,9e15),t:num(x.t,9e15)});
+try{const o=JSON.parse(localStorage.getItem(LK)||"{}")||{};for(const k of DATES)if(o[k])ST[k]=clean(o[k])}catch(e){}
+const S=k=>ST[k]||(ST[k]={star:0,q:[0,0,0],wrong:[0,0,0],mission:0,ans:"",done:0,doneAt:0,t:0});
+const writing={};
+async function save(k){ST[k].t=Date.now();try{let o={};try{o=JSON.parse(localStorage.getItem(LK)||"{}")||{}}catch(x){}
+  // keep the other weeks: this page only holds its own 7 days
+  if(typeof o!=="object"||Array.isArray(o))o={};Object.assign(o,ST);localStorage.setItem(LK,JSON.stringify(o))}catch(e){}
+  if(!dbRef)return;if(writing[k]){writing[k]=2;return}
+  try{do{writing[k]=1;await dbRef.doc(k).set(clean(ST[k]))}while(writing[k]===2);dbOn=true}catch(e){if(e&&e.code==="unavailable"){}else{dbRef=null}dbOn=false}
+  writing[k]=0;renderLog()}
+const fmt=t=>{const d=new Date(t);return `${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`};
+const firstOk=x=>x?x.q.filter(v=>v===1).length:0;
+const stars=x=>x?(x.star?1:0)+firstOk(x):0;
+function renderLog(){
+  $("logB").innerHTML=DATES.map((k,i)=>{const x=ST[k];return `<tr><td>${+k.slice(5,7)}/${+k.slice(8)} ${WD[i]}</td><td>${x&&x.done?"✓ "+fmt(x.doneAt):"–"}</td><td>${x&&x.star?"✓":"–"}</td><td class="n">${x&&x.q.some(Boolean)?firstOk(x)+" / "+x.q.filter(Boolean).length:"–"}</td><td>${x&&x.mission?"✓":"–"}</td></tr>`}).join("");
+  $("answers").innerHTML=DATES.map((k,i)=>{const x=ST[k];return x&&x.ans?`<p><b>${+k.slice(5,7)}/${+k.slice(8)} ${WD[i]} · ${esc(D[i].t)}</b><br>${esc(x.ans)}</p>`:""}).join("")||'<p class="src">아직 남긴 답이 없어요.</p>';
+  $("src").textContent="기록은 이 태블릿에만 저장돼요. 수학 홈의 ‘이번 주 기록 보기’에서 한 주를 모아 볼 수 있어요."}
+function renderAll(){const k=DATES[n],st=S(k);
+  $("chal").classList.toggle("won",!!st.star);$("chal").textContent=(st.star?"★ 도전 성공! ":"☆ 그림 도전: ")+CHL[n];
+  document.querySelectorAll("#qs .item").forEach(el=>{const i=+el.dataset.q,r=st.q[i],c=CH[n][i][1];if(!r)return;
+    el.querySelectorAll(".ch").forEach(b=>{b.classList.toggle("right",+b.dataset.j===c);b.disabled=true});
+    const fb=el.querySelector(".fb");fb.className="fb ok";fb.textContent=r===1?"정답! 한 번에 맞혔어요 ★":"정답! 다시 생각해서 맞혔어요";el.querySelector(".ans").hidden=false});
+  const qd=st.q.filter(Boolean).length,ready=st.star&&qd===3&&st.mission;
+  $("mBtn").setAttribute("aria-pressed",!!st.mission);$("mBtn").textContent=st.mission?"✓ 답 고쳐서 다시 저장":"미션 답 남기기";
+  if(document.activeElement!==$("mAns")&&$("mAns").dataset.k!==k+"|"+st.ans){$("mAns").value=st.ans||"";$("mAns").dataset.k=k+"|"+st.ans}
+  const b=$("doneBtn");b.disabled=!ready&&!st.done;b.setAttribute("aria-pressed",!!st.done);b.textContent=st.done?"✓ 다 했어요":"오늘 레터 다 했어요!";
+  const left=[];if(!st.star)left.push("그림 도전");if(qd<3)left.push(`문제 ${3-qd}개`);if(!st.mission)left.push("미션");
+  $("left").textContent=st.done?`${fmt(st.doneAt)}에 끝냈어요. 오늘 별 ${stars(st)}개!`:left.length?"남은 것: "+left.join(", "):"모두 끝! 버튼을 눌러요.";
+
+  $("stamps").innerHTML=DATES.map((d,i)=>{const x=ST[d],on=x&&x.done;return `<div class="st${on?" on":""}${i===n?" now":""}">${on?stars(x)+"★":WD[i]}</div>`}).join("");
+  let c=0;for(let i=n;i>=0&&ST[DATES[i]]&&ST[DATES[i]].done;i--)c++;
+  const tot=DATES.reduce((a,d)=>a+stars(ST[d]),0),all=DATES.every(d=>ST[d]&&ST[d].done);
+  $("streak").textContent=all?`4주차 완주 배지 획득! 이번 주 별 ${tot}개`:`이번 주 별 ${tot}개`+(c>=2?` · ${c}일 연속!`:"");
+  document.querySelectorAll(".days a").forEach((a,i)=>a.classList.toggle("ok",!!(ST[DATES[i]]&&ST[DATES[i]].done)));
+  $("bar").innerHTML=[["그림 ★",st.star],[`문제 ${qd}/3`,qd===3],["미션",st.mission],["다 했어요",st.done]].map(([t,o])=>`<i class="${o?"ok":""}">${o?"✓ ":""}${t}</i>`).join("");
+  renderLog()}
+$("qs").addEventListener("click",e=>{const b=e.target.closest(".ch");if(!b||b.disabled)return;const el=b.closest(".item"),i=+el.dataset.q,j=+b.dataset.j,k=DATES[n],st=S(k);
+  if(j===CH[n][i][1]){st.q[i]=st.wrong[i]?2:1;save(k);renderAll()}
+  else{st.wrong[i]++;b.classList.add("wrong");b.disabled=true;const fb=el.querySelector(".fb");fb.className="fb no";fb.textContent="아쉬워요! 그림과 이야기를 다시 보고 한 번 더.";save(k)}});
+$("mBtn").addEventListener("click",()=>{const k=DATES[n],st=S(k),v=$("mAns").value.trim().slice(0,1000);
+  if(v.length<5){$("mMsg").textContent="조금 더 자세히 적어 볼까요?";$("mAns").focus();return}
+  st.ans=v;st.mission=1;$("mAns").dataset.k=k+"|"+v;$("mMsg").textContent="저장했어요!";save(k);renderAll()});
+$("mAns").addEventListener("input",()=>{$("mMsg").textContent=""});
+$("doneBtn").addEventListener("click",()=>{const k=DATES[n],st=S(k);if(st.done){st.done=0;st.doneAt=0;$("yay").textContent=""}else{st.done=1;st.doneAt=Date.now();$("yay").textContent=CHEER[n]}save(k);renderAll()});
+
+
+$("sl").addEventListener("input",()=>draw(true));
+addEventListener("hashchange",()=>{show();try{scrollTo(0,0)}catch(e){}});
+show();
+}
+</script>
+</body>
+</html>

@@ -20,7 +20,14 @@ window.MATH_LETTERS=[
  {date:"2026-12-24",href:"week3.html#day4",title:"만, 억, 조 한 번에 읽기",topic:"큰 수 · 만과 억과 조",st:["🌏","지구"]},
  {date:"2026-12-25",href:"week3.html#day5",title:"뛰어 세기와 크기 비교",topic:"큰 수 · 뛰어 세기와 비교",st:["🐸","개구리"]},
  {date:"2026-12-26",href:"week3.html#day6",title:"분모가 같은 분수의 덧셈과 뺄셈",topic:"분수 · 진분수의 덧셈과 뺄셈",st:["🍕","피자"]},
- {date:"2026-12-27",href:"week3.html#day7",title:"대분수의 덧셈과 받아올림",topic:"분수 · 대분수의 덧셈",st:["🍫","초콜릿"]}
+ {date:"2026-12-27",href:"week3.html#day7",title:"대분수의 덧셈과 받아올림",topic:"분수 · 대분수의 덧셈",st:["🍫","초콜릿"]},
+ {date:"2026-12-28",href:"week4.html#day1",title:"1에서 빼기와 받아내림",topic:"분수 · 분수의 뺄셈",st:["🎗️","리본"]},
+ {date:"2026-12-29",href:"week4.html#day2",title:"분수 덧셈·뺄셈 총정리",topic:"분수 · 복습",st:["🧮","주판"]},
+ {date:"2026-12-30",href:"week4.html#day3",title:"소수 두 자리, 세 자리",topic:"소수 · 소수 두·세 자리",st:["🔟","백 칸"]},
+ {date:"2026-12-31",href:"week4.html#day4",title:"소수 크기 비교와 10배, 1/10",topic:"소수 · 크기 비교와 자릿값",st:["🔍","돋보기"]},
+ {date:"2027-01-01",href:"week4.html#day5",title:"소수의 덧셈",topic:"소수 · 소수의 덧셈",st:["🎍","새해"]},
+ {date:"2027-01-02",href:"week4.html#day6",title:"소수의 뺄셈",topic:"소수 · 소수의 뺄셈",st:["📏","줄자"]},
+ {date:"2027-01-03",href:"week4.html#day7",title:"어느 것부터 계산할까?",topic:"5학년 · 자연수의 혼합 계산",st:["🧩","괄호"]}
 ];
 window.MLT={
  ymd(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`},
