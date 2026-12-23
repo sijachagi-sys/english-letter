@@ -1,4 +1,4 @@
-window.ASSET_V="12232100";
+window.ASSET_V="12232140";
 // Letter schedule: one entry per day. Dates are local (Korea) dates.
 // Weekly rule (from 12월 2주차): 학원 단어 목록이 오면 vocab-<시험일>.html 하나에 4일치를 만든다.
 //   화·목·토 = 단어 레터(20개면 7/7/6개씩 나눔), 일 = 20개 전체 복습(시험 전날), 월·수·금 = 자유 주제 레터.
@@ -26,7 +26,12 @@ window.LETTERS=[
  {date:"2026-12-24",href:"vocab-jan6.html#day2",title:"A Night at the Cinema",topic:"학원 단어 2"},
  {date:"2026-12-25",href:"week1.html#day8",title:"Reindeer of the Far North",topic:"동물과 서식지 · 크리스마스"},
  {date:"2026-12-26",href:"vocab-jan6.html#day3",title:"Winter Thunder in the Countryside",topic:"학원 단어 3"},
- {date:"2026-12-27",href:"vocab-jan6.html#day4",title:"Our Family Film",topic:"학원 단어 전체 복습"}
+ {date:"2026-12-27",href:"vocab-jan6.html#day4",title:"Our Family Film",topic:"학원 단어 전체 복습"},
+ {date:"2026-12-29",href:"vocab-jan6r.html#day1",title:"The Lost Purse",topic:"학원 단어 복습 1"},
+ {date:"2026-12-31",href:"vocab-jan6r.html#day2",title:"Our Class Movie",topic:"학원 단어 복습 2"},
+ {date:"2027-01-02",href:"vocab-jan6r.html#day3",title:"Snow Camp",topic:"학원 단어 복습 3"},
+ {date:"2027-01-03",href:"vocab-jan6r.html#day4",title:"The New Year Talent Night",topic:"학원 단어 전체 복습"},
+ {date:"2027-01-05",href:"vocab-jan6r.html#day5",title:"Ready for Test Day",topic:"학원 단어 전체 복습 · 시험 전날"}
 ];
 // Sticker book: one sticker per letter, in schedule order.
 window.STICKERS=[["🐻‍❄️","북극곰"],["🌲","전나무"],["🚀","로켓"],["🦉","부엉이"],["🦆","오리"],["🐙","문어"],["🐝","꿀벌"],["🐢","거북이"],["🦋","제왕나비"],["🐧","펭귄"],["🌋","화산"],["🐬","돌고래"],["🦒","기린"],["🐋","고래"],["🌵","선인장"],["🦊","여우"],["🪐","토성"],["🐸","개구리"],["🦔","고슴도치"],["🌈","무지개"],["🦈","상어"],["🐿️","다람쥐"],["🌻","해바라기"],["🦜","앵무새"],["🐊","악어"],["🦀","게"],["🐞","무당벌레"],["🦚","공작"]];
