@@ -36,9 +36,10 @@ function flush(){if(!base)return;var ks=Object.keys(dirty);dirty={};if(!ks.lengt
   setState("saving");
   b.commit().then(function(){setState("ok")},function(e){ks.forEach(function(k){dirty[k]=1});setState(e&&e.code==="permission-denied"?"err":"offline");setTimeout(schedule,15000)})}
 
-// 수학 레터 기록은 날짜별로 더 최근 것을 골라 합쳐요(두 기기에서 다른 날을 했을 때 둘 다 남게).
+// 수학·과학 레터 기록은 날짜별로 더 최근 것을 골라 합쳐요(두 기기에서 다른 날을 했을 때 둘 다 남게).
 var MERGE={mathLetterLog:function(a,b){var x,y;try{x=JSON.parse(a)||{};y=JSON.parse(b)||{}}catch(e){return null}
   var o={},k;for(k in x)o[k]=x[k];for(k in y)if(!o[k]||((y[k]&&y[k].t)||0)>((o[k]&&o[k].t)||0))o[k]=y[k];return JSON.stringify(o)}};
+MERGE.sciLetterLog=MERGE.mathLetterLog; // 과학 레터도 같은 방식으로 합쳐요.
 
 function put(k,v){applying=1;try{v===null?oRem.call(LS,k):oSet.call(LS,k,v)}catch(e){}applying=0}
 function onKv(snap){var seen={};

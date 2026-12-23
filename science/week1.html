@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과학 레터 1주차</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+/* Science letter: same frame as the math letter, in violet; 3 letters a week (Mon, Wed observe, Fri experiment) */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14213d;--soft:#4b5a7a;--blue:#5a3ea6;--paper:#f8f5ff;--grid:#e8e0fa;--line:#ddd3f2;--coral:#ff5a3c;--sun:#ffc83d;--card:#ffffff}
+@supports (color:light-dark(#000,#fff)){:root{--bg:light-dark(#ffffff,#0e1526);--ink:light-dark(#14213d,#e6ecfa);--soft:light-dark(#4b5a7a,#a8b5d4);--paper:light-dark(#f8f5ff,#1a1533);--grid:light-dark(#e8e0fa,#2a2150);--line:light-dark(#ddd3f2,#3a2f60);--card:light-dark(#ffffff,#141f38)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,44px);padding-inline:max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+header{background:var(--blue);color:#fff;padding-bottom:20px}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.days a{color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 14px;font-weight:700;font-size:15px;min-height:40px;line-height:24px}
+.days a[aria-current]{background:var(--sun);border-color:var(--sun);color:#2a1e00}
+.days a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.kick{margin:0 0 6px;color:#ffe39a;font-weight:700}
+h1{font:400 clamp(32px,6vw,48px)/1.1 Jua,sans-serif;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;max-width:60ch;color:#e6defa}
+.scene{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid var(--line)}
+.scene .wrap{padding:18px 0 22px}
+.fig{position:relative;width:100%;aspect-ratio:860/300;min-height:200px}
+.fig svg{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible}
+.ln{stroke:var(--ink);stroke-width:4;stroke-linecap:round;fill:none}
+.hot{stroke:var(--coral);stroke-width:5;stroke-linecap:round;fill:none}
+.dash{stroke:var(--soft);stroke-width:2.5;stroke-dasharray:7 7;fill:none}
+.mk{stroke:var(--coral);stroke-width:3;fill:none}
+.sh{fill:rgba(90,62,166,.12);fill:light-dark(rgba(90,62,166,.12),rgba(120,160,255,.16));stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.dot{fill:var(--coral)}
+.grid{stroke:light-dark(#e3e8f0,#2a3446);stroke-width:1.5}
+.box{fill:none;stroke:var(--soft);stroke-width:2.5;stroke-dasharray:6 6}.box.on{stroke:var(--coral);stroke-width:4;stroke-dasharray:none;fill:rgba(255,120,90,.06)}
+.ov{fill:rgba(90,62,166,.10);stroke:none}
+.hotfill{fill:rgba(255,120,90,.15)}
+.lb{fill:var(--ink);font:400 24px Jua,sans-serif}
+.lbs{fill:var(--soft);font:700 17px "Noto Sans KR",sans-serif}
+.lbh{fill:var(--coral);font:400 26px Jua,sans-serif}
+.ctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
+.ctl label{font-weight:700;white-space:nowrap}
+input[type=range]{flex:1 1 220px;height:44px;accent-color:var(--coral);cursor:pointer}
+input[type=range]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cap{margin:8px 0 0;font:400 clamp(19px,2.6vw,22px)/1.45 Jua,sans-serif;min-height:2.9em;color:var(--ink)}
+.cap ul{list-style:none;padding:0;margin:4px 0 0;font:15px/1.6 "Noto Sans KR",sans-serif}
+.cap li b{display:inline-block;width:1.6em;color:var(--coral)}
+.cap li.no{color:var(--soft)}
+.cap li.no b{color:var(--soft)}
+h2{font:400 clamp(25px,4vw,32px)/1.15 Jua,sans-serif;margin:0 0 10px;color:var(--blue)}
+:root[data-theme=dark] h2{color:#c9b8ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#c9b8ff}}
+.part{border-top:1px solid var(--line)}
+.story{font-size:17px;max-width:64ch;margin:0}
+.story p{margin:0 0 12px}
+.key{background:linear-gradient(transparent 58%,#ffe08a 58%);background:linear-gradient(transparent 58%,light-dark(#ffe08a,#6b5410) 58%);font-weight:700;padding:0 2px}
+.rule{background:var(--paper);border-left:6px solid var(--blue);border-radius:0 14px 14px 0;padding:16px 18px;font-size:18px;font-weight:700;margin:0}
+.do{margin:0;padding-left:1.4em}
+.do li{margin:6px 0}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.item p{margin:0;font-size:17px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:6px;background:var(--paper);color:var(--blue);border:1px solid var(--line)}
+.tag.t3{background:var(--coral);color:#fff;border-color:var(--coral)}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--blue);font-weight:700;min-height:32px}
+:root[data-theme=dark] summary{color:#c9b8ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) summary{color:#c9b8ff}}
+summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.ans{margin:6px 0 0!important;color:var(--soft)}
+.mission{background:var(--sun);color:#2a1e00}
+.mission h2{color:#2a1e00!important}
+.mission p{margin:0 0 10px;font-size:17px;max-width:64ch}
+.mission .send{font-weight:700;margin:0}
+.hint{font-size:14px;color:var(--soft);margin:10px 0 0}
+@media(prefers-reduced-motion:no-preference){.fig svg .hot{transition:stroke .2s}}
+@media(max-width:600px){.lb{font-size:28px}.lbs{font-size:20px}}
+.done{background:var(--blue);color:#fff;text-align:center}
+.done h2{color:#fff!important}
+.done p{margin:0 auto 14px;max-width:52ch}
+.chal{margin:0 0 4px;font-weight:700;color:var(--blue)}
+.chal.won{color:var(--coral)}
+.chs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ch{font:700 16px "Noto Sans KR",sans-serif;min-height:44px;padding:6px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ch:hover:not(:disabled){border-color:var(--blue)}
+.ch:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.ch.right{background:#1f9d55;border-color:#1f9d55;color:#fff;opacity:1}
+.ch.wrong{opacity:.45;text-decoration:line-through}
+.ch:disabled{cursor:default}
+.fb{min-height:1.5em;font-weight:700;margin:8px 0 0!important}
+.fb.ok{color:#1f9d55}.fb.no{color:var(--coral)}
+.mission textarea{display:block;width:100%;margin:10px 0 0;font:17px/1.55 "Noto Sans KR",sans-serif;border:2px solid #2a1e00;border-radius:14px;padding:12px;background:#fffdf3;color:#2a1e00;min-height:110px;resize:vertical}
+.mission textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+#mMsg{font-weight:700}
+.answers{margin:14px 0 0}
+.answers p{margin:0 0 10px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mbtn{font:700 17px "Noto Sans KR",sans-serif;min-height:52px;padding:0 22px;border-radius:999px;border:2px solid #2a1e00;background:transparent;color:#2a1e00;cursor:pointer;margin-top:6px}
+.mbtn[aria-pressed=true]{background:#2a1e00;color:var(--sun)}
+.mbtn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.big:disabled{opacity:.55;cursor:not-allowed}
+.left{font-size:15px;color:#e6defa;margin:10px auto 0!important}
+.stamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:240px;margin:18px auto 0}
+.st{aspect-ratio:1;min-height:38px;border-radius:50%;border:2px dashed rgba(255,255,255,.5);display:grid;place-items:center;font:400 clamp(13px,2.4vw,16px)/1.1 Jua,sans-serif;color:rgba(255,255,255,.8)}
+.st.on{background:var(--sun);border:2px solid var(--sun);color:#2a1e00}
+.st.now{box-shadow:0 0 0 3px #fff}
+.streak{margin:10px auto 0!important;font-weight:700;color:#ffe39a}
+.bar{position:sticky;bottom:0;background:var(--blue);color:#fff;padding:8px max(5vw,16px);z-index:5;border-top:1px solid rgba(255,255,255,.2)}
+.bar .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:700}
+.bar i{font-style:normal;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.15);white-space:nowrap}
+.bar i.ok{background:var(--sun);color:#2a1e00}
+.log{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px;min-width:420px}
+.log th,.log td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.log td.n{text-align:right}
+.src{font-size:13px;color:var(--soft);margin:8px 0 0}
+.big{font:400 clamp(22px,4vw,28px)/1 Jua,sans-serif;min-height:60px;padding:0 32px;border-radius:999px;border:0;background:var(--sun);color:#2a1e00;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.big:focus-visible,.alt:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.big[aria-pressed=true]{background:#fff;color:var(--blue)}
+.scroll{overflow-x:auto}
+.alt{font:700 16px "Noto Sans KR",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer;margin-top:12px}
+.yay{font:400 clamp(20px,3vw,24px)/1.4 Jua,sans-serif;min-height:1.4em;margin:14px 0 0!important}
+.days a.ok::after{content:" ✓"}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px}
+.topnav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;min-height:36px}
+.topnav a:hover,.topnav a:focus-visible{background:rgba(255,255,255,.28);outline:none}
+@media(prefers-reduced-motion:no-preference){.big[aria-pressed=true]{animation:pop .4s}@keyframes pop{50%{transform:scale(1.08)}}}
+</style>
+<script src="../cloud.js?v=12232100"></script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <nav class="topnav" aria-label="레터 이동"><a href="index.html">← 뒤로</a><a href="../start.html">오늘의 레터</a></nav>
+  <nav class="days" id="days" aria-label="요일"></nav>
+  <p class="kick" id="kick"></p>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+</div></header>
+
+<section class="scene band" aria-label="움직이는 그림"><div class="wrap">
+  <div class="fig"><svg id="svg" viewBox="0 0 860 300" role="img" aria-labelledby="cap"></svg></div>
+  <p class="chal" id="chal"></p>
+  <div class="ctl"><label for="sl" id="slLabel"></label><input type="range" id="sl"></div>
+  <div class="cap" id="cap" aria-live="polite"></div>
+</div></section>
+
+<main>
+<section class="band"><div class="wrap">
+  <h2>오늘의 이야기</h2>
+  <div class="story" id="story"></div>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2>오늘의 한 문장</h2>
+  <p class="rule" id="rule"></p>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2 id="doH">오늘의 관찰</h2>
+  <p id="need"></p>
+  <ol class="do" id="do"></ol>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2>문제 3개</h2>
+  <div id="qs"></div>
+</div></section>
+
+<section class="band mission"><div class="wrap">
+  <h2>오늘의 미션</h2>
+  <p id="mission"></p>
+  <label class="send" for="mAns">관찰이나 실험을 하고, 본 것과 알게 된 것을 아래에 적어요. 엄마·아빠가 꼭 읽어 볼 거예요!</label>
+  <textarea id="mAns" maxlength="1000" rows="4" placeholder="예: 본 것, 달라진 점, 알게 된 점을 적어요."></textarea>
+  <div class="mrow"><button type="button" class="mbtn" id="mBtn" aria-pressed="false">미션 답 남기기</button><span id="mMsg" aria-live="polite"></span></div>
+</div></section>
+
+<section class="band done"><div class="wrap">
+  <h2>오늘 레터 끝!</h2>
+  <p>그림 도전, 문제 3개, 미션을 모두 하면 버튼이 열려요.</p>
+  <button type="button" class="big" id="doneBtn" aria-pressed="false" disabled>오늘 레터 다 했어요!</button>
+  <p class="left" id="left"></p>
+  <p class="yay" id="yay" aria-live="polite"></p>
+  <div class="stamps" id="stamps"></div>
+  <p class="streak" id="streak"></p>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <details><summary>부모님께</summary><p id="tip"></p>
+    <p class="src">참고: <span id="srcs"></span></p>
+    <h3 style="margin:16px 0 0;font:400 20px Jua,sans-serif">이번 주 기록</h3>
+    <div class="scroll"><table class="log"><thead><tr><th>날짜</th><th>완료</th><th>그림</th><th>한 번에 정답</th><th>미션</th></tr></thead><tbody id="logB"></tbody></table></div>
+    <h3 style="margin:16px 0 0;font:400 20px Jua,sans-serif">미션 답</h3>
+    <div class="answers" id="answers"></div>
+    <p class="src" id="src">기록은 이 태블릿에만 저장돼요.</p>
+  </details>
+  <p class="hint">과학 레터는 월·수·금에 나와요. 4학년 2학기 단원을 복습한 뒤 1월 15일부터 5학년 1학기를 시작해요. 단원 순서는 학교 교과서와 다를 수 있어요.</p>
+</div></section>
+</main>
+<div class="bar" aria-label="오늘 진행"><div class="in" id="bar"></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R=Math.PI/180,f=n=>Math.round(n*10)/10;
+const L=(a,b,c,d,k="ln")=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" class="${k}"/>`;
+const T=(x,y,t,k="lb",a="middle")=>`<text x="${x}" y="${y}" class="${k}" text-anchor="${a}" dominant-baseline="middle">${t}</text>`;
+const P=(p,k="sh")=>`<polygon points="${p.map(q=>q.join(",")).join(" ")}" class="${k}"/>`;
+const sq=(x,y,ux,uy,vx,vy,s=16)=>`<path d="M${x+ux*s} ${y+uy*s} L${x+ux*s+vx*s} ${y+uy*s+vy*s} L${x+vx*s} ${y+vy*s}" class="mk"/>`;
+const chev=(x,y,dx,n=1)=>{let o="";for(let i=0;i<n;i++){const cx=x+i*14;o+=`<path d="M${cx-7} ${y-9} L${cx+5} ${y} L${cx-7} ${y+9}" class="mk"/>`}return o};
+const cen=p=>[p.reduce((s,q)=>s+q[0],0)/p.length,p.reduce((s,q)=>s+q[1],0)/p.length];
+const inward=(q,c,d=40)=>{const dx=c[0]-q[0],dy=c[1]-q[1],l=Math.hypot(dx,dy);return[q[0]+dx/l*d,q[1]+dy/l*d]};
+
+const DATES=["2026-12-28","2026-12-30","2027-01-01"];
+const WD=DATES.map(s=>"일월화수목금토"[new Date(s+"T12:00:00").getDay()]);
+const D=[
+{u:"밤하늘 관찰",k:"관찰",t:"달은 왜 모양이 바뀔까?",i:"지난주에는 둥글던 달이 왜 점점 홀쭉해질까요?",
+ sl:["음력 날짜",1,30,20],
+ s:["지난 12월 24일에는 둥근 [보름달]이 떴어요. 그런데 오늘 밤 달은 한쪽이 조금 깎인 모양이에요. 누가 달을 잘라 먹은 걸까요?","달은 스스로 빛을 내지 않아요. [햇빛을 받은 쪽만 밝게] 보여요. 달이 지구 둘레를 도는 동안 우리가 보는 밝은 부분의 크기가 달라져요. 달은 늘 공처럼 둥근데 보이는 모양만 바뀌는 거예요.","모양에는 이름이 있어요. 가느다란 [초승달], 오른쪽이 밝은 [상현달], 둥근 [보름달], 왼쪽이 밝은 [하현달], 다시 가느다란 [그믐달] 순서예요. 보름달에서 다음 보름달까지는 [약 30일]이 걸려요. 그림에서 날짜를 움직여 상현달을 찾아보세요."],
+ r:"달은 햇빛을 받은 쪽만 밝게 보여요. 달이 지구 둘레를 돌면서 보이는 모양이 약 30일마다 되풀이돼요.",
+ need:"귤이나 작은 공 1개, 손전등(휴대폰 불빛도 돼요)",
+ d:["방을 어둡게 하고 손전등을 책상 위에 켜 둬요. 손전등이 해예요.","귤을 손에 들고 팔을 앞으로 쭉 뻗어요. 귤이 달이고 내 머리가 지구예요.","귤을 머리보다 조금 높이 들고 제자리에서 천천히 한 바퀴 돌아요.","도는 동안 귤의 밝은 부분이 어떻게 달라지는지 봐요. 손전등 불빛은 똑바로 쳐다보지 않아요."],
+ q:[["쉬움","우리나라에서 볼 때 오른쪽 반이 밝은 반달의 이름은?","상현달이에요. 음력 7~8일쯤 볼 수 있어요. 왼쪽 반이 밝으면 하현달이에요."],["보통","보름달을 본 뒤 다음 보름달을 보려면 며칠쯤 기다려야 할까요?","약 30일이에요. 더 정확히는 29.5일쯤이에요."],["생각","달의 모양이 달라 보이는 까닭은 무엇일까요?","달이 지구 둘레를 돌면서 햇빛을 받은 부분이 우리에게 다르게 보이기 때문이에요. 지구 그림자가 달을 가리는 일은 따로 '월식'이라고 해요."]],
+ m:"귤을 들고 한 바퀴 돌 때 밝은 부분이 어떻게 달라졌나요? 손전등을 마주 볼 때와 등지고 섰을 때를 나눠서 아래 칸에 적어요.",
+ tip:"오늘 달은 밤 10시 20분쯤 떠서 아이가 보기에는 늦어요(서울 기준 계산값). 날이 맑으면 내일(12/29) 아침 8시쯤 남서쪽 하늘에서 왼쪽이 밝은 달을 볼 수 있어요. '지구 그림자 때문에 모양이 바뀐다'는 오해가 흔하니 귤을 돌릴 때 그림자가 어느 쪽에 생기는지 함께 물어봐 주세요. 귤이 머리 그림자에 들어가면 조금 더 높이 들게 해 주세요.",
+ src:[["달의 위상과 주기, 12월 날짜 (Star Walk)","https://starwalk.space/ko/moon-calendar"]]},
+{u:"밤하늘 관찰",k:"관찰",t:"별을 보고 북쪽을 찾는다고?",i:"나침반도 휴대폰도 없던 옛날 뱃사람들은 어떻게 길을 찾았을까요?",
+ sl:["몇 배만큼 갈까요?",0,7,1],
+ s:["밤바다에는 길도 표지판도 없어요. 옛날 뱃사람들은 [북극성]을 찾았어요. 북극성은 언제나 [북쪽] 하늘에 있어서 북극성을 바라보고 서면 앞이 북쪽이에요.","북극성은 하늘에서 가장 밝은 별이 아니라서 별자리의 도움이 필요해요. 국자 모양 [북두칠성]에서 국자 끝의 두 별을 이어요. 그 길이의 [약 5배]만큼 더 가면 북극성이 나와요. 북두칠성이 안 보이면 W 모양 [카시오페이아자리]로도 찾을 수 있어요.","밤하늘에서 반짝이는 게 모두 별은 아니에요. [별]은 스스로 빛을 내고 금성이나 목성 같은 [행성]은 달처럼 햇빛을 받아 빛나요. 그림에서 화살표를 늘려 북극성을 찾아보세요."],
+ r:"북두칠성의 국자 끝 두 별을 잇고 그 길이의 약 5배만큼 가면 북극성이 있어요. 북극성이 있는 쪽이 북쪽이에요.",
+ need:"종이, 연필, 자",
+ d:["방의 불을 끄고 창문 앞에서 눈이 어둠에 익숙해지게 2분쯤 기다려요. 밤에 혼자 밖에 나가지 않아요.","5분 동안 하늘을 보며 보이는 별을 세고 가장 밝은 별에 동그라미를 쳐서 종이에 그려요.","흐려서 별이 안 보이면 위 그림의 북두칠성을 종이에 점 7개로 옮겨 그려요.","국자 끝 두 별 사이를 자로 재고 5배만큼 간 곳에 북극성을 그려요."],
+ q:[["쉬움","북극성이 있는 쪽은 어느 쪽일까요?","북쪽이에요. 북극성을 바라보면 오른쪽이 동쪽, 왼쪽이 서쪽이에요."],["보통","북두칠성이 건물에 가려 안 보일 때 북극성을 찾게 도와주는 별자리는?","카시오페이아자리예요. 북극성을 가운데 두고 북두칠성의 거의 반대쪽에 있어요."],["생각","별과 행성은 무엇이 다를까요?","별은 스스로 빛을 내고 행성은 햇빛을 받아 빛나요."]],
+ m:"창밖에서 별을 몇 개 찾았나요? 가장 밝은 별이 어디쯤 있었는지도 적어요. 별이 안 보였다면 국자 끝 두 별 사이의 길이와 그 5배가 몇 cm인지 아래 칸에 적어요.",
+ tip:"요즘 저녁 8~9시에는 북두칠성이 땅 가까이 낮게 있어 건물에 가리기 쉽고, 카시오페이아자리는 북서쪽 하늘 높이 있어요(서울 기준 계산값). 그림은 한밤중의 북쪽 하늘이에요. 창이 북쪽이 아니어도 괜찮아요. 오늘은 별을 5분 동안 바라보는 것만으로 충분해요.",
+ src:[["북극성 찾는 법 (NASA, 영어)","https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/"]]},
+{u:"생물과 환경",k:"실험",t:"콩은 언제 싹을 틔울까?",i:"부엌에 있는 마른 콩은 왜 싹이 안 날까요? 새해 첫날, 콩을 깨워 봐요.",
+ sl:["물의 양",0,10,0],
+ s:["봉지 속 마른 콩은 몇 달이 지나도 그대로예요. 죽은 게 아니라 [싹 틀 때를 기다리는] 거예요. 무엇이 콩을 깨울까요?","콩처럼 살아 있는 것을 [생물 요소], 물, 공기, 햇빛, 온도처럼 살아 있지 않은 것을 [비생물 요소]라고 해요. 콩이 싹 트려면 [물과 공기, 알맞은 온도]가 필요해요. 살아 있지 않은 것이 살아 있는 콩을 깨우는 셈이에요.","연못이나 숲처럼 생물 요소와 비생물 요소가 서로 영향을 주고받는 곳을 [생태계]라고 해요. 우리 집 화분도 작은 생태계예요. 그림에서 물을 조금씩 부어 콩이 싹 트기 좋은 만큼을 찾아보세요."],
+ r:"생물 요소와 비생물 요소는 서로 영향을 주고받아요. 이 전체를 생태계라고 해요.",
+ need:"마른 콩이나 녹두 10알, 접시 2개, 키친타월, 물, 이름표로 쓸 종이",
+ d:["엄마·아빠와 함께 접시 2개에 키친타월을 깔고 콩을 5알씩 올려요.","한 접시에만 키친타월이 촉촉하게 젖을 만큼 물을 줘요. 다른 접시는 마른 채로 둬요.","'물 있음', '물 없음' 이름표를 붙이고 따뜻한 방 안에 나란히 둬요.","물을 준 접시는 마르지 않게 하루에 한 번 물을 갈아 줘요. 다음 레터가 오는 1월 4일 월요일에 두 접시를 비교해요."],
+ q:[["쉬움","다음 중 비생물 요소는 무엇일까요?","햇빛이에요. 버섯과 지렁이는 살아 있는 생물 요소예요."],["보통","생물 요소와 비생물 요소가 서로 영향을 주고받는 전체를 무엇이라고 할까요?","생태계예요. 숲, 연못, 화분도 생태계예요."],["생각","물이 콩에 주는 영향을 알아보려고 해요. 두 접시에서 무엇을 다르게 해야 할까요?","물만 다르게 해요. 콩의 종류나 두는 곳까지 다르면 무엇 때문에 달라졌는지 알 수 없어요."]],
+ m:"월요일에 두 접시의 콩은 어떤 모습일까요? 내 예상과 그렇게 생각한 까닭을 아래 칸에 적어요.",
+ tip:"준비는 10분이면 돼요. 콩이 물에 푹 잠기면 공기가 모자라 썩기 쉬우니 타월이 촉촉한 정도로만 적셔 주세요. 싹이 트는 데 걸리는 날은 콩의 종류와 방 온도에 따라 달라요. 월요일에 싹이 안 보여도 콩이 불어난 정도를 비교하면 돼요. 실험에 쓴 콩은 먹지 말고 버려 주세요.",
+ src:[["씨의 발아 조건 (글로벌 세계 대백과사전)","https://ko.wikisource.org/wiki/글로벌_세계_대백과사전/생물II·식물·관찰/식물의_생리와_발생/종자식물의_수정과_발생/발_아"]]}];
+// moon phase: day 1..30 of the lunar month, seen from Korea (waxing = right side lit)
+const MOON=(cx,cy,r,a)=>{const c=Math.cos(a),wax=Math.sin(a)>=0,rx=Math.abs(c)*r,B="#0d1430",Y="#ffe9a8";
+  const limb=wax?1:0,term=wax?(c>0?0:1):(c>0?1:0);
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#39406a"/><path d="M${cx} ${cy-r} A${r} ${r} 0 0 ${limb} ${cx} ${cy+r} A${f(rx)} ${r} 0 0 ${term} ${cx} ${cy-r} Z" fill="${Y}"/>`};
+const NIGHT=`<rect x="0" y="0" width="860" height="300" rx="18" fill="#141b3c"/>`;
+const W=(x,y,t,k="lbs",a="middle",c="#e8ecff")=>`<text x="${x}" y="${y}" class="${k}" style="fill:${c}" text-anchor="${a}" dominant-baseline="middle">${t}</text>`;
+const MNAME=v=>v===1?"달이 거의 안 보여요":v<=4?"초승달":v<=6?"상현달이 되어 가요":v<=8?"상현달":v<=13?"점점 둥글어져요":v<=16?"보름달":v<=21?"점점 홀쭉해져요":v<=23?"하현달":v<=26?"그믐달이 되어 가요":v<=28?"그믐달":"달이 거의 안 보여요";
+// real star positions [RA deg, Dec deg], drawn around the pole for a late-December midnight in Korea
+const STAR={dubhe:[165.93,61.75],merak:[165.46,56.38],phecda:[178.46,53.69],megrez:[183.86,57.03],alioth:[193.51,55.96],mizar:[200.98,54.93],alkaid:[206.89,49.31],pol:[37.95,89.26],caph:[2.29,59.15],sche:[10.13,56.54],gam:[14.18,60.72],ruch:[21.45,60.24],seg:[28.6,63.67]};
+const SKY=n=>{const [ra,de]=STAR[n],q=(ra-88)*R,p=(90-de)*7.6;return[f(400+p*Math.sin(q)),f(125-p*Math.cos(q))]};
+const DRAW=[
+ v=>{const a=(v-1)/29.53*2*Math.PI,ex=590,ey=150,o=92,mx=f(ex+o*Math.cos(a)),my=f(ey-o*Math.sin(a));
+  let s=NIGHT+MOON(190,135,92,a)+W(190,262,`음력 ${v}일쯤 · ${MNAME(v)}`,"lb");
+  s+=`<circle cx="${ex}" cy="${ey}" r="${o}" fill="none" stroke="#6673ad" stroke-width="2" stroke-dasharray="6 6"/>`;
+  s+=`<circle cx="${ex}" cy="${ey}" r="24" fill="#3f8fe0"/>`+W(ex,ey+2,"지구","lbs","middle","#fff");
+  s+=`<circle cx="${mx}" cy="${my}" r="15" fill="#39406a"/><path d="M${mx} ${my-15} A15 15 0 0 1 ${mx} ${my+15} Z" fill="#ffe9a8"/>`;
+  s+=`<circle cx="812" cy="150" r="30" fill="#ffc83d"/>`+W(812,152,"해","lbs","middle","#2a1e00");
+  s+=[110,150,190].map(y=>`<path d="M772 ${y} H730 m8 -6 l-8 6 l8 6" stroke="#ffc83d" stroke-width="3" fill="none"/>`).join("");
+  s+=W(640,278,"위에서 내려다본 그림 (실제 크기와 달라요)","lbs","middle","#aab4e0");
+  return[s,v===7||v===8?"상현달을 찾았어요! 우리나라에서 보면 오른쪽 반이 밝아요.":`음력 ${v}일쯤 달이에요. ${v>=14&&v<=16?"해의 반대쪽에 있어서 밝은 쪽이 모두 보여요.":v===1||v>=29?"해와 같은 쪽에 있어서 밝은 쪽이 안 보여요.":"달을 돌려 오른쪽 반이 밝은 상현달을 찾아보세요."}`]},
+ v=>{const p=Object.fromEntries(Object.keys(STAR).map(k=>[k,SKY(k)])),ln=a=>`<polyline points="${a.map(k=>p[k].join(",")).join(" ")}" fill="none" stroke="#7f8dd0" stroke-width="2.5"/>`;
+  let s=NIGHT+ln(["alkaid","mizar","alioth","megrez","dubhe","merak","phecda","megrez"])+ln(["caph","sche","gam","ruch","seg"]);
+  const [x1,y1]=p.merak,[x2,y2]=p.dubhe,g=Math.hypot(p.pol[0]-x2,p.pol[1]-y2),dx=(p.pol[0]-x2)/g,dy=(p.pol[1]-y2)/g,st=g/5;
+  s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ff8a70" stroke-width="5"/>`;
+  if(v){s+=`<line x1="${x2}" y1="${y2}" x2="${f(x2+dx*st*v)}" y2="${f(y2+dy*st*v)}" stroke="#ff8a70" stroke-width="4" stroke-dasharray="9 7"/>`;for(let i=1;i<=v;i++)s+=`<circle cx="${f(x2+dx*st*i)}" cy="${f(y2+dy*st*i)}" r="6" fill="#ff8a70"/>`}
+  for(const k in p)s+=`<circle cx="${p[k][0]}" cy="${p[k][1]}" r="${k==="pol"?(v===5?12:7):6}" fill="${k==="pol"&&v===5?"#ffc83d":"#fff"}"/>`;
+  s+=W(p.mizar[0]+30,p.mizar[1]+4,"북두칠성","lb","start")+W(p.gam[0],p.caph[1]+30,"카시오페이아자리","lbs");
+  if(v===5)s+=W(p.pol[0],p.pol[1]-32,"북극성","lbh","middle","#ffc83d");
+  s+=W(400,280,"↓ 북쪽 땅","lbs","middle","#aab4e0");
+  return[s,v===5?"북극성을 찾았어요! 국자 끝 두 별 사이의 약 5배만큼 떨어져 있어요.":v>5?`${v}배는 너무 멀어요. 북극성을 지나쳤어요.`:v?`${v}배만큼 왔어요. 조금 더 가 볼까요?`:"빨간 선이 국자 끝의 두 별이에요. 화살표를 늘려 보세요."]},
+ v=>{const h=v*7,dry=v<=2,ok=v>=3&&v<=5,by=238;
+  let s=`<path d="M250 70 V${by+12} Q250 268 268 268 H592 Q610 268 610 ${by+12} V70" class="ln"/>`;
+  if(h)s+=`<path d="M252 ${266-h} H608 V${by+12} Q608 266 592 266 H268 Q252 266 252 ${by+12} Z" fill="rgba(70,150,230,.35)"/>`;
+  s+=`<rect x="256" y="246" width="348" height="18" rx="6" fill="#e9e3d6" stroke="#b8ae98" stroke-width="2"/>`;
+  for(let i=0;i<5;i++){const x=300+i*65;
+    if(ok){const g=[0,0,0,34,62,48][v];s+=`<path d="M${x} ${by-8} q-14 ${-g*.5} 0 ${-g}" stroke="#7cc46f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M${x} ${by-8-g} q-20 -16 -24 2 q12 10 24 -2 q20 -16 24 2 q-12 10 -24 -2" fill="#3f9a4a"/>`}
+    s+=`<ellipse cx="${x}" cy="${by}" rx="${dry?13:18}" ry="${dry?10:13}" fill="${v>5?"#a08a5c":"#d9b45b"}" stroke="#8a6a24" stroke-width="2.5"/>`}
+  s+=T(740,120,dry?"너무 말라요":ok?"알맞아요":"너무 많아요","lbh")+T(740,155,"상상 실험","lbs");
+  return[s,v===4?"딱 좋아요! 콩이 물을 먹고 불어나 싹을 틔웠어요.":dry?"물이 모자라서 콩이 아직 자고 있어요. 물을 더 부어 볼까요?":ok?"싹이 트기 시작했어요. 가장 크게 자라는 물의 양을 찾아보세요.":"콩이 물에 잠겨서 공기가 모자라요. 물을 줄여 볼까요?"]}];
+const CH=[
+ [[["그믐달","하현달","상현달"],2],[["약 7일","약 30일","약 100일"],1],[["지구 그림자가 달을 가려서","달이 돌면서 햇빛 받은 부분이 다르게 보여서","달이 빛을 켰다 껐다 해서"],1]],
+ [[["북쪽","남쪽","동쪽"],0],[["오리온자리","사자자리","카시오페이아자리"],2],[["별은 크고 행성은 네모예요","별은 스스로 빛나고 행성은 햇빛을 받아 빛나요","별은 밤에만 있고 행성은 낮에만 있어요"],1]],
+ [[["버섯","햇빛","지렁이"],1],[["생태계","별자리","온도계"],0],[["콩의 종류","접시를 두는 곳","물"],2]]];
+const CHL=["날짜를 움직여 상현달을 찾아요.","화살표를 5배로 늘려 북극성을 찾아요.","콩이 가장 잘 자라는 물의 양을 찾아요."];
+const OK=[v=>v===7||v===8,v=>v===5,v=>v===4];
+const CHEER=["달 박사가 됐어요!","이제 길을 잃어도 북쪽을 찾을 수 있어요!","콩 깨우기 시작! 첫 주 레터를 모두 끝냈어요!"];
+let n=0;
+function today(){const d=new Date(),s=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;return DATES.indexOf(s)}
+function pick(){const m=location.hash.match(/^#day([1-3])$/);if(m)return+m[1]-1;const t=today();return t>=0?t:0}
+function draw(user){const v=+$("sl").value,[svg,cap]=DRAW[n](v);$("svg").innerHTML=svg;$("cap").innerHTML=cap;
+  
+  if(user&&OK[n](v)){const st=S(DATES[n]);if(!st.star){st.star=1;save(DATES[n]);renderAll()}}}
+function show(){
+  n=pick();const d=D[n],dt=DATES[n].split("-");
+  $("days").innerHTML=D.map((x,i)=>`<a href="#day${i+1}" ${i===n?'aria-current="page"':""}>${+DATES[i].slice(8)}일 ${WD[i]}</a>`).join("");
+  $("kick").textContent=`1주차 · ${d.u} · ${+dt[1]}월 ${+dt[2]}일 ${WD[n]}요일`;$("title").textContent=d.t;$("intro").textContent=d.i;
+  const sl=$("sl");sl.min=d.sl[1];sl.max=d.sl[2];sl.step=1;sl.value=d.sl[3];$("slLabel").textContent=d.sl[0];
+  $("story").innerHTML=d.s.map(p=>`<p>${esc(p).replace(/\[(.+?)\]/g,'<span class="key">$1</span>')}</p>`).join("");
+  $("rule").textContent=d.r;
+  $("doH").textContent=d.k==="실험"?"오늘의 실험 · 엄마·아빠와 함께":"오늘의 관찰 · 혼자서 5분";$("need").innerHTML=`<b>준비물</b> ${esc(d.need)}`;$("srcs").innerHTML=d.src.map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(" · ");
+  $("do").innerHTML=d.d.map(x=>`<li>${esc(x)}</li>`).join("");
+  $("qs").innerHTML=d.q.map((q,i)=>`<div class="item" data-q="${i}"><span class="tag ${i===2?"t3":""}">${esc(q[0])}</span><p>${esc(q[1])}</p><div class="chs">${CH[n][i][0].map((c,j)=>`<button type="button" class="ch" data-j="${j}">${esc(c)}</button>`).join("")}</div><p class="fb" aria-live="polite"></p><p class="ans" hidden>${esc(q[2])}</p></div>`).join("");
+  $("mission").textContent=d.m;$("tip").textContent=d.tip;
+  document.title=`과학 레터 ${dt[1]|0}/${dt[2]|0}`;
+  {const x=ST[DATES[n]],v=x&&x.ans||"";$("mAns").value=v;$("mAns").dataset.k=DATES[n]+"|"+v}$("mMsg").textContent="";draw();renderAll();$("yay").textContent="";
+}
+const LK="sciLetterLog";let ST={},dbRef=null,dbOn=false,synced=false;
+const num=(x,a)=>{x=+x;return Number.isFinite(x)&&x>=0?Math.min(x,a):0};
+const clean=x=>({star:x.star?1:0,q:[0,1,2].map(i=>num(Array.isArray(x.q)?x.q[i]:0,2)|0),wrong:[0,1,2].map(i=>num(Array.isArray(x.wrong)?x.wrong[i]:0,99)|0),mission:x.mission?1:0,ans:typeof x.ans==="string"?x.ans.slice(0,1000):"",done:x.done?1:0,doneAt:num(x.doneAt,9e15),t:num(x.t,9e15)});
+try{const o=JSON.parse(localStorage.getItem(LK)||"{}")||{};for(const k of DATES)if(o[k])ST[k]=clean(o[k])}catch(e){}
+const S=k=>ST[k]||(ST[k]={star:0,q:[0,0,0],wrong:[0,0,0],mission:0,ans:"",done:0,doneAt:0,t:0});
+const writing={};
+async function save(k){ST[k].t=Date.now();try{let o={};try{o=JSON.parse(localStorage.getItem(LK)||"{}")||{}}catch(x){}
+  // keep the other weeks: this page only holds its own 7 days
+  if(typeof o!=="object"||Array.isArray(o))o={};Object.assign(o,ST);localStorage.setItem(LK,JSON.stringify(o))}catch(e){}
+  if(!dbRef)return;if(writing[k]){writing[k]=2;return}
+  try{do{writing[k]=1;await dbRef.doc(k).set(clean(ST[k]))}while(writing[k]===2);dbOn=true}catch(e){if(e&&e.code==="unavailable"){}else{dbRef=null}dbOn=false}
+  writing[k]=0;renderLog()}
+const fmt=t=>{const d=new Date(t);return `${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`};
+const firstOk=x=>x?x.q.filter(v=>v===1).length:0;
+const stars=x=>x?(x.star?1:0)+firstOk(x):0;
+function renderLog(){
+  $("logB").innerHTML=DATES.map((k,i)=>{const x=ST[k];return `<tr><td>${+k.slice(5,7)}/${+k.slice(8)} ${WD[i]}</td><td>${x&&x.done?"✓ "+fmt(x.doneAt):"–"}</td><td>${x&&x.star?"✓":"–"}</td><td class="n">${x&&x.q.some(Boolean)?firstOk(x)+" / "+x.q.filter(Boolean).length:"–"}</td><td>${x&&x.mission?"✓":"–"}</td></tr>`}).join("");
+  $("answers").innerHTML=DATES.map((k,i)=>{const x=ST[k];return x&&x.ans?`<p><b>${+k.slice(5,7)}/${+k.slice(8)} ${WD[i]} · ${esc(D[i].t)}</b><br>${esc(x.ans)}</p>`:""}).join("")||'<p class="src">아직 남긴 답이 없어요.</p>';
+  $("src").textContent="기록은 이 기기에 저장되고, 로그인하면 계정에도 저장돼요. 과학 홈의 ‘이번 주 기록 보기’에서 한 주를 모아 볼 수 있어요."}
+function renderAll(){const k=DATES[n],st=S(k);
+  $("chal").classList.toggle("won",!!st.star);$("chal").textContent=(st.star?"★ 도전 성공! ":"☆ 그림 도전: ")+CHL[n];
+  document.querySelectorAll("#qs .item").forEach(el=>{const i=+el.dataset.q,r=st.q[i],c=CH[n][i][1];if(!r)return;
+    el.querySelectorAll(".ch").forEach(b=>{b.classList.toggle("right",+b.dataset.j===c);b.disabled=true});
+    const fb=el.querySelector(".fb");fb.className="fb ok";fb.textContent=r===1?"정답! 한 번에 맞혔어요 ★":"정답! 다시 생각해서 맞혔어요";el.querySelector(".ans").hidden=false});
+  const qd=st.q.filter(Boolean).length,ready=st.star&&qd===3&&st.mission;
+  $("mBtn").setAttribute("aria-pressed",!!st.mission);$("mBtn").textContent=st.mission?"✓ 답 고쳐서 다시 저장":"미션 답 남기기";
+  if(document.activeElement!==$("mAns")&&$("mAns").dataset.k!==k+"|"+st.ans){$("mAns").value=st.ans||"";$("mAns").dataset.k=k+"|"+st.ans}
+  const b=$("doneBtn");b.disabled=!ready&&!st.done;b.setAttribute("aria-pressed",!!st.done);b.textContent=st.done?"✓ 다 했어요":"오늘 레터 다 했어요!";
+  const left=[];if(!st.star)left.push("그림 도전");if(qd<3)left.push(`문제 ${3-qd}개`);if(!st.mission)left.push("미션");
+  $("left").textContent=st.done?`${fmt(st.doneAt)}에 끝냈어요. 오늘 별 ${stars(st)}개!`:left.length?"남은 것: "+left.join(", "):"모두 끝! 버튼을 눌러요.";
+
+  $("stamps").innerHTML=DATES.map((d,i)=>{const x=ST[d],on=x&&x.done;return `<div class="st${on?" on":""}${i===n?" now":""}">${on?stars(x)+"★":WD[i]}</div>`}).join("");
+  let c=0;for(let i=n;i>=0&&ST[DATES[i]]&&ST[DATES[i]].done;i--)c++;
+  const tot=DATES.reduce((a,d)=>a+stars(ST[d]),0),all=DATES.every(d=>ST[d]&&ST[d].done);
+  $("streak").textContent=all?`1주차 완주 배지 획득! 이번 주 별 ${tot}개`:`이번 주 별 ${tot}개`+(c>=2?` · ${c}번 연속!`:"");
+  document.querySelectorAll(".days a").forEach((a,i)=>a.classList.toggle("ok",!!(ST[DATES[i]]&&ST[DATES[i]].done)));
+  $("bar").innerHTML=[["그림 ★",st.star],[`문제 ${qd}/3`,qd===3],["미션",st.mission],["다 했어요",st.done]].map(([t,o])=>`<i class="${o?"ok":""}">${o?"✓ ":""}${t}</i>`).join("");
+  renderLog()}
+$("qs").addEventListener("click",e=>{const b=e.target.closest(".ch");if(!b||b.disabled)return;const el=b.closest(".item"),i=+el.dataset.q,j=+b.dataset.j,k=DATES[n],st=S(k);
+  if(j===CH[n][i][1]){st.q[i]=st.wrong[i]?2:1;save(k);renderAll()}
+  else{st.wrong[i]++;b.classList.add("wrong");b.disabled=true;const fb=el.querySelector(".fb");fb.className="fb no";fb.textContent="아쉬워요! 그림과 이야기를 다시 보고 한 번 더.";save(k)}});
+$("mBtn").addEventListener("click",()=>{const k=DATES[n],st=S(k),v=$("mAns").value.trim().slice(0,1000);
+  if(v.length<5){$("mMsg").textContent="조금 더 자세히 적어 볼까요?";$("mAns").focus();return}
+  st.ans=v;st.mission=1;$("mAns").dataset.k=k+"|"+v;$("mMsg").textContent="저장했어요!";save(k);renderAll()});
+$("mAns").addEventListener("input",()=>{$("mMsg").textContent=""});
+$("doneBtn").addEventListener("click",()=>{const k=DATES[n],st=S(k);if(st.done){st.done=0;st.doneAt=0;$("yay").textContent=""}else{st.done=1;st.doneAt=Date.now();$("yay").textContent=CHEER[n]}save(k);renderAll()});
+
+
+$("sl").addEventListener("input",()=>draw(true));
+addEventListener("hashchange",()=>{show();try{scrollTo(0,0)}catch(e){}});
+show();
+}
+</script>
+</body>
+</html>
