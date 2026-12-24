@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영어 레터 · 자유 주제 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@600;800&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm: a daily nature letter a 10-year-old opens from KakaoTalk on a phone
+   IDEA a page from a nature explorer's field notebook, one creature per day
+   PICTURE an illustrated scene of the day's animal across the top
+   COLOUR forest green ground, leaf green panels, sun yellow for the mission, pond blue links
+   TYPE Jua for Korean titles, Nunito for English text, Noto Sans KR body
+   LAYOUT day tabs, title, scene, then story, words, phrase, questions, mission in one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#14281d,#e8f1ea);--soft:light-dark(#4a6152,#a9bfb0);--forest:#1f5a3a;--leaf:light-dark(#e6f2e3,#1a2e22);--line:light-dark(#cfe0cf,#2b4434);--sun:#ffc83d;--pond:#2f8fc6;--card:light-dark(#ffffff,#13231a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+header{background:var(--forest);color:#fff}
+header h1{font:400 clamp(32px,6vw,48px)/1.1 Jua,sans-serif;margin:0 0 8px;letter-spacing:-.01em}
+header p{margin:0;max-width:62ch;color:#d9ecdf}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:15px;color:#ffe9a8}
+.scene{background:var(--forest);padding:0 max(5vw,16px) 0}
+.scene svg{display:block;width:100%;max-width:860px;height:clamp(240px,42vw,400px);margin:0 auto;border-radius:18px 18px 0 0}
+.how{background:var(--leaf)}
+.how ol{margin:8px 0 0;padding-left:1.3em}
+.how li{margin:4px 0}
+h2{font:400 clamp(26px,4vw,34px)/1.15 Jua,sans-serif;margin:0 0 6px;color:var(--forest)}
+:root[data-theme=dark] h2{color:#9fd8b0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#9fd8b0}}
+.part{border-top:1px solid var(--line)}
+.lead{color:var(--soft);margin:0 0 18px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.en{font:800 clamp(19px,2.6vw,22px)/1.45 Nunito,sans-serif;margin:0}
+.ko{color:var(--soft);font-size:14px;margin:2px 0 0}
+.passage{font:600 clamp(19px,2.6vw,22px)/1.7 Nunito,sans-serif;background:light-dark(#fff8e1,#2a2410);border-radius:12px;padding:14px 16px;margin:8px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--sun);color:#3a2a00;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.rate button{font:inherit;font-size:14px;line-height:1.25;min-height:48px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 4px;cursor:pointer}
+.rate button b{display:block;font-size:17px}
+.rate button:hover{border-color:var(--forest)}
+.rate button:focus-visible{outline:3px solid var(--pond);outline-offset:2px}
+.rate button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.hint{font-size:14px;color:var(--soft);margin:8px 0 0}
+details{margin-top:8px;font-size:14px}
+summary{cursor:pointer;color:var(--pond);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.result{background:var(--leaf)}
+.levels{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin:14px 0}
+.lv{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px}
+.lv.on{border-color:var(--forest);box-shadow:0 0 0 2px var(--forest)}
+.lv h3{font:400 20px/1.2 Jua,sans-serif;margin:0 0 4px}
+.lv p{margin:0;font-size:14px;color:var(--soft)}
+textarea{width:100%;font:16px/1.5 "Noto Sans KR",sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink);min-height:96px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{font:700 16px "Noto Sans KR",sans-serif;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--forest);color:#fff;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--pond);outline-offset:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--forest);color:#fff;padding:10px max(5vw,16px);z-index:5}
+.bar .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.meter{flex:1 1 160px;height:10px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+.bar span{white-space:nowrap;font-size:15px}
+#copied{color:var(--forest);font-weight:700;margin-left:6px}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+@media(max-width:600px){.rate{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.days a{color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;min-height:40px}
+.days a[aria-current]{background:var(--sun);border-color:var(--sun);color:#3a2a00}
+.kick{margin:0 0 6px;color:#ffe9a8;font-weight:700}
+header h1{font:800 clamp(32px,6vw,48px)/1.1 Nunito,sans-serif}
+.scene svg{height:clamp(200px,34vw,300px)}
+body{padding-bottom:24px}
+.hl{font:inherit;background:none;border:0;padding:0;color:inherit;text-decoration:underline 3px var(--sun);text-underline-offset:4px;cursor:pointer;font-weight:800}
+.hl-demo{text-decoration:underline 3px var(--sun);text-underline-offset:4px}
+.pop{min-height:1.6em;font-weight:700;color:var(--forest);margin:4px 0}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.word{margin:0}
+.def{margin:6px 0 0;font:600 16px/1.5 Nunito,sans-serif}
+.exs{margin:6px 0 0;font:600 15px/1.5 Nunito,sans-serif;color:var(--soft);font-style:italic}
+.say{font:700 13px "Noto Sans KR",sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 10px;vertical-align:middle;cursor:pointer;min-height:32px}
+.ex{margin:8px 0 0;padding-left:1.2em;font:600 16px/1.6 Nunito,sans-serif}
+.mission{background:var(--sun);color:#2a1e00}
+.mission h2{color:#2a1e00!important}
+.mission .ko{color:#4a3a10}
+.mission summary{color:#1f5a3a}
+.ex1{margin-top:8px}
+.send{margin:16px 0 0;font-weight:700}
+.rec{background:var(--leaf);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.tip summary{font-size:16px}
+.rec p{margin:0}
+.recbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.rb{font:700 16px "Noto Sans KR",sans-serif;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--forest);color:#fff;cursor:pointer}
+.rb.stop{background:#c8372d}
+.rb.alt{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.rb:disabled{opacity:.45;cursor:default}
+.rb:focus-visible{outline:3px solid var(--pond);outline-offset:2px}
+.rt{font:800 18px Nunito,sans-serif;min-width:3.5em;white-space:nowrap}
+.recbox audio{width:100%;max-width:420px}
+.rmsg{flex-basis:100%;font-size:14px;margin:0;color:var(--soft)}
+.mission .rmsg{color:#4a3a10}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;margin-right:8px;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+.datechip{display:inline-block;background:#fff;color:#1f5a3a;font-weight:700;border-radius:999px;padding:4px 12px;margin:0 0 8px;font-size:15px}
+.donebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.donebtn{font:700 17px "Noto Sans KR",sans-serif;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--forest);color:#fff;cursor:pointer}
+.donebtn.on{background:#2fae55}
+.readprog{font-size:14px;color:var(--soft);align-self:center}
+.homebtn{color:var(--pond);font-weight:700;padding:12px 4px}
+.gamebtn{display:inline-block;margin-top:10px;color:var(--pond);font-weight:700}
+.gotst{font-size:40px;line-height:1}
+.undo{font:inherit;font-size:14px;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px}
+.cel{position:fixed;inset:0;background:rgba(10,30,20,.72);z-index:20;display:grid;place-items:center;padding:16px}
+.cel[hidden]{display:none}
+.cel-in{background:var(--bg);color:var(--ink);border-radius:24px;padding:28px 22px;max-width:420px;width:100%;text-align:center;max-height:92vh;overflow:auto}
+.cel-k{margin:0;font:400 24px Jua,sans-serif;color:var(--forest)}
+.cel-st{font-size:min(30vw,120px);line-height:1.15;margin:8px 0 0;animation:pop .6s ease-out}
+.cel-n{margin:0;font-weight:700}
+.cel-s{margin:6px 0 14px;font:400 22px Jua,sans-serif;color:#c25a00}
+.cel-w{background:var(--leaf);border-radius:14px;padding:10px 12px;margin:0 0 16px;text-align:left}
+.cel-w p{margin:0 0 4px;font-weight:700;font-size:14px;color:var(--soft)}
+.cel-w span{display:block;font-size:16px}.cel-w b{font-family:Nunito,sans-serif}
+.cel-m{min-height:1.4em;margin:8px 0 0;font-size:14px;font-weight:700;color:var(--forest)}
+.cel-x{font:inherit;background:none;border:0;color:var(--soft);text-decoration:underline;min-height:44px;cursor:pointer;margin-top:4px}
+.noscroll{overflow:hidden}
+@keyframes pop{0%{transform:scale(.2) rotate(-20deg);opacity:0}70%{transform:scale(1.15) rotate(6deg);opacity:1}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.cel-st{animation:none}}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px}
+.topnav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;min-height:36px}
+.topnav a:hover,.topnav a:focus-visible{background:rgba(255,255,255,.28);outline:none}
+.step{margin:4px 0 8px}
+</style>
+<script src="cloud.js?v=12061505"></script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<nav class="topnav" aria-label="레터 이동"><a href="index.html?v=12061240">← 뒤로</a><a href="start.html">오늘의 레터</a></nav>  <nav class="days" id="days"></nav>
+  <p class="kick" id="kick"></p>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+</div></header>
+<div class="scene" id="scene"></div>
+
+<main>
+<section class="band"><div class="wrap">
+  <h2>① 오늘의 단어</h2>
+  <div class="words" id="words"></div>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2>오늘의 이야기</h2>
+  <p class="lead">소리 내어 읽어 보세요. <span class="hl-demo">밑줄 단어</span>를 누르면 뜻이 나와요.</p>
+  <p class="step"><b>② 먼저 이야기 전체 듣기</b></p>
+  <div class="btns"><button class="btn alt" id="readAll" type="button">이야기 전체 듣기</button></div>
+  <div class="passage" id="story"></div>
+  <p class="pop" id="pop" aria-live="polite"></p>
+  <div class="rec"><p><b>③ 읽기 녹음:</b> 전체 듣기를 들은 다음, 녹음 버튼을 누르고 이야기를 처음부터 끝까지 소리 내어 읽어요. 녹음은 최대 3분이고, 저장돼서 엄마·아빠가 나중에 들어 볼 수 있어요. 천천히, 또박또박 읽으면 돼요.</p><div class="recbox" data-kind="reading"></div></div>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2>오늘의 표현</h2>
+  <div class="item"><p class="en" id="expr"></p><p class="ko" id="exprKo"></p><ul class="ex" id="exprEx"></ul></div>
+</div></section>
+
+<section class="band part"><div class="wrap">
+  <h2>읽고 생각하기</h2>
+  <div id="qs"></div>
+</div></section>
+
+<section class="band mission"><div class="wrap">
+  <h2>오늘의 말하기 미션</h2>
+  <p class="en" id="mission"></p>
+  <p class="ko" id="missionKo"></p>
+  <details><summary>막히면 예시를 봐요</summary><p class="en ex1" id="missionEx"></p></details>
+  <div class="recbox" data-kind="mission"></div>
+  <p class="send">녹음하면 저장돼요(최대 3분). 틀려도 괜찮아요, 말해 본 것 자체가 최고예요!</p>
+</div></section>
+
+<section class="band part"><div class="wrap"><div class="donebox" id="doneBox"></div></div></section>
+<section class="band part"><div class="wrap">
+  <details class="tip"><summary>부모님께</summary><p id="tip"></p></details>
+  <p class="hint">녹음은 날짜·종류별로 마지막 1개만 저장되고, 한 번에 최대 3분이에요. 오른쪽 위에서 로그인하면 계정에도 저장돼 다른 기기에서도 들을 수 있어요. 해당 레터를 열면 녹음 아래에서 다시 들을 수 있어요.</p>
+  <p class="hint">학원 단어 복습 사이에 읽는 자유 주제 레터예요. 이야기와 문제는 아이 수준(A2, 과학 좋아함)에 맞춰 새로 쓴 것이에요.</p>
+</div></section>
+</main>
+
+<script>
+{
+const D=[
+ {k:"자유 주제 · 동물과 서식지 · 1일 (12월 28일)",t:"Life on a Coral Reef",i:"바닷속에도 도시가 있어요! 산호초에 사는 동물들을 만나 봐요.",scene:"sea",
+  s:"Under the warm ocean, there is a busy city made by tiny animals. It is a coral [reef]. Thousands of fish live there. A clownfish hides in a sea plant called an anemone. A crab carries a hard [shell] on its back, like a house it never leaves. How do fish breathe under the water? They use their [gills]. Water goes in through the mouth and out through the gills, and the gills take the air from the water. A coral reef is small, but it is home to many, many animals.",
+  w:[["reef","암초, 산호초","a line of rocks or coral near the top of the sea","Many colorful fish live on the reef."],["shell","껍데기, 조개껍질","the hard cover on the back of some animals","The turtle hid its head in its shell."],["gills","아가미","the body parts that fish use to breathe under water","A fish breathes through its gills."]],
+  e:["It is home to ~.","~의 집이야.",["The reef is home to many fish.","This tree is home to a family of birds."]],
+  q:[["Who made the coral reef?","Tiny animals."],["What do fish use to breathe under the water?","Their gills."]],
+  m:["If you could live in the ocean for one day, what animal would you be? Why?","하루 동안 바다 동물이 된다면 뭐가 되고 싶어? 이유도 말해 봐요. 오늘 단어를 하나 써 보기!","I would be a crab. I could carry my shell and hide when I am scared."],
+  tip:"학원 단어 복습 사이에 쉬어 가는 자유 주제 날이에요. gills는 보통 복수형으로 써요."},
+ {k:"자유 주제 · 동물과 서식지 · 2일 (12월 30일)",t:"Birds on a Long Trip",i:"겨울이 오면 먼 길을 떠나는 새들이 있어요. 어디로, 왜 갈까요?",scene:"geese",
+  s:"Every autumn, many birds leave their summer homes. They [migrate] to warm places where there is more food. Some geese fly thousands of kilometers. It is a long [journey], so they fly in a V shape. The bird at the front works the hardest, and the others take turns. On the way, they stop to rest and eat near rivers and the [coast]. Some of these birds come to Korea in winter! In spring, they fly all the way back.",
+  w:[["migrate","(철새 등이) 이동하다","to move from one place to another when the season changes","Some birds migrate south in winter."],["journey","여행, 여정","a long trip from one place to another","The journey took three days."],["coast","해안","the land next to the sea","We walked along the coast."]],
+  e:["They take turns.","그들은 번갈아 가며 해.",["The birds take turns at the front.","My brother and I take turns on the swing."]],
+  q:[["Why do the birds migrate?","To find warm places with more food."],["Why do geese fly in a V shape?","Because it is a long journey, and they take turns at the front."]],
+  m:["Have you ever been on a long journey? Where did you go?","긴 여행을 가 본 적 있어? 어디에 갔고 뭐가 기억나는지 말해 봐요. journey를 써 보기!","I went on a journey to Jeju Island. I saw the coast and ate oranges."],
+  tip:"한 해의 마지막 주예요. migrate는 철새가 계절에 따라 옮겨 다니는 것을 말해요."},
+ {k:"자유 주제 · 동물과 서식지 · 3일 (1월 1일, 새해)",t:"A Year of the Sheep",i:"새해 복 많이 받으세요! 2027년은 양띠 해예요. 양은 어떻게 살까요?",scene:"sheep",
+  s:"Happy New Year! In the Korean zodiac, 2027 is the Year of the Sheep. Sheep are calm animals that like to stay together. A group of sheep is called a [flock]. On a farm, a [shepherd] takes care of the flock. He walks with them to green hills and watches for foxes and wolves. Sheep have thick, soft [wool]. In spring, the farmer cuts the wool, and it grows back again. People use wool to make warm hats, socks, and sweaters.",
+  w:[["flock","(양·새의) 떼","a group of sheep or birds","A flock of sheep is eating grass."],["shepherd","양치기","a person who takes care of sheep","The shepherd counted his sheep."],["wool","양털","the soft, thick hair of a sheep","My scarf is made of wool."]],
+  e:["People use ~ to make ~.","사람들은 ~으로 ~을(를) 만들어.",["People use wool to make sweaters.","People use milk to make cheese."]],
+  q:[["What is a group of sheep called?","A flock."],["What do people make with wool?","Warm hats, socks, and sweaters."]],
+  m:["What is your wish for the new year? Tell one wish in English.","새해 소원을 영어로 한 문장 말해 봐요. 'I hope ~.'로 시작해 보기!","I hope I can get 100 on my word test. I also hope my family is happy."],
+  tip:"새해 첫날이라 가볍게 구성했어요. 띠는 원래 음력 설날(2027년 2월 6일)부터 바뀌어요."},
+ {k:"자유 주제 · 동물과 서식지 · 4일 (1월 4일)",t:"Surviving in the Desert",i:"물도 거의 없고 아주 뜨거운 사막에서 동물들은 어떻게 살까요?",scene:"desert",
+  s:"A [desert] is a very dry place. It hardly rains, and the days are very hot. A camel can walk for many days without drinking water. On its back, it has a [hump]. The hump stores fat, and the camel uses it for energy when there is no food. Many small desert animals hide in the sand during the day and come out at night when it is cool. Some plants, like the [cactus], store water inside their thick stems. Life in the desert is hard, but animals and plants find a way.",
+  w:[["desert","사막","a large, dry place with lots of sand and very little rain","It is very hot in the desert."],["hump","(낙타 등의) 혹","a round lump on the back of an animal like a camel","This camel has two humps."],["cactus","선인장","a desert plant with thick stems and sharp needles","Don't touch the cactus. It is sharp!"]],
+  e:["~ without ~ing","~하지 않고 ~해",["A camel can walk for days without drinking water.","I can ride my bike without holding on."]],
+  q:[["What does a camel's hump store?","Fat."],["Why do small animals come out at night?","Because it is cool at night."]],
+  m:["What would you take with you to the desert? Name three things and why.","사막에 간다면 무엇을 가져갈까? 세 가지와 이유를 말해 봐요.","I would take water because it is dry. I would take a hat and sunglasses because it is hot."],
+  tip:"새해 첫 월요일이에요. 내일은 학원 단어 시험 전날 복습이 있어요. desert(사막)와 dessert(후식)는 철자가 달라요."},
+ {k:"자유 주제 · 동물과 서식지 · 5일 (1월 6일, 단어 시험 날)",t:"Penguin Dads",i:"오늘은 단어 시험 날! 짧고 가볍게, 남극의 펭귄 아빠 이야기예요.",scene:"penguin",
+  s:"Emperor penguins live in Antarctica, the coldest place on Earth. They live in a big group called a [colony]. The mom lays one egg, and the dad keeps it warm on his feet for about two months. In the strong wind, the dads stand close together in a [huddle]. They take turns standing in the warm middle. Penguins can't fly, but they swim very well with their [flippers].",
+  w:[["colony","(동물의) 무리, 집단 서식지","a large group of animals that live together","A colony of ants lives under the rock."],["huddle","(추위 등으로) 옹기종기 모인 무리","a group of people or animals standing close together","The players made a huddle before the game."],["flippers","(펭귄·물개 등의) 지느러미 같은 팔","the flat arms or legs that a sea animal uses to swim","The seal waved its flipper."]],
+  e:["They stand close together.","그들은 서로 바짝 붙어 서 있어.",["The penguins stand close together.","We stand close together for a photo."]],
+  q:[["Where do emperor penguins live?","In Antarctica."],["How do penguin dads stay warm?","They stand close together in a huddle and take turns in the middle."]],
+  m:["How did your word test go today? Tell one word that was easy and one that was hard.","오늘 단어 시험 어땠어? 쉬웠던 단어 하나, 어려웠던 단어 하나를 말해 봐요.","The test was OK. 'Purse' was easy, but 'advertisement' was hard to spell."],
+  tip:"시험 날이라 아주 짧게 구성했어요. 이야기 한 번 읽고 미션 한 문장이면 충분해요."}];
+window.LETTER_DATA=D;
+const SC={
+ bear:`<rect width="860" height="300" fill="url(#sk)"/><circle cx="700" cy="70" r="36" fill="#fff6c8"/><path d="M0 210 Q200 180 420 205 T860 195 V300 H0Z" fill="#e9f6fb"/><path d="M0 240 H860 V300 H0Z" fill="#2f78a8"/><path d="M300 240 L340 205 H560 L600 240Z" fill="#f4fbff"/><path d="M300 240 L340 205 H380 L350 240Z" fill="#cfe6f1"/><g transform="translate(450 200)"><ellipse cx="0" cy="0" rx="62" ry="30" fill="#fbfbf6"/><ellipse cx="0" cy="10" rx="56" ry="18" fill="#e4e8e0"/><circle cx="58" cy="-14" r="22" fill="#fbfbf6"/><circle cx="50" cy="-34" r="7" fill="#fbfbf6"/><circle cx="76" cy="-10" r="4" fill="#14281d"/><circle cx="62" cy="-20" r="3" fill="#14281d"/><rect x="-46" y="14" width="16" height="22" rx="7" fill="#fbfbf6"/><rect x="26" y="14" width="16" height="22" rx="7" fill="#fbfbf6"/></g>`,
+ owl:`<rect width="860" height="300" fill="#1d3b5c"/><circle cx="160" cy="70" r="34" fill="#fff4c4"/><circle cx="148" cy="62" r="34" fill="#1d3b5c"/><g fill="#fff" opacity=".7"><circle cx="300" cy="40" r="2"/><circle cx="520" cy="60" r="2"/><circle cx="760" cy="30" r="2"/><circle cx="640" cy="110" r="1.5"/></g><path d="M0 250 Q430 220 860 250 V300 H0Z" fill="#2f5a3a"/><path d="M380 140 L860 120" stroke="#5a3a22" stroke-width="16" stroke-linecap="round"/><g transform="translate(560 90)"><ellipse cx="0" cy="0" rx="40" ry="52" fill="#a8763e"/><ellipse cx="0" cy="12" rx="26" ry="36" fill="#e8c993"/><circle cx="-15" cy="-22" r="14" fill="#fff"/><circle cx="15" cy="-22" r="14" fill="#fff"/><circle cx="-15" cy="-22" r="7" fill="#14281d"/><circle cx="15" cy="-22" r="7" fill="#14281d"/><path d="M-5 -8 L0 2 L5 -8Z" fill="#ffb020"/><path d="M-30 -48 L-20 -34 L-36 -36Z M30 -48 L20 -34 L36 -36Z" fill="#a8763e"/></g><g transform="translate(250 252)"><ellipse cx="0" cy="0" rx="16" ry="10" fill="#9a8f84"/><circle cx="14" cy="-6" r="7" fill="#9a8f84"/><circle cx="18" cy="-12" r="4" fill="#c8b8a8"/><path d="M-16 0 q-18 -4 -24 8" stroke="#9a8f84" stroke-width="2" fill="none"/></g>`,
+ duck:`<rect width="860" height="300" fill="url(#sk)"/><circle cx="120" cy="60" r="34" fill="#ffd84d"/><path d="M0 170 Q220 140 430 165 T860 160 V200 H0Z" fill="#7cc46f"/><path d="M0 190 H860 V300 H0Z" fill="#3f9ad0"/><path d="M80 230 q30 -6 60 0 M640 260 q40 -8 80 0" stroke="#c6ecff" stroke-width="3" fill="none"/><g transform="translate(430 188)"><ellipse cx="0" cy="0" rx="58" ry="28" fill="#fff6dc"/><path d="M-50 -6 q-20 -14 -24 6z" fill="#fff6dc"/><circle cx="46" cy="-34" r="20" fill="#2f8a43"/><path d="M62 -32 l26 4 -26 8z" fill="#ff9a1f"/><circle cx="52" cy="-38" r="3.5" fill="#14281d"/><path d="M36 -16 q8 10 0 18" stroke="#fff" stroke-width="5" fill="none"/></g><g transform="translate(420 250)" fill="#ff9a1f" opacity=".9"><path d="M0 0 l-22 18 h44z"/><path d="M-22 18 l11 -6 11 6 11 -6 11 6" stroke="#e07a00" stroke-width="2" fill="none"/></g>`,
+ herd:`<rect width="860" height="300" fill="#ffe2a8"/><circle cx="720" cy="80" r="40" fill="#ffb84d"/><path d="M0 220 Q430 195 860 220 V300 H0Z" fill="#d9b26a"/><path d="M90 220 q20 -70 40 0 M760 215 q25 -90 50 0" stroke="#6b8a3a" stroke-width="8" fill="none"/>${[[300,190,1],[430,180,1],[370,212,.6]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="0" rx="58" ry="38" fill="#8c95a3"/><circle cx="56" cy="-14" r="28" fill="#8c95a3"/><path d="M76 -4 q14 30 -2 52" stroke="#8c95a3" stroke-width="12" fill="none" stroke-linecap="round"/><ellipse cx="44" cy="-14" rx="14" ry="22" fill="#a3abb7"/><circle cx="66" cy="-20" r="3.5" fill="#222"/>${[-40,-14,14,36].map(a=>`<rect x="${a-8}" y="22" width="16" height="34" rx="6" fill="#8c95a3"/>`).join("")}</g>`).join("")}`,
+ night:`<rect width="860" height="300" fill="#16294a"/><circle cx="680" cy="70" r="40" fill="#fff4c4"/><g fill="#fff" opacity=".7"><circle cx="120" cy="40" r="2"/><circle cx="300" cy="70" r="2"/><circle cx="470" cy="30" r="2"/><circle cx="800" cy="140" r="1.5"/></g><path d="M0 240 Q430 215 860 240 V300 H0Z" fill="#1f3d2e"/>${[[260,110],[330,80],[560,120]].map(([x,y])=>`<path d="M${x} ${y} q-14 -14 -30 -4 q10 2 12 10 q6 -6 18 -6 q12 0 18 6 q2 -8 12 -10 q-16 -10 -30 4z" fill="#0b1220"/>`).join("")}<path d="M300 90 q30 -10 30 20 M300 100 q40 -10 40 30" stroke="#8fd3f4" stroke-width="2" fill="none" opacity=".7"/>${[[150,200],[200,170],[620,190],[700,210],[480,180],[90,160]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#ffe86b" opacity=".35"/><circle cx="${x}" cy="${y}" r="3.5" fill="#fff6a8"/>`).join("")}`,
+ beaver:`<rect width="860" height="300" fill="url(#sk)"/><path d="M0 170 Q430 140 860 170 V300 H0Z" fill="#7cc46f"/><path d="M0 200 H860 V300 H0Z" fill="#3f9ad0"/><path d="M380 200 Q470 140 560 200Z" fill="#8a5a2b"/>${[0,1,2,3,4,5].map(i=>`<path d="M${390+i*28} ${196-i%2*14} l24 -18" stroke="#5a3418" stroke-width="7" stroke-linecap="round"/>`).join("")}<g transform="translate(260 205)"><ellipse cx="0" cy="0" rx="40" ry="24" fill="#8a5a2b"/><circle cx="34" cy="-14" r="16" fill="#8a5a2b"/><rect x="40" y="-6" width="8" height="8" fill="#fff"/><circle cx="38" cy="-18" r="3" fill="#222"/><ellipse cx="-44" cy="8" rx="22" ry="9" fill="#5a3418"/></g><path d="M700 110 q40 -30 80 0 q-40 30 -80 0z" fill="#b98a5a"/><circle cx="725" cy="104" r="6" fill="#8fd3f4"/><circle cx="745" cy="106" r="6" fill="#8fd3f4"/>`,
+sea:`<rect width="860" height="300" fill="#1e7fb8"/><g fill="#fff" opacity=".35"><circle cx="120" cy="60" r="6"/><circle cx="135" cy="40" r="4"/><circle cx="700" cy="80" r="5"/></g><path d="M0 250 Q430 225 860 250 V300 H0Z" fill="#f2d79b"/><g transform="translate(160 250)"><path d="M0 0 q-10 -60 10 -90 M0 0 q20 -50 40 -60 M0 0 q-30 -30 -40 -70" stroke="#ff7f6e" stroke-width="12" fill="none" stroke-linecap="round"/></g><g transform="translate(640 250)"><path d="M0 0 q10 -70 -10 -100 M0 0 q-20 -40 -50 -50 M0 0 q30 -40 50 -80" stroke="#ffb84d" stroke-width="12" fill="none" stroke-linecap="round"/></g><g transform="translate(400 140)"><ellipse rx="44" ry="26" fill="#ff8c2b"/><path d="M-12 -24 v48 M10 -24 v48" stroke="#fff" stroke-width="8"/><path d="M40 0 l30 -22 v44z" fill="#ff8c2b"/><circle cx="-26" cy="-6" r="5" fill="#222"/></g><g transform="translate(520 262)"><ellipse rx="34" ry="20" fill="#d94a3a"/><path d="M-30 -10 l-18 -22 M30 -10 l18 -22" stroke="#d94a3a" stroke-width="8" stroke-linecap="round"/><circle cx="-10" cy="-18" r="4" fill="#222"/><circle cx="10" cy="-18" r="4" fill="#222"/></g>`,
+geese:`<rect width="860" height="300" fill="url(#sk)"/><circle cx="130" cy="70" r="34" fill="#ffd84d"/><path d="M0 240 Q430 200 860 240 V300 H0Z" fill="#7cc46f"/>${[[430,90],[380,120],[330,150],[280,180],[480,120],[530,150],[580,180]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M-26 0 Q-12 -16 0 0 Q12 -16 26 0" stroke="#4a3a2a" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="2" r="4" fill="#4a3a2a"/></g>`).join("")}`,
+sheep:`<rect width="860" height="300" fill="url(#sk)"/><circle cx="720" cy="70" r="36" fill="#ffd84d"/><path d="M0 200 Q300 150 600 190 T860 180 V300 H0Z" fill="#7cc46f"/>${[[250,230],[420,215],[590,235]].map(([x,y])=>`<g transform="translate(${x} ${y})"><rect x="-26" y="10" width="8" height="26" fill="#333"/><rect x="18" y="10" width="8" height="26" fill="#333"/>${[-30,-12,6,24].map(c=>`<circle cx="${c}" cy="0" r="20" fill="#fff"/>`).join("")}<circle cx="0" cy="-16" r="20" fill="#fff"/><ellipse cx="46" cy="-6" rx="14" ry="18" fill="#333"/><circle cx="50" cy="-10" r="3" fill="#fff"/></g>`).join("")}<text x="430" y="70" text-anchor="middle" font-family="Jua,sans-serif" font-size="32" fill="#c0392b">Happy New Year 2027!</text>`,
+desert:`<rect width="860" height="300" fill="#ffe2a8"/><circle cx="700" cy="70" r="44" fill="#ff9f43"/><path d="M0 220 Q200 170 430 215 T860 200 V300 H0Z" fill="#e9b864"/><g transform="translate(150 230)"><rect x="-10" y="-90" width="20" height="90" rx="10" fill="#4c9a5a"/><path d="M-10 -50 h-20 v-24 M10 -60 h20 v-20" stroke="#4c9a5a" stroke-width="14" fill="none" stroke-linecap="round"/></g><g transform="translate(470 220)"><ellipse rx="70" ry="30" fill="#c98440"/><ellipse cx="-10" cy="-30" rx="28" ry="24" fill="#c98440"/><rect x="-50" y="20" width="12" height="46" fill="#c98440"/><rect x="38" y="20" width="12" height="46" fill="#c98440"/><path d="M60 -6 q20 -40 30 -60" stroke="#c98440" stroke-width="18" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="-70" rx="20" ry="12" fill="#c98440"/><circle cx="104" cy="-74" r="3" fill="#222"/></g>`,
+penguin:`<rect width="860" height="300" fill="#bfe0f2"/>${Array.from({length:24},(_,i)=>`<circle cx="${(i*137)%860}" cy="${(i*59)%200}" r="3" fill="#fff"/>`).join("")}<path d="M0 230 Q430 210 860 230 V300 H0Z" fill="#fbfdff"/>${[300,380,460,540].map((x,i)=>`<g transform="translate(${x} ${226-i%2*6})"><ellipse rx="30" ry="46" fill="#222"/><ellipse cy="8" rx="20" ry="34" fill="#fff"/><circle cx="-8" cy="-30" r="4" fill="#fff"/><circle cx="8" cy="-30" r="4" fill="#fff"/><path d="M-4 -22 h8 l-4 8z" fill="#ff9f1a"/><path d="M-28 -6 q-14 20 -6 34 M28 -6 q14 20 6 34" stroke="#222" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="-12" cy="46" rx="10" ry="5" fill="#ff9f1a"/><ellipse cx="12" cy="46" rx="10" ry="5" fill="#ff9f1a"/></g>`).join("")}`,
+ reindeer:`<rect width="860" height="300" fill="#bfe0f2"/>${Array.from({length:30},(_,i)=>`<circle cx="${(i*131)%860}" cy="${(i*53)%200}" r="3" fill="#fff"/>`).join("")}<path d="M0 220 Q430 200 860 220 V300 H0Z" fill="#fbfdff"/><g transform="translate(430 190)"><ellipse cx="0" cy="0" rx="70" ry="32" fill="#8a5a2b"/><rect x="-52" y="20" width="12" height="44" fill="#8a5a2b"/><rect x="34" y="20" width="12" height="44" fill="#8a5a2b"/><rect x="-56" y="60" width="20" height="8" rx="3" fill="#3a2a1a"/><rect x="30" y="60" width="20" height="8" rx="3" fill="#3a2a1a"/><path d="M60 -10 l30 -40" stroke="#8a5a2b" stroke-width="22" stroke-linecap="round"/><ellipse cx="100" cy="-56" rx="24" ry="16" fill="#8a5a2b"/><circle cx="120" cy="-54" r="6" fill="#d94a3a"/><circle cx="98" cy="-62" r="3" fill="#222"/><path d="M90 -70 l-10 -40 l-16 -10 M80 -110 l12 -16 M86 -80 l-24 -14 M104 -70 l10 -40 l18 -10 M114 -110 l-6 -18" stroke="#d9b26a" stroke-width="6" fill="none" stroke-linecap="round"/></g>`,
+ winter:`<rect width="860" height="300" fill="#bfe0f2"/>${Array.from({length:30},(_,i)=>`<circle cx="${(i*131)%860}" cy="${(i*53)%200}" r="3" fill="#fff"/>`).join("")}<path d="M0 220 Q430 190 860 220 V300 H0Z" fill="#fbfdff"/><g transform="translate(200 0)"><path d="M80 225 Q150 120 260 225Z" fill="#8a9aa8"/><path d="M120 225 Q165 165 220 225Z" fill="#3a4450"/><ellipse cx="170" cy="215" rx="34" ry="14" fill="#6b4425"/><circle cx="196" cy="206" r="10" fill="#6b4425"/></g><text x="410" y="178" font-family="Nunito,sans-serif" font-weight="800" font-size="22" fill="#3a4450">z z</text>${[[520,70],[570,50],[620,80],[670,40]].map(([x,y])=>`<path d="M${x-14} ${y} q7 -9 14 0 q7 -9 14 0" stroke="#3a4450" stroke-width="3" fill="none"/>`).join("")}<g transform="translate(560 232)"><ellipse cx="0" cy="0" rx="16" ry="20" fill="#c06a2b"/><circle cx="10" cy="-20" r="10" fill="#c06a2b"/><path d="M-12 8 q-30 -10 -18 -44 q12 18 10 36z" fill="#d9884a"/><circle cx="14" cy="-22" r="2.5" fill="#222"/><circle cx="24" cy="6" r="7" fill="#8a5a2b"/></g>`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;window.SP&&SP.halt();speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const canSay="speechSynthesis" in window;
+function show(){
+  let n=parseInt((location.hash.match(/day(\d)/)||[])[1]||"1",10)-1;if(!(n>=0&&n<D.length))n=0;const d=D[n];
+  document.getElementById("days").innerHTML=D.map((x,i)=>`<a href="#day${i+1}" ${i===n?'aria-current="page"':""}>${i+1}일차</a>`).join("");
+  document.getElementById("kick").textContent=d.k;document.getElementById("title").textContent=d.t;document.getElementById("intro").textContent=d.i;
+  document.getElementById("scene").innerHTML=`<svg viewBox="0 0 860 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${esc(d.t)} 그림"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3f4"/><stop offset="1" stop-color="#e2f5ff"/></linearGradient></defs>${SC[d.scene]}</svg>`;
+  const W=Object.fromEntries(d.w.map(w=>[w[0].toLowerCase(),w]));
+  document.getElementById("story").innerHTML=esc(d.s).replace(/\[(.+?)\]/g,(m,w)=>`<button type="button" class="hl" data-w="${esc(w.toLowerCase())}">${w}</button>`);
+  const pop=document.getElementById("pop");pop.textContent="";
+  document.getElementById("story").onclick=e=>{const b=e.target.closest(".hl");if(!b)return;const w=W[b.dataset.w];pop.textContent=`${w[0]}: ${w[1]}`;if(canSay)say(w[0])};
+  window.STORY_TEXT=(d.s.replace(/[\[\]]/g,""));window.SP&&SP.load(window.STORY_TEXT);
+  document.getElementById("readAll").hidden=!canSay;
+  document.getElementById("words").innerHTML=d.w.map((w,i)=>`<div class="item word"><p class="en">${esc(w[0])} ${canSay?`<button type="button" class="say" data-t="${esc(w[0])}">듣기</button>`:""}</p><p class="ko"><b>${esc(w[1])}</b></p><p class="def">${esc(w[2])}</p><p class="exs">${esc(w[3])}</p></div>`).join("");
+  document.getElementById("words").onclick=e=>{const b=e.target.closest(".say");if(b)say(b.dataset.t)};
+  document.getElementById("expr").textContent=d.e[0];document.getElementById("exprKo").textContent=d.e[1];
+  document.getElementById("exprEx").innerHTML=d.e[2].map(x=>`<li>${esc(x)}</li>`).join("");
+  document.getElementById("qs").innerHTML=d.q.map(q=>`<div class="item"><p class="en">${esc(q[0])}</p><details><summary>생각해 보고 답 확인하기</summary><p class="def">${esc(q[1])}</p></details></div>`).join("");
+  document.getElementById("mission").textContent=d.m[0];document.getElementById("missionKo").textContent=d.m[1];document.getElementById("missionEx").textContent=d.m[2];
+  document.getElementById("tip").textContent=d.tip;
+  document.title=`영어 레터 ${n+1}일차`;
+}
+addEventListener("hashchange",()=>{show();scrollTo(0,0)});
+show();
+}
+
+{
+const DAYN=()=>parseInt((location.hash.match(/day(\d)/)||[])[1]||"1",10);
+const pickType=()=>{if(!window.MediaRecorder)return null;for(const t of["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg"])if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))return t;return ""};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const RDB=(()=>{let p=null;const open=()=>p||(p=new Promise((ok,no)=>{try{const r=indexedDB.open("letter-rec",1);r.onupgradeneeded=()=>r.result.createObjectStore("r");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}));
+  const tx=(m,f)=>open().then(db=>new Promise((ok,no)=>{const t=db.transaction("r",m),q=f(t.objectStore("r"));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)}));
+  return{put:(k,v)=>tx("readwrite",s=>s.put(v,k)),get:k=>tx("readonly",s=>s.get(k))}})();
+function setup(box){
+  const kind=box.dataset.kind;
+  box.innerHTML=`<button type="button" class="rb rec-go">녹음 시작</button><span class="rt" aria-live="off">0:00 / 3:00</span><audio controls hidden></audio><p class="rmsg" aria-live="polite"></p>`;
+  const go=box.querySelector(".rec-go"),au=box.querySelector("audio"),t=box.querySelector(".rt"),msg=box.querySelector(".rmsg");
+  let mr=null,chunks=[],timer=null,sec=0,stream=null,url=null;
+  const key=()=>(location.pathname.split("/").pop()||"index.html")+(location.hash||"#day1")+":"+kind;
+  const show=(blob,txt)=>{if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);au.src=url;au.hidden=false;msg.textContent=txt};
+  const load=()=>{const k=key();RDB.get(k).then(v=>{if(v&&v.blob&&k===key()&&!(mr&&mr.state==="recording")){const d=new Date(v.at);show(v.blob,`저장된 녹음 (${d.getMonth()+1}월 ${d.getDate()}일 ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}, ${fmt(v.sec||0)}). 다시 녹음하면 바뀌어요.`);go.innerHTML="다시 녹음"}}).catch(()=>{})};
+  const type=pickType();
+  if(type===null||!navigator.mediaDevices){go.disabled=true;msg.textContent="이 브라우저에서는 녹음이 안 돼요. 엄마·아빠 앞에서 소리 내어 읽어 주세요.";return}
+  const reset=()=>{clearInterval(timer);go.innerHTML="다시 녹음";go.classList.remove("stop")};
+  go.addEventListener("click",async()=>{
+    if(mr&&mr.state==="recording"){mr.stop();return}
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){msg.textContent="마이크 사용을 허용해 주세요. 주소창 옆 설정에서 바꿀 수 있어요.";return}
+    chunks=[];au.hidden=true;msg.textContent="";
+    {const o={audioBitsPerSecond:48000};if(type)o.mimeType=type;try{mr=new MediaRecorder(stream,o)}catch(x){mr=type?new MediaRecorder(stream,{mimeType:type}):new MediaRecorder(stream)}}
+    mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    const k=key();
+    mr.onstop=()=>{stream.getTracks().forEach(x=>x.stop());reset();
+      const mt=(mr.mimeType||type||"audio/webm").split(";")[0];
+      const blob=new Blob(chunks,{type:mt});
+      const here=k===key();if(here)show(blob,`${fmt(sec)} 녹음했어요. 저장하는 중…`);
+      RDB.put(k,{blob,sec,at:Date.now()}).then(()=>{if(here)msg.textContent=`${sec>=180?"3분이 다 돼서 멈췄어요. ":""}${fmt(sec)} 녹음을 저장했어요! 정말 잘했어요. 들어 보고 마음에 안 들면 다시 녹음해요.`}).catch(()=>{if(here)msg.textContent=`${fmt(sec)} 녹음했어요. (저장 공간이 부족해서 저장은 못 했어요.)`});
+      try{localStorage.setItem("rec:"+k,String(Date.now()))}catch(x){}};
+    mr.start(1000);sec=0;t.textContent="0:00 / 3:00";
+    go.innerHTML='<span class="dot"></span>녹음 끝내기';go.classList.add("stop");
+    timer=setInterval(()=>{sec++;t.textContent=fmt(sec)+" / 3:00";if(sec>=180)mr.stop()},1000);
+  });
+  addEventListener("hashchange",()=>{if(mr&&mr.state==="recording")mr.stop();au.hidden=true;au.removeAttribute("src");t.textContent="0:00 / 3:00";msg.textContent="";go.innerHTML="녹음 시작";load()});
+  load();
+}
+document.querySelectorAll(".recbox").forEach(setup);
+}
+</script>
+<script>document.write('<script src="schedule.js?t='+Date.now()+'"><\/script>')</script>
+<script src="done.js?v=12051407"></script>
+<script src="player.js?v=12051407"></script>
+</body>
+</html>
